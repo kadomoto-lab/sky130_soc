@@ -1,0 +1,7 @@
+{
+ "flows/tt_bgr_glue.pins.cfg": "ee3f5636fe9ffbe0e203e86dac694aebe5c70ba24cf7702d6bb9467076a80a46",
+ "libs/soc_tt_bgr/tb_tt_bgr_kit_ena/tb_tt_bgr_kit_ena.sch": "2bc50430974f5dd9392dcbf7c73da8f89e4e0b87883d88b28c5996a7c7f8a25b",
+ "libs/soc_tt_bgr/tb_tt_bgr_kit_pins/tb_tt_bgr_kit_pins.sch": "ccf459d75451040e85115f747e41b3d2960bf7be528491d327fb957fe02f4686",
+ "libs/soc_tt_bgr/tb_tt_bgr_kit_supply/tb_tt_bgr_kit_supply.sch": "b3b297eaaaad2d7fb6d13d422268d17ce5e0e1fac32008804a22c795187bdf64",
+ "libs/soc_tt_bgr/tt_bgr_glue/tt_bgr_glue.sch": "53fc425acd4c125d33f3de6c25989ce5351e533471b1bf091c040f92862cd662"
+}

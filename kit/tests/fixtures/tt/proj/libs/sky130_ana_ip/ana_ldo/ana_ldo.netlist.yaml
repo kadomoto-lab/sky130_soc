@@ -1,0 +1,85 @@
+# Excerpt of sky130_ana_ip 0.3.0 ana_ldo.netlist.yaml (kadomoto-lab/sky130_ip, Apache-2.0): a test fixture.
+version: 1
+ports:
+- name: VIN
+  type: iopin
+- name: VSS
+  type: iopin
+- name: VREF
+  type: ipin
+- name: IBIAS
+  type: ipin
+- name: VSENSE
+  type: ipin
+- name: VOUT
+  type: opin
+instances:
+  MNB:
+    symbol: sky130_fd_pr/nfet_g5v0d10v5.sym
+    props:
+      L: '2'
+      W: '4'
+      ad: '''int((nf+1)/2) * W/nf * 0.29'''
+      as: '''int((nf+2)/2) * W/nf * 0.29'''
+      model: nfet_g5v0d10v5
+      mult: '1'
+      nf: '1'
+      nrd: '''0.29 / W'''
+      nrs: '''0.29 / W'''
+      pd: '''2*int((nf+1)/2) * (W/nf + 0.29)'''
+      ps: '''2*int((nf+2)/2) * (W/nf + 0.29)'''
+      sa: '0'
+      sb: '0'
+      sd: '0'
+      spiceprefix: X
+    pins:
+      D: IBIAS
+      G: IBIAS
+      S: VSS
+      B: VSS
+  MN1:
+    symbol: sky130_fd_pr/nfet_g5v0d10v5.sym
+    props:
+      L: '2'
+      W: '4'
+      ad: '''int((nf+1)/2) * W/nf * 0.29'''
+      as: '''int((nf+2)/2) * W/nf * 0.29'''
+      model: nfet_g5v0d10v5
+      mult: '1'
+      nf: '1'
+      nrd: '''0.29 / W'''
+      nrs: '''0.29 / W'''
+      pd: '''2*int((nf+1)/2) * (W/nf + 0.29)'''
+      ps: '''2*int((nf+2)/2) * (W/nf + 0.29)'''
+      sa: '0'
+      sb: '0'
+      sd: '0'
+      spiceprefix: X
+    pins:
+      D: pb
+      G: IBIAS
+      S: VSS
+      B: VSS
+  MPB:
+    symbol: sky130_fd_pr/pfet_g5v0d10v5.sym
+    props:
+      L: '2'
+      W: '8'
+      ad: '''int((nf+1)/2) * W/nf * 0.29'''
+      as: '''int((nf+2)/2) * W/nf * 0.29'''
+      model: pfet_g5v0d10v5
+      mult: '1'
+      nf: '1'
+      nrd: '''0.29 / W'''
+      nrs: '''0.29 / W'''
+      pd: '''2*int((nf+1)/2) * (W/nf + 0.29)'''
+      ps: '''2*int((nf+2)/2) * (W/nf + 0.29)'''
+      sa: '0'
+      sb: '0'
+      sd: '0'
+      spiceprefix: X
+    pins:
+      D: pb
+      G: pb
+      S: VIN
+      B: VIN

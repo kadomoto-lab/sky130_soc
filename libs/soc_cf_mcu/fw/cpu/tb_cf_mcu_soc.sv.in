@@ -1,0 +1,232 @@
+`timescale 1ns/1ps
+// Rendered by kit/fw/build.py from libs/soc_cf_mcu/fw/cpu/tb_cf_mcu_soc.sv.in and the firmware fw/cpu/main.c (with
+// kit/fw/crt0.S; @NWORDS@ program words, F_CLK_HZ @F_CLK@, BAUD @BAUD@, BAUDDIV @BAUDDIV@). Edit the template or the
+// firmware and rerun kit/fw/build.py, not this file.
+//
+// tb_cf_mcu_soc: system test of cf_rv32_mcu through user_project_wrapper (cf_mcu_core + cf_mcu_ram), the way the
+// Caravel management core uses it:
+//   - a Wishbone BFM (classic cycles, like the management core's) reads ID and STATUS, writes the program image
+//     into the RAM window at 0x3000_0000 (plus a byte-select test word), reads it all back, and sets CTRL.RUN;
+//   - while the CPU runs: a RAM window read returns 0 and sets STATUS.RAM_BUSY (W1C);
+//   - it waits for user_irq[0], reads MBOX_OUT (expects 0x600D_1234: no firmware error, gpio_in[31:16] =
+//     la_data_in[47:32] = 0x1234), clears OUT_VALID, writes MBOX_IN = 0x1234_ABCD;
+//   - the UART decoder on io[8] (8N1, 16 x (BAUDDIV + 1) clk per bit) checks the transcript
+//     "hello\nmb=1234abcd\nok\n";
+//   - pads: io_in = io_out where io_oeb = 0, else the board: uart_rxd idle 1, I2C pulled up, gpio[15:8]
+//     (io[29..36]) wired to gpio[7:0] (io[21..28]); la_data_in[31:0] = 0xC0FFEE42 (STAT);
+//   - checks la_data_out[95:0] (CFG pattern), la_data_out[127:112] = 0xC0DE, PWM0 on io[17] high 60 of 200 clk
+//     (period 10, duty 3), >= 3 timer interrupts, io_oeb of every used pad, the done marker 0x3C on io[28:21],
+//     no access to an unmapped address, and that the RAM window works again after CTRL.RUN = 0.
+module tb_cf_mcu_soc;
+  localparam int    NWORDS  = @NWORDS@;
+  localparam int    BIT_CLK = 16 * (@BAUDDIV@ + 1);
+  localparam string EXPECT  = "hello\nmb=1234abcd\nok\n";
+  localparam logic [31:0] IMAGE [NWORDS] = '{
+    @IMAGE@
+  };
+  localparam logic [31:0] BASE = 32'h3000_0000;
+
+  logic clk;
+  initial begin clk = 1'b0; forever #50 clk = ~clk; end   // 10 MHz (F_CLK_HZ)
+
+  logic         wb_rst_i = 1;
+  logic         wbs_stb_i = 0, wbs_cyc_i = 0, wbs_we_i = 0;
+  logic [3:0]   wbs_sel_i = 0;
+  logic [31:0]  wbs_dat_i = 0, wbs_adr_i = 0;
+  wire          wbs_ack_o;
+  wire  [31:0]  wbs_dat_o;
+  logic [127:0] la_data_in;
+  wire  [127:0] la_data_out;
+  wire  [37:0]  io_in, io_out, io_oeb;
+  wire  [28:0]  analog_io;
+  wire  [2:0]   user_irq;
+
+  assign la_data_in = {80'h0, 16'h1234, 32'hC0FFEE42};
+
+  user_project_wrapper dut (
+    .wb_clk_i(clk), .wb_rst_i(wb_rst_i),
+    .wbs_stb_i(wbs_stb_i), .wbs_cyc_i(wbs_cyc_i), .wbs_we_i(wbs_we_i), .wbs_sel_i(wbs_sel_i),
+    .wbs_dat_i(wbs_dat_i), .wbs_adr_i(wbs_adr_i), .wbs_ack_o(wbs_ack_o), .wbs_dat_o(wbs_dat_o),
+    .la_data_in(la_data_in), .la_data_out(la_data_out), .la_oenb(128'h0),
+    .io_in(io_in), .io_out(io_out), .io_oeb(io_oeb), .analog_io(analog_io),
+    .user_clock2(1'b0), .user_irq(user_irq));
+
+  @TB_PADS@
+
+  int errors = 0;
+  int cycles;
+  initial cycles = 0;
+  always @(posedge clk) cycles <= cycles + 1;
+
+  task automatic fail(input string msg);
+    errors++;
+    $display("[%0d] ERROR: %s", cycles, msg);
+  endtask
+
+  // ------------------------------------------------------------ Wishbone BFM
+  // Wishbone master like Caravel's: every change 1 ns after a rising edge (cf_mcu_core samples the inputs on the
+  // falling edge, so a BFM that drove at the falling edge would race with it)
+  task automatic wb_write(input logic [31:0] a, input logic [31:0] d, input logic [3:0] sel = 4'hF);
+    @(posedge clk); #1;
+    wbs_adr_i = a; wbs_dat_i = d; wbs_sel_i = sel; wbs_we_i = 1; wbs_stb_i = 1; wbs_cyc_i = 1;
+    do @(posedge clk); while (!wbs_ack_o);
+    #1;
+    wbs_stb_i = 0; wbs_cyc_i = 0; wbs_we_i = 0;
+  endtask
+
+  task automatic wb_read(input logic [31:0] a, output logic [31:0] d);
+    @(posedge clk); #1;
+    wbs_adr_i = a; wbs_sel_i = 4'hF; wbs_we_i = 0; wbs_stb_i = 1; wbs_cyc_i = 1;
+    do @(posedge clk); while (!wbs_ack_o);
+    d = wbs_dat_o;
+    #1;
+    wbs_stb_i = 0; wbs_cyc_i = 0;
+  endtask
+
+  task automatic wb_expect(input logic [31:0] a, input logic [31:0] exp, input string what);
+    logic [31:0] d;
+    wb_read(a, d);
+    if (d !== exp) fail($sformatf("%s: read %08x at %08x, expected %08x", what, d, a, exp));
+  endtask
+
+  // ------------------------------------------------------------ UART decoder (io[8])
+  string got = "";
+  initial begin
+    @(negedge wb_rst_i);
+    forever begin
+      logic [7:0] ch;
+      @(negedge io_out[8]);
+      repeat (BIT_CLK / 2) @(posedge clk);
+      if (io_out[8] !== 1'b0) continue;           // glitch, not a start bit
+      for (int b = 0; b < 8; b++) begin
+        repeat (BIT_CLK) @(posedge clk);
+        ch[b] = io_out[8];
+      end
+      repeat (BIT_CLK) @(posedge clk);
+      if (io_out[8] !== 1'b1) fail("UART stop bit is 0");
+      got = $sformatf("%s%c", got, ch);
+      $write("%c", ch);
+      if (ch == 8'h0a) $display("[%0d] uart line done", cycles);
+    end
+  end
+
+  // ------------------------------------------------------------ monitors
+  // Internal probes (RTL only): the timer interrupt line and the APB bridge's error response. A gate-level netlist
+  // (define GL: the wrapper's netlist from LibreLane with both macros' netlists, kit/caravel/gl_sim.sh) has neither
+  // signal, so with GL these monitors are left out and the same facts are checked at the ports: the firmware counts
+  // its own timer interrupts and reports a shortfall in MBOX_OUT (error bit 4: 0xBAD0_0004 instead of 0x600D_1234,
+  // checked below), and an access to an unmapped address reads 0, which breaks the firmware's CFG / GPIO checks
+  // (error bits 2 / 1).
+  int   timer_irqs, unmapped;
+  logic tirq_d;
+  initial begin timer_irqs = 0; unmapped = 0; tirq_d = 1'b0; end
+`ifndef GL
+  always @(posedge clk) begin
+    tirq_d <= dut.mprj.irq_lines[4];
+    if (dut.mprj.irq_lines[4] && !tirq_d) timer_irqs <= timer_irqs + 1;
+    if (dut.mprj.br_ready && dut.mprj.br_err) begin
+      unmapped <= unmapped + 1;
+      $display("[%0d] ERROR: CPU access to the unmapped address %08x", cycles, dut.mprj.mem_addr);
+    end
+  end
+`endif
+
+  // ------------------------------------------------------------ test
+  logic [31:0] d;
+  int          n;
+  initial begin
+`ifndef GL
+    $dumpfile("wave.vcd");
+    $dumpvars(1, tb_cf_mcu_soc);
+`endif
+    repeat (10) @(posedge clk);
+    wb_rst_i = 0;
+    repeat (5) @(posedge clk);
+
+    // reset state of every wrapper output the core drives
+    if (user_irq !== 3'b000) fail("user_irq not 0 after reset");
+    if (io_oeb[7:0] !== 8'hFF) fail("io_oeb[7:0] (management pads) not 1");
+    if (io_oeb[9] !== 1'b1 || io_oeb[12] !== 1'b1 || io_oeb[37] !== 1'b1) fail("input pads io_oeb not 1");
+    if (io_oeb[8] !== 1'b0 || io_oeb[10] !== 1'b0 || io_oeb[17] !== 1'b0) fail("output pads io_oeb not 0");
+    wb_expect(BASE + 32'h1010, 32'hCF3C_0100, "ID");
+    wb_expect(BASE + 32'h1004, 32'h0, "STATUS after reset");
+    wb_expect(BASE + 32'h2000, 32'h0, "unmapped Wishbone offset");
+
+    // load the program; byte-select test on the last RAM word
+    for (int i = 0; i < NWORDS; i++) wb_write(BASE + 4 * i, IMAGE[i]);
+    wb_write(BASE + 32'h3FC, 32'hFFFF_FFFF);
+    wb_write(BASE + 32'h3FC, 32'h0000_AB00, 4'b0010);
+    wb_expect(BASE + 32'h3FC, 32'hFFFF_ABFF, "RAM byte select");
+    n = 0;
+    for (int i = 0; i < NWORDS; i++) begin
+      wb_read(BASE + 4 * i, d);
+      if (d !== IMAGE[i]) n++;
+    end
+    if (n != 0) fail($sformatf("%0d image words read back wrong", n));
+    $display("[%0d] image loaded and verified (%0d words)", cycles, NWORDS);
+
+    // run
+    wb_write(BASE + 32'h1000, 32'h1);
+    wb_expect(BASE + 32'h1000, 32'h1, "CTRL");
+    wb_expect(BASE + 32'h1004, 32'h1, "STATUS running");
+    wb_expect(BASE + 32'h0000, 32'h0, "RAM window while running");
+    wb_expect(BASE + 32'h1004, 32'h11, "STATUS.RAM_BUSY");
+    wb_write(BASE + 32'h1004, 32'h10);
+    wb_expect(BASE + 32'h1004, 32'h1, "STATUS after W1C");
+
+    // mailbox CPU -> management
+    n = 0;
+    while (!user_irq[0] && n < 200000) begin @(posedge clk); n++; end
+    if (!user_irq[0]) fail("no user_irq[0] (mailbox) from the firmware");
+    wb_expect(BASE + 32'h1004, 32'h5, "STATUS.OUT_VALID");
+    wb_expect(BASE + 32'h1008, 32'h600D_1234, "MBOX_OUT (firmware result)");
+    wb_write(BASE + 32'h1004, 32'h4);
+    @(posedge clk);
+    if (user_irq[0] !== 1'b0) fail("user_irq[0] still high after the W1C");
+`ifndef GL
+    if (timer_irqs < 3) fail($sformatf("%0d timer interrupts, expected >= 3", timer_irqs));
+`endif
+    if (la_data_out[127:112] !== 16'hC0DE) fail($sformatf("la_data_out[127:112] = %04x", la_data_out[127:112]));
+    for (int i = 0; i < 12; i++)
+      if (la_data_out[8 * i +: 8] !== 8'(((i * 8'h11) ^ 8'hA5)))
+        fail($sformatf("la_data_out cfg byte %0d = %02x", i, la_data_out[8 * i +: 8]));
+
+    // PWM0 on io[17]: period 10, duty 3
+    n = 0;
+    repeat (200) begin @(posedge clk); n += int'(io_out[17]); end
+    if (n != 60) fail($sformatf("PWM0 high %0d of 200 clk, expected 60", n));
+
+    // mailbox management -> CPU
+    wb_write(BASE + 32'h100C, 32'h1234_ABCD);
+    n = 0;
+    while (!user_irq[0] && n < 20000) begin @(posedge clk); n++; end
+    if (!user_irq[0]) fail("no second mailbox message");
+    wb_expect(BASE + 32'h1008, 32'hC0FF_EE42, "MBOX_OUT (STAT word)");
+    wb_write(BASE + 32'h1004, 32'h4);
+
+    // transcript
+    n = 0;
+    while (got.len() < EXPECT.len() && n < 600000) begin @(posedge clk); n++; end
+    if (got != EXPECT) fail($sformatf("UART transcript \"%s\", expected \"%s\"", got, EXPECT));
+    repeat (2 * BIT_CLK) @(posedge clk);         // the rest of the stop bit, then the firmware's GPIO write
+    if (io_out[28:21] !== 8'h3C) fail($sformatf("done marker on io[28:21] = %02x", io_out[28:21]));
+    wb_expect(BASE + 32'h1004, 32'h1, "STATUS at the end (IN_PENDING taken by the CPU)");
+
+    // hold the CPU again: the RAM window is back
+    wb_write(BASE + 32'h1000, 32'h0);
+    repeat (3) @(posedge clk);
+    wb_expect(BASE + 32'h1004, 32'h0, "STATUS held");
+    wb_expect(BASE + 32'h0000, IMAGE[0], "RAM window after CTRL.RUN = 0");
+
+    errors += unmapped;
+    if (errors == 0) $display("PASS: tb_cf_mcu_soc, %0d cycles", cycles);
+    else $error("FAIL: tb_cf_mcu_soc, %0d errors", errors);
+    $finish;
+  end
+
+  initial begin
+    #(100 * 2_000_000);
+    $error("timeout");
+    $finish;
+  end
+endmodule

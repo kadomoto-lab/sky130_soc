@@ -1,0 +1,9 @@
+Files ~/kscratch-B3/repo.before/README.md and tapeout/tt_um_kadomoto_pll/README.md differ
+Files ~/kscratch-B3/repo.before/docs/info.md and tapeout/tt_um_kadomoto_pll/docs/info.md differ
+Only in tapeout/tt_um_kadomoto_pll/docs: tt_pll_layout.png
+Only in ~/kscratch-B3/repo.before/docs: tt_um_kadomoto_pll_layout.png
+Files ~/kscratch-B3/repo.before/gds/tt_um_kadomoto_pll.gds and tapeout/tt_um_kadomoto_pll/gds/tt_um_kadomoto_pll.gds differ
+Files ~/kscratch-B3/repo.before/precheck/precheck.log and tapeout/tt_um_kadomoto_pll/precheck/precheck.log differ
+Files ~/kscratch-B3/repo.before/precheck/results.xml and tapeout/tt_um_kadomoto_pll/precheck/results.xml differ
+Files ~/kscratch-B3/repo.before/report.json and tapeout/tt_um_kadomoto_pll/report.json differ
+Files ~/kscratch-B3/repo.before/vendor/vendor.json and tapeout/tt_um_kadomoto_pll/vendor/vendor.json differ

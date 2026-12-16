@@ -1,0 +1,61 @@
+version: 1
+notes: 'Decoupling capacitor from C to VSS for the tt_sar8 reference nodes (one instance on VREFP = ua[1], one on VCM =
+  ua[0]), sized to the 16.6 x 106.5 um strip per node that the 1x2 floorplan''s right column leaves (critique P4: 10-12
+  pF per node, not 15-20 pF). An nMOS gate capacitor (44 x nfet_01v8 W 6.4 / L 4 um in 2 columns of 22 fingers, 1126.4 um2
+  of gate; gate on C, source, drain and body on VSS) with MIM capacitors stacked over it (4 x cap_mim_m3_1 15 x 24.5 um
+  in one column, 1470 um2; capm / c0 on C, met3 / c1 on VSS). The shape follows the strip: the fingers are stacked along
+  its length, the MIMs fill one column (an earlier 12 x 11 x 11 um MIM array did not fit a 16.6 um wide strip).
+
+  The nMOS is in inversion for C above ~0.6 V, so it serves VREFP (1.8 V) and VCM (0.9 V) alike; it is not a capacitor near
+  0 V (the testbenches start the references at their DC value). L = 4 um keeps the channel resistance low at a small loss
+  of area to contacts. Thin-oxide gate at 1.8 V: within the device''s rating.
+
+  With the TT analog pin''s ~500 Ohm, VREFP recovers with tau = 500 Ohm x C ~ 6 ns, about 16 tau per 100 ns bit at clk =
+  10 MHz (tb_tt_sar8_vref).'
+ports:
+  C:
+    kind: bias_in
+    side: N
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Capacitance at C = 1.8 V (VREFP use), 1 MHz small signal, at least 10 pF
+  spec:
+    measure: cap18
+    min: 1.0e-11
+    testbench: tb_sar_decap
+- id: s2
+  kind: spec
+  text: Capacitance at C = 0.9 V (VCM use), 1 MHz small signal, at least 9 pF
+  spec:
+    measure: cap09
+    min: 9.0e-12
+    testbench: tb_sar_decap
+- id: s3
+  kind: spec
+  text: 'Series resistance of the MOS part at C = 0.9 V (the worse bias: least inversion), at most 20 Ohm: R_channel / 12
+    of the cell''s own nfet geometry at Vds = 10 mV (the distributed gate-capacitor ESR with source and drain both contacted).
+    The cell''s AC model (quasi-static BSIM4) has no channel delay, so the AC testbench cannot show it; tb_sar_decap_esr
+    measures the channel itself'
+  spec:
+    measure: esr09
+    max: 20.0
+    testbench: tb_sar_decap_esr
+- id: c1
+  kind: constraint
+  text: 'Footprint: one strip per node in the tile''s right column. Phase 1''s rule-based estimate (decap_fit) was 16.6
+    x 106.5 um; the layout (scripts/build_sar_decap.py) is 17.1 x 107.9 um, because the mim_cap PCell''s bottom plate carries
+    its own 1.86 um contact strip and the four bottom plates must keep 1.2 um to each other (capm.2b). The schematic is
+    unchanged; the tile places the strips at x 117.8 and 135.9. Sign-off clean on its own (KLayout DRC decks, Magic DRC,
+    KLayout LVS, Magic + Netgen LVS)'
+- id: x1
+  kind: context
+  text: 'Leakage is not a spec: the models have no gate tunnelling (igcmod / igbmod off), so a simulated leakage (junction
+    only, ~3e-17 A) says nothing. Direct tunnelling through the ~4.1 nm gate oxide at 1.8 V is of the order of 1e-7 A/cm2,
+    about 1 pA over the gate area: negligible against the references'' 500 Ohm source. Poly gate resistance (~48 Ohm/sq,
+    end-contacted 13 um fingers) adds about 2-3 Ohm to s3''s channel figure.'

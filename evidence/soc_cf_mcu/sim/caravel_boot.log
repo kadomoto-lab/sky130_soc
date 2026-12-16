@@ -1,0 +1,41 @@
+# Caravel boot test cf_mcu_boot (libs/soc_cf_mcu/caravel_dv/cf_mcu_boot) on the #53 export tree
+# (tapeout/chipfoundry-caravel/user_project_wrapper-20261207-203220), run with kit/caravel/caravel_sim.sh on
+# 2026-12-07 (Undine main ae4d681): Caravel and the management SoC at RTL (the precheck image's /opt/caravel and
+# $TAPEOUT_DEPS/mgmt_core_wrapper), the loader cf_mcu_boot.c built by the kit (2776 bytes of text) from the SPI flash model, the
+# user project at gate level (the tree's verilog/gl, wrapper run 20261205-161422-0007), Icarus 14. Wall time 4244 s.
+# The same progress times, transcript and user-clock count as the phase-2 run of scripts/cf_caravel_sim.sh.
+# Not rerun on 2026-12-16 (V2 at commit 8968a5d): wrapper.v (11fc5c2), the RTL, the macros and the layout are
+# unchanged, and the 2026-12-16 export is byte-identical to this tree apart from the GDS time stamps (tree.md).
+# Head (loader progress) and tail of sim.log.
+[ 1462.020 us, user clk 36542] loader progress ab60
+[64300.020 us, user clk 1607492] loader progress ab61
+[64680.540 us, user clk 1617005] loader progress ab62
+...
+[65999.260 us, user clk 1649972] uart 6c 'l'
+[66000.000 us] user clk 1649991, loader progress ab62, 4 UART characters
+[66415.300 us, user clk 1660373] uart 6f 'o'
+[66831.340 us, user clk 1670774] uart 0a ' '
+[67000.000 us] user clk 1674991, loader progress ab62, 6 UART characters
+[67247.380 us, user clk 1681175] uart 6d 'm'
+[67663.420 us, user clk 1691576] uart 62 'b'
+[68000.000 us] user clk 1699991, loader progress ab62, 8 UART characters
+[68079.460 us, user clk 1701977] uart 3d '='
+[68495.500 us, user clk 1712378] uart 31 '1'
+[68911.540 us, user clk 1722779] uart 32 '2'
+[69000.000 us] user clk 1724991, loader progress ab62, 11 UART characters
+[69327.580 us, user clk 1733180] uart 33 '3'
+[69743.620 us, user clk 1743581] uart 34 '4'
+[70000.000 us] user clk 1749991, loader progress ab62, 13 UART characters
+[70159.660 us, user clk 1753982] uart 61 'a'
+[70575.700 us, user clk 1764383] uart 62 'b'
+[70991.740 us, user clk 1774784] uart 63 'c'
+[71000.000 us] user clk 1774991, loader progress ab62, 16 UART characters
+[71407.780 us, user clk 1785185] uart 64 'd'
+[71823.820 us, user clk 1795586] uart 0a ' '
+[72000.000 us] user clk 1799991, loader progress ab62, 18 UART characters
+[72239.860 us, user clk 1805987] uart 6f 'o'
+[72655.900 us, user clk 1816388] uart 6b 'k'
+[73000.000 us] user clk 1824991, loader progress ab62, 20 UART characters
+[73071.940 us, user clk 1826789] uart 0a ' '
+Monitor: cf_mcu_boot (user project at gate level) Passed, 1829909 user clocks
+cf_mcu_boot_tb.v:125: $finish called at 73196740000 (1ps)

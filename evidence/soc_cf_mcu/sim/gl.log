@@ -1,0 +1,15 @@
+# Gate-level simulations of the wrapper run 20261205-161422-0007 (wrapper netlist and both macros' final netlists,
+# -DGL, Icarus Verilog 13 of the LibreLane 3.0.17 container, PDK functional models, UNIT_DELAY=#1), run with
+# kit/caravel/gl_sim.sh on 2026-12-16 at commit 8968a5d (Undine main ae4d681), the testbenches as kit/fw/build.py
+# renders them. Both exit 0; wall 1077 s / 438 s (run side by side; 447 s / 166 s on 2026-12-07).
+# Same cycle counts as RTL, as on 2026-12-07 and as the phase-2 runs of scripts/cf_gl_sim.sh (2026-12-05).
+== tb_cf_mcu_soc
+ok
+[219740] uart line done
+PASS: tb_cf_mcu_soc, 221838 cycles
+gl_sim: tb_cf_mcu_soc passed
+== tb_cf_mcu_periph
+wdt
+[80594] uart line done
+PASS: tb_cf_mcu_periph, 85595 cycles
+gl_sim: tb_cf_mcu_periph passed

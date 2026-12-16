@@ -1,0 +1,14 @@
+# feasibility fixture: blocks larger than the tile (a 150 x 200 um block and a 100 x 120 um macro in a 1x2 tile of
+# 161 x 225.76 um).
+kind: tt-analog-tile
+lib: fx_big
+cell: tt_big
+top_module: tt_um_fixture_big
+tiles: 1x2
+info: {title: "area fixture", author: fixture, language: Analog, clock_hz: 0, description: "oversized blocks"}
+pins:
+  ua: {0: {net: vin, desc: "in"}}
+macros:
+  - {cell: big_glue, rtl: big_glue/big_glue.sv, die: [100, 120], tt_pins: [uo_out, clk, ena, rst_n]}
+blocks:
+  - x_big: fx_big/big_block

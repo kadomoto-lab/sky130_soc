@@ -1,0 +1,109 @@
+{
+ "status": "V3 done (P3b stage 3, 2026-12-16): soc_tt_bgr (tt_um_kadomoto_bgr) was derived from the template docs (blank tile, 2026-12-15); its prepare changeset cs-2a2147 (ed35ab3) and the TT precheck fix changeset cs-f8b892 (b3b724f) are applied. The kit's finish on that design passes: connectivity, TT checks, suite 8/8 fresh, export XOR-empty, TT precheck 19/19. Post-layout tt 27 C 13/13 met.",
+ "written_by": "hand (P3b stages 2 and 3): the kit has no writer for this file although evidence/README.md says 'written by the kit'",
+ "tile": "libs/soc_tt_bgr/tile.yaml",
+ "hooks": {
+  "assemble": {
+   "file": "libs/soc_tt_bgr/assemble.py",
+   "sha256": "cf1b885506d5aa63ba3fcc9daa441cafbf2e72ae57057a01a476e12c642b0647"
+  },
+  "blocks": {
+   "file": "libs/soc_tt_bgr/blocks.py",
+   "sha256": "e348235d3a09c9ee91cbb65da30917fbade8ca8da15b44b0dabc3373f92b1131"
+  },
+  "cells": {
+   "file": "libs/soc_tt_bgr/cells.py",
+   "sha256": "f3e4aacef23527b975be7e6d9dd6c9f13ce4b22fd5628d723b683869eca98b17"
+  }
+ },
+ "tile_sha256": "29a1957c5dc12527abb2d4d391a06b8766adb1914c69e9cab8e6a5275c5aa439",
+ "derived": {
+  "library": "soc_tt_bgr",
+  "top": "tt_bgr",
+  "top_module": "tt_um_kadomoto_bgr",
+  "glue": "tt_bgr_glue",
+  "route": "python -m kit.derive new-tile soc_tt_bgr --blank --no-changeset; cells.py; kit.tt feasibility, gen, sim-plan; kit.tt prepare --create-library (cs-955ad3, superseded: package ana_bgr fails Netgen LVS); fix round: bgr_core (ana_bgr with CC turned), prepare --create-library again (cs-2a2147; the 'still open' guard for cs-955ad3 was lifted by a disclosed wrapper, review F5); a person applied cs-2a2147 (ed35ab3) and discarded cs-955ad3; finish failed TT precheck 18/19 (MR_licon.SP.6 in package ana_bgr / ana_vbuf); fix changeset cs-f8b892 (blocks.py PSDM_SPLIT, bgr_vbuf), applied by a person (b3b724f); finish again",
+  "timing": {
+   "new_tile": "2026-12-15T00:23:23",
+   "first_changeset_cs-955ad3": "41 min 08 s after new-tile",
+   "changeset_to_apply_cs-2a2147": "2026-12-15T01:28:57, 1 h 05 min 34 s after new-tile",
+   "not_counted": "a pre-restart attempt on 2026-12-14, about 20 min"
+  }
+ },
+ "finish": {
+  "command": "python -m kit.tt libs/soc_tt_bgr/tile.yaml finish (no --changeset)",
+  "commit": "b3b724f (cs-f8b892 applied)",
+  "when": "2026-12-16T19:38",
+  "wall_s": 34.9,
+  "exit": 0,
+  "connectivity": "ok (tied: none), 373 labels, 31 top nets",
+  "tt_checks": "bad = []; cellnames warn (accepted), tt_verilog manual (accepted)",
+  "suite": {
+   "clean": true,
+   "fresh": true,
+   "jobs": [
+    "20261216-193832-000f",
+    "-0013",
+    "-0025",
+    "-0032",
+    "-0043",
+    "-005a",
+    "-0061",
+    "-0073"
+   ]
+  },
+  "lvs": "KLayout -0061 Match (84 nets ok, 24 MatchWithWarning); Netgen -0073 Circuits match uniquely (142 devices, 86 nets)",
+  "export": "tapeout/tt-sky130-analog/tt_um_kadomoto_bgr-20261216-193839 (1307 files, 30 cells)",
+  "repo": "tapeout/tt_um_kadomoto_bgr/ (template d774a89a9a5f; GDS byte-identical to the export's)",
+  "precheck": "19/19 passed, exit 0; docs check passed (precheck.md)",
+  "warnings": [
+   "cellnames: 13 names longer than 32 characters, 9 sub-cells renamed (accepted by signoff.allow)",
+   "tt_verilog manual (accepted by signoff.allow)",
+   "tool output only: Magic 'RLIMIT_NOFILE is above 1024', 'Calma reading is not undoable', LEF read 'Unknown keyword' messages"
+  ]
+ },
+ "xor": {
+  "command": "python -m kit.tt libs/soc_tt_bgr/tile.yaml xor --against <export -20261216-193839 GDS>",
+  "when": "2026-12-16T19:40",
+  "result": "PASS",
+  "exit": 0,
+  "empty_on_every_layer": true,
+  "layers": 43,
+  "labels_equal": true
+ },
+ "fix_cs-f8b892": {
+  "status": "applied (b3b724f)",
+  "why": "first finish (2026-12-16 16:49, cs-2a2147 alone, export -20261216-164923): suite 8/8 clean, TT precheck 18/19: KLayout FEOL 467 x MR_licon.SP.6_overlap (bgr_core 462; ana_vbuf 40 contacts); Undine's deck lacks the rule",
+  "what": "blocks.py copy_gds + PSDM_SPLIT: bgr_core re-imported with two psdm boxes split around its pfet gate-contact rows; bgr_vbuf = ana_vbuf flattened with its two psdm boxes moved up 0.34 um to the pfets' own psdm; tt_bgr x_buf = bgr_vbuf (same place); the ana_vbuf package copy and its 7 device cells deleted (nothing places them). Schematic: tt_bgr.sch x_buf symbol soc_tt_bgr/bgr_vbuf (committed in 42bde0e, from cells.py); bgr_vbuf.sch / .sym = ana_vbuf's unchanged",
+  "operations": 12,
+  "run_checks_before_apply": "20 rows ok (KLayout LVS match, ERC, KLayout DRC 0, Magic DRC 0 on bgr_core, bgr_vbuf, tt_bgr)",
+  "suite_before_apply": "suite 8/8 (Netgen 20261216-170632-0058); TT precheck 19/19 on a GDS built by script; both replaced by the finish above"
+ },
+ "postlayout_tt27": {
+  "extraction": "tt_bgr mode c (tile.yaml sim.postlayout.extract), applied design 20261216-194020-000d (320 devices, 130 nets, ports match)",
+  "result": "13/13 met (s1 s2 s3 s4 s5 s6 s7 s8 s10 s11 s_kit_idd s_kit_idd_off s_kit_ua0), every run fresh; maxstep not needed",
+  "jobs": "20261216-194027-000c .. -194032-001d (specs-postlayout.csv)",
+  "s1_vout": {
+   "postlayout": 1.14981,
+   "schematic_tt27": 1.1497
+  },
+  "s_kit_idd": {
+   "postlayout": 0.000148044,
+   "schematic_tt27": 0.000181383,
+   "note": "18 % lower post-layout, under the 300 uA limit. Cause: ana_vbuf's schematic draws wide devices where its layout has fingers (W-binned models); the schematic netlist with the layout fingers gives 148.044 uA (summary.md)"
+  },
+  "c9_v_off": {
+   "value": 1.30299,
+   "job": "20261216-194030-001a"
+  },
+  "vs_earlier_layouts": "identical to the last digit on all 13 rows to cs-f8b892 before the apply (extraction 20261216-170734-000a) and on s1, s8, s_kit_idd to ed35ab3 (extraction 20261216-170852-0007, sims 20261216-170856-0014, -002c, -0008)"
+ },
+ "schematic_campaign": {
+  "source": "check_specs pass 2 on cs-2a2147, 2026-12-15",
+  "result": "153/153 (point, spec) rows met, 19 specs"
+ },
+ "decisions": {
+  "F3": "option (a): accept context c9 (ua[0] not released when disabled; state on uo_out[0])"
+ },
+ "undine_commit": "not stated: the server runs from a source export without .git and no commit of the undine-eda clone on the host has the same files (summary.md)"
+}

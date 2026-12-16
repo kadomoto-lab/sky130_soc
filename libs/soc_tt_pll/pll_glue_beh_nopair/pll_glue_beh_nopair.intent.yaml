@@ -1,0 +1,4 @@
+version: 1
+notes: 'pll_glue_beh without the paired-edge stop and without the flush: the FB gate is always open (FB reaches the PFD
+  as long as the divider runs), to show in the tb_tt_pll_kvco* runs what the stop and the flush prevent: a lone REF or FB
+  edge after the loop opens leaves UP or DN on, and the charge pump drives VZ against the tap.'

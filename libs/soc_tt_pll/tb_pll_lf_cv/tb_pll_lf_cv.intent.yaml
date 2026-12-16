@@ -1,0 +1,2 @@
+version: 1
+notes: 'pll_lf total capacitance at VCP (10 kHz) at 0 / 0.3 / 0.9 V bias: the nMOS C1 voltage dependence.'

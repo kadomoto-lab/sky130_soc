@@ -1,0 +1,6 @@
+version: 1
+notes: Layout-only copy of sky130_ana_ip/ana_ota_5t (package 0.2.0), made when a GDS that contains it was imported into
+  this library (Undine copies every cell of an imported GDS). It is the package's layout unchanged; its schematic, symbol,
+  intent and specs are the package's, which the schematics here call. Nothing in this library places it any more (pll_ana
+  places pll_cp instead of ana_cp, and ana_cp's replica buffer ana_ota_5t is inside pll_cp's flattened layout); deleting
+  it needs a changeset that a person applies, so it stays until then. It is not in the tile's GDS.

@@ -1,0 +1,80 @@
+/* @TEST@.c: Caravel management-core firmware that boots @DESIGN@'s user CPU (seeded from kit/fw/loader.c.in by
+ * kit/fw/build.py --seed-loader; design-owned from then on: edit it).
+ *
+ * For the caravel_user_project tree: verilog/dv/@TEST@/@TEST@.c, with @PREFIX@_image.h (the CPU program, written by
+ * kit/fw/build.py) and @PREFIX@_pads.h (the user-pad modes, written by kit/caravel/pads.py from pads.yaml) in the
+ * same directory, which the #53 export copies as a `dv` directory. It uses the management SoC's defs.h
+ * (reg_wb_enable, reg_mprj_io_*, reg_mprj_xfer, reg_la*_*), as the template's wb_port test does. Built and run in a
+ * Caravel testbench by kit/caravel/caravel_sim.sh.
+ *
+ * The user project's Wishbone slave (kit/caravel/rtl/wb.sv.in) at @BASE@: RAM window +0x0000, CTRL +0x1000
+ * ([0] RUN), STATUS +0x1004 ([0] CPU_RUNNING, [1] WDT_SEEN, [2] OUT_VALID; W1C), MBOX_OUT +0x1008, MBOX_IN +0x100C,
+ * ID +0x1010.
+ * The flow:
+ *   1. configure the user pads (@PREFIX@_pads_setup(): the modes of user_defines.v, set again here so a test can
+ *      change them) and apply them (reg_mprj_xfer);
+ *   2. enable the user-area Wishbone (reg_wb_enable = 1);
+ *   3. drive the LA inputs the design reads (edit for your design);
+ *   4. check ID and that the CPU is held (STATUS.CPU_RUNNING = 0; CTRL.RUN resets to 0);
+ *   5. write the image word by word into the RAM window and read it back;
+ *   6. set CTRL.RUN = 1 (the CPU leaves reset and starts at 0x0);
+ *   7. wait for the mailbox (STATUS.OUT_VALID), read MBOX_OUT, clear OUT_VALID (W1C), answer through MBOX_IN.
+ * To reload: CTRL.RUN = 0 (the CPU and its peripherals are held in reset, the window opens again), then 5-6.
+ * Progress codes on the management GPIO word (reg_mprj_datal, read by the testbench through housekeeping):
+ * @FLAG@00000 start, @FLAG@10000 image loaded and verified, @FLAG@20000 mailbox received with 0x600D_xxxx;
+ * @FLAG@F000n a failure (1 ID / CPU state, 2 read-back, 3 the program reported an error).
+ */
+#include <defs.h>
+#include <stub.c>
+#include "@PREFIX@_image.h"
+#include "@PREFIX@_pads.h"
+
+#define UP_BASE        @BASE@u
+#define UP_RAM(i)      (*(volatile uint32_t *)(UP_BASE + 4u * (i)))
+#define UP_CTRL        (*(volatile uint32_t *)(UP_BASE + 0x1000u))
+#define UP_STATUS      (*(volatile uint32_t *)(UP_BASE + 0x1004u))
+#define UP_MBOX_OUT    (*(volatile uint32_t *)(UP_BASE + 0x1008u))
+#define UP_MBOX_IN     (*(volatile uint32_t *)(UP_BASE + 0x100Cu))
+#define UP_ID          (*(volatile uint32_t *)(UP_BASE + 0x1010u))
+#define UP_ID_VALUE    @ID@u
+#define UP_ST_RUNNING  (1u << 0)
+#define UP_ST_OUT      (1u << 2)
+
+static void flag(uint32_t v) { reg_mprj_datal = v; }   /* progress code on the management GPIO word */
+
+void main()
+{
+    reg_spi_enable = 1;
+    reg_wb_enable = 1;
+
+    /* 1. user pads */
+    @PREFIX@_pads_setup();
+    reg_mprj_xfer = 1;
+    while (reg_mprj_xfer == 1);
+
+    /* 3. LA: management drives la[63:0] into the user project (oenb / iena 0 = output from management) */
+    reg_la0_oenb = reg_la0_iena = 0x00000000;
+    reg_la1_oenb = reg_la1_iena = 0x00000000;
+    reg_la0_data = 0x00000000;
+    reg_la1_data = 0x00000000;
+
+    flag(@FLAG@00000u);
+    /* 4. the user project is there and its CPU is held */
+    if (UP_ID != UP_ID_VALUE || (UP_STATUS & UP_ST_RUNNING)) { flag(@FLAG@F0001u); return; }
+
+    /* 5. load and verify */
+    for (uint32_t i = 0; i < @PREFIX_UC@_IMAGE_WORDS; i++) UP_RAM(i) = @PREFIX@_image[i];
+    for (uint32_t i = 0; i < @PREFIX_UC@_IMAGE_WORDS; i++)
+        if (UP_RAM(i) != @PREFIX@_image[i]) { flag(@FLAG@F0002u); return; }
+    flag(@FLAG@10000u);
+
+    /* 6. run */
+    UP_CTRL = 1;
+
+    /* 7. mailbox: the program's result, then an answer */
+    while (!(UP_STATUS & UP_ST_OUT));
+    uint32_t r = UP_MBOX_OUT;
+    UP_STATUS = UP_ST_OUT;
+    UP_MBOX_IN = 0x1234ABCDu;
+    flag((r >> 16) == 0x600D ? @FLAG@20000u : @FLAG@F0003u);  /* 0x600D_xxxx: the program reports success */
+}

@@ -1,0 +1,61 @@
+version: 1
+notes: 'cf_mcu_ram: the 1 KiB RAM of cf_rv32_mcu (256 x 32, byte enables, synchronous read, one cycle latency):
+
+  sky130_dig_ip''s dig_ram_sp unchanged, under a name of this library, with vccd1 / vssd1 as its supply pins.
+
+  Hardened by flows/cf_mcu_ram.yaml (caravel role macro, the package''s dig_ram_sp settings, 20 ns) with every
+
+  signal pin on the S edge, facing cf_mcu_core''s N edge in user_project_wrapper (same die width 878.19 um, so
+
+  each pin sits at the x of its core pin). Own name: the hardened GDS must not carry the package cell''s name
+
+  dig_ram_sp (Undine import would refuse or shadow it; the wrapper GDS would hold a second dig_ram_sp).
+
+  '
+ports:
+  clk:
+    kind: clock
+    side: S
+  cs:
+    kind: signal_in
+    side: S
+  we:
+    kind: signal_in
+    side: S
+  be:
+    kind: signal_in
+    side: S
+  addr:
+    kind: signal_in
+    side: S
+  wdata:
+    kind: signal_in
+    side: S
+  rdata:
+    kind: signal_out
+    side: S
+supplies:
+  vccd1: supply
+  vssd1: ground
+items:
+- id: g1
+  kind: goal
+  text: Same behaviour as sky130_dig_ip dig_ram_sp (WORDS 256, DW 32); verified through tb_cf_mcu_soc and tb_cf_mcu_periph
+    (program load, verify, run from it) and the wrapper's gate-level simulation
+  source:
+    by: agent:soc_cf_mcu
+- id: c1
+  kind: constraint
+  text: Die exactly 878.19 um wide (as cf_mcu_core) with the S-edge pin order of flows/cf_mcu_ram.pin_order.cfg
+  strength: must
+  reason: cf_mcu_core's N-edge ram_* pins are generated against these slots (kit/caravel/pins.py); the 78 nets cross the 15
+    um gap straight
+  source:
+    by: agent:soc_cf_mcu
+- id: c2
+  kind: constraint
+  text: Input hold met against cf_mcu_core's flop-launched outputs at every corner (core SDC asks >= 1.5 ns arrival)
+  strength: must
+  reason: the wrapper has no rows for hold buffers; checked by kit/caravel/macro_sta.sh and the wrapper STA
+  source:
+    by: agent:soc_cf_mcu

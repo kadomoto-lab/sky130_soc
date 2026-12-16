@@ -1,0 +1,36 @@
+version: 1
+notes: 'The analog core of tt_um_kadomoto_pll as one layout block (and the cell the post-layout runs extract): ana_ibias_bmr
+  IOUT_P0 -> ana_cp IBIAS; ana_pfd (REF / FB from the glue) -> ana_cp; ana_cp OUT -> pll_lf VCP; pll_lf VCTRL -> ana_vco_cs
+  -> VCO (to the glue); pll_decap on the supply; the VCTRL tap as a T-switch of three ana_tgate (review finding 2): xtap1
+  VZ - mid and xtap2 mid - UA with EN = TAP_EN, xtap3 mid - VSS with EN = TAP_EN_N (the glue''s inverted ui_in[1]). With
+  the tap off, mid sits at VSS: the off device next to the pad takes the pad voltage, the one next to VZ sees only VZ (~0.9
+  V) to 0, the leakage case that phase 1 measured harmless (48..58 ps static phase offset at 125 C). On resistance ~2 x
+  the tgate''s (~1 kOhm each), irrelevant for the tap. Layout: VCTRL and VZ shielded (VSS on the layers next to them).'
+ports:
+  REF:
+    kind: signal_in
+    side: W
+  FB:
+    kind: signal_in
+    side: W
+  TAP_EN:
+    kind: signal_in
+    side: W
+  TAP_EN_N:
+    kind: signal_in
+    side: W
+  VCO:
+    kind: signal_out
+    side: W
+  UA:
+    kind: inout
+    side: S
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground

@@ -1,0 +1,12 @@
+# feasibility fixture: a tile that places sky130_ana_ip/ana_ldo (3.3 V, 5 V devices, a 0.47..2.2 nF external
+# output capacitor, a 10 mA load): refused for the 1.8 V template (supply), the capacitor (external), the load (load).
+kind: tt-analog-tile
+lib: fx_ldo
+cell: tt_ldo
+top_module: tt_um_fixture_ldo
+tiles: 1x2
+info: {title: "LDO fixture", author: fixture, language: Analog, clock_hz: 0, description: "an LDO on ua[0]"}
+pins:
+  ua: {0: {net: vout, desc: "VOUT"}, 1: {net: vin33, desc: "3.3 V in"}}
+blocks:
+  - x_ldo: sky130_ana_ip/ana_ldo

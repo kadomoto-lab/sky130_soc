@@ -1,0 +1,21 @@
+version: 1
+notes: 'As tb_tt_pll_lock at div = 4 (N = 32), REF 4.375 MHz -> 140 MHz, 26 us: the lowest-margin setting the glue allows
+  (div is clamped to 2..4): PM ~45 deg continuous / ~36 deg sampled at the nominal K in the analysis, the filter is designed
+  for N = 16. ferr_tl is measured over 14.5..15 us. With the call''s substitute of pll_bmr_m20 and pll_lf_r08c09 at ss -40
+  C (s55..s57) the lowest K and the least phase margin the design can see.'
+items:
+- id: c1
+  kind: constraint
+  strength: must
+  text: 'The glue and the divider run as event-driven stand-ins (pll_glue_beh, pll_clkdiv_beh): a 20 us transistor-level
+    transient of the whole tile with ~300 standard cells is out of reach; the glue''s logic is verified in tb_tt_pll_glue
+    (RTL) and the stand-ins model its clock gates, prescaler, synchronisers, the paired-edge stop, the flush and the div
+    clamp cycle for cycle. The ua[0] antenna diode (sky130_fd_sc_hd__diode_2) runs as itself: Undine simulates the standard
+    cell with its junction at the real size (0.4347 um2, 2.64 um).'
+  rule:
+    type: substitute
+    cells:
+      soc_tt_pll/tt_pll_glue: soc_tt_pll/pll_glue_beh
+      sky130_dig_ip/dig_clk_div: soc_tt_pll/pll_clkdiv_beh
+  source:
+    by: agent:tt_pll-phase2

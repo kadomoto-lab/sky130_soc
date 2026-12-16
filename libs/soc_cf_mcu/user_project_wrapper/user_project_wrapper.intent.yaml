@@ -1,0 +1,21 @@
+version: 1
+notes: |
+  user_project_wrapper of cf_rv32_mcu: structural, two macros. mprj = cf_mcu_core (vccd1 / vssd1), u_ram =
+  cf_mcu_ram (sky130_dig_ip's dig_ram_sp under this library's name, vccd1 / vssd1) at (1021, 925); mprj at
+  (1021, 150). The RAM's clk
+  is wb_clk_i; its ports go only to the core's N-edge ram_* pins. Every wrapper output comes from the core.
+  Flow user_project_wrapper (caravel role wrapper, template caravel_user_project). Test: tb_cf_mcu_soc.
+items:
+- id: c1
+  kind: constraint
+  strength: must
+  text: Wires and the two macros only (no soft logic)
+  reason: the Caravel wrapper flow only elaborates the wrapper (no standard-cell rows)
+  source: {by: agent:soc_cf_mcu}
+- id: c2
+  kind: constraint
+  strength: must
+  text: Each macro's met4 strap span lies under at least one met5 vccd1 / vssd1 stripe pair (pitch 180 um), with
+    ERROR_ON_PDN_VIOLATIONS true in the wrapper run
+  reason: an unconnected macro PDN is otherwise only a warning in the template's configuration
+  source: {by: agent:soc_cf_mcu}

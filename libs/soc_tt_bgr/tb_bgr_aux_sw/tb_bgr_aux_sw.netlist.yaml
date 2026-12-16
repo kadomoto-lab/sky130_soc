@@ -1,0 +1,43 @@
+version: 1
+ports: []
+instances:
+  x1:
+    symbol: soc_tt_bgr/bgr_aux/bgr_aux.sym
+    props: {}
+    pins: {VREF: vr, VF: vf, IIN: iin, IOUT: iout, EN: en, VSS: '0'}
+  Cg:
+    symbol: devices/capa.sym
+    props: {value: 10f}
+    pins: {p: vf, m: '0'}
+  Vr:
+    symbol: devices/vsource.sym
+    props: {value: '1.15'}
+    pins: {p: vr, m: '0'}
+  Ven:
+    symbol: devices/vsource.sym
+    props: {value: PWL(0 1.8 1u 1.8 1.01u 0 2u 0)}
+    pins: {p: en, m: '0'}
+  Vout:
+    symbol: devices/vsource.sym
+    props: {value: '0.7'}
+    pins: {p: iout, m: '0'}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  Rlk:
+    symbol: devices/res.sym
+    props: {value: 110k}
+    pins: {P: vdd, M: iin}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10n 2u
+
+      .meas tran von_raw FIND v(iin) AT=0.9u
+
+      .meas tran von param=''von_raw-0.7''
+
+      .meas tran ion FIND i(Vout) AT=0.9u
+
+      .meas tran ioff FIND i(Vout) AT=1.9u'}

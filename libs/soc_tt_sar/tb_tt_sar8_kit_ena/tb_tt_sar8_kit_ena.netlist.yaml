@@ -1,0 +1,147 @@
+version: 1
+ports: []
+instances:
+  x_tile:
+    symbol: soc_tt_sar/tt_sar8/tt_sar8.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, 'ui_in[0]': ui0, 'ua[0]': vcm_pin, 'ua[1]': vrefp_pin, 'ua[2]': vin_pin, 'uo_out[0]': uo0,
+      'uo_out[1]': uo1, 'uo_out[2]': uo2, 'uo_out[3]': uo3, 'uo_out[4]': uo4, 'uo_out[5]': uo5, 'uo_out[6]': uo6, 'uo_out[7]': uo7,
+      'uio_out[0]': uio0, 'uio_out[1]': uio1, 'uio_out[2]': uio2, 'uio_out[3]': uio3, 'uio_out[4]': nc_uio4, 'uio_out[5]': nc_uio5,
+      'uio_out[6]': nc_uio6, 'uio_out[7]': nc_uio7, 'uio_oe[0]': nc_oe0, 'uio_oe[1]': nc_oe1, 'uio_oe[2]': nc_oe2, 'uio_oe[3]': nc_oe3,
+      'uio_oe[4]': nc_oe4, 'uio_oe[5]': nc_oe5, 'uio_oe[6]': nc_oe6, 'uio_oe[7]': nc_oe7, VDPWR: VDPWR, VGND: '0'}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDPWR, m: '0'}
+  Vvcm:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: vcm_src, m: '0'}
+  Rsvcm:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: vcm_src, M: vcm_pad}
+  Cpvcm:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vcm_pad, m: '0'}
+  Rmvcm:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vcm_pad, M: vcm_pin}
+  Ctvcm:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vcm_pin, m: '0'}
+  Vvrefp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vrefp_src, m: '0'}
+  Rsvrefp:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: vrefp_src, M: vrefp_pad}
+  Cpvrefp:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vrefp_pad, m: '0'}
+  Rmvrefp:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vrefp_pad, M: vrefp_pin}
+  Ctvrefp:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vrefp_pin, m: '0'}
+  Vvin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: vin_src, m: '0'}
+  Rsvin:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: vin_src, M: vin_pad}
+  Cpvin:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vin_pad, m: '0'}
+  Rmvin:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vin_pad, M: vin_pin}
+  Ctvin:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vin_pin, m: '0'}
+  Vclk:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 50n 0.2n 0.2n 49.8n 100n)}
+    pins: {p: clk, m: '0'}
+  Vrst:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 150n 0 150.2n 1.8)}
+    pins: {p: rst_n, m: '0'}
+  Vena:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ena, m: '0'}
+  Vui0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ui0, m: '0'}
+  Cuo0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo0, m: '0'}
+  Cuo1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo1, m: '0'}
+  Cuo2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo2, m: '0'}
+  Cuo3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo3, m: '0'}
+  Cuo4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo4, m: '0'}
+  Cuo5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo5, m: '0'}
+  Cuo6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo6, m: '0'}
+  Cuo7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo7, m: '0'}
+  Cuio0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio0, m: '0'}
+  Cuio1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio1, m: '0'}
+  Cuio2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio2, m: '0'}
+  Cuio3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio3, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 0.1n 3150n
+
+      .meas tran idd_raw AVG i(Vdd) FROM=1150n TO=3150n
+
+      .meas tran idd_off param=''-idd_raw'''}

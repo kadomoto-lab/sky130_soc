@@ -1,0 +1,36 @@
+version: 1
+notes: 'Charge pump of tt_um_kadomoto_pll: sky130_ana_ip/ana_cp (0.2.0) with one change in its layout, made for Tiny Tapeout''s
+  precheck. The schematic and symbol are ana_cp''s, copied unchanged (cells.py pll_cp; the replica buffer stays a call of
+  the package''s ana_ota_5t). The layout (blocks.py) is ana_cp''s, flattened, with its one psdm box over the 30 gate contacts
+  of the pMOS switch row split at y 32.20 / 32.59 um.
+
+  Why: TT''s sky130A_mr.drc (sky130A 0536d02d, the version the TT precheck pins) has MR_licon.SP.6, which Undine''s PDK
+  version (8afc8346) does not, and it fails on ana_cp''s single psdm box (licon spacing inside one implant box). After the
+  split every diffusion keeps its psdm enclosure (0.17 / 0.38 um) and the gap meets psdm.2 (0.39 um). An XOR against the
+  package cell differs only in that psdm band; the devices and their wiring are the same, so ana_cp''s specs and characterisation
+  (Icp 20 uA nominal from 2 x IBIAS, compliance ~0.4..1.4 V, UP / DN mismatch) hold for pll_cp.
+
+  The fix belongs in sky130_ip (ana_cp''s layout); once the package has it, pll_ana can place ana_cp again and pll_cp can
+  go.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  UP:
+    kind: signal_in
+    side: W
+  DN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground

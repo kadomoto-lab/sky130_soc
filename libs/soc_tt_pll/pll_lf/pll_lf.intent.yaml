@@ -1,0 +1,280 @@
+version: 1
+notes: 'Third-order passive loop filter of tt_um_kadomoto_pll: C2 shunt at VCP, R1 + C1 (the zero), R3 + C3 (the third pole)
+  to VCTRL. Values from the loop analysis (README, loop design; loop.py) for Icp = 13..22 uA, Kvco = 214..375 MHz/V (the
+  phase-1 tb_pll_vco; with its corrected windows 242..376), N = 16, fref = 6.9..10.6 MHz, with R +-20 % and C +-10 % (uncorrelated)
+  process spread, which the PDK''s MOSFET corners do not move:
+
+  C1 = nfet_01v8 gate capacitance, 4 x (W 660 = 33 fingers x 20, L 4; gate = VZ, source / drain / body = VSS; 79.5 pF at
+  0.9 V) + 6 x MIM cap_mim_m3_1 30 x 30 (11 pF, stacked over the nMOS rows) = ~91 pF; C2 = 2.33 pF MIM 34 x 34; C3 = 0.49
+  pF MIM 15.5 x 15.5; R1 = 11.0 kOhm, R3 = 7.0 kOhm (res_xhigh_po_1p41, L 7.59 / 4.77 um: 1.41 um wide, ~5 squares, for
+  a body well above the minimum and a contact-head share below 25 %). fz = 1 / (2 pi R1 C1) = 161 kHz, fp2 = 6.2 MHz, fp3
+  = 46 MHz.
+
+  Phase 1 had C1 = 50 pF, C2 2.9 pF, R1 13 k, R3 10 k: with R x 0.8 / C x 0.9 its continuous PM fell to 40.3 deg at K min
+  and with R x 1.2 / C x 1.1 the sampled PM to 33.4 deg at K max (27 deg at 6.9 MHz). The new values keep >= 46 deg continuous
+  and >= 39 deg sampled over the spread, K range and fref range (analysis); s6..s13 check the four spread corners on the
+  real filter (stand-ins pll_lf_r08c09 .. r12c11: the R lengths and C sides scaled, so the transistor-level model moves
+  by exactly the spread).
+
+  Why an nMOS gate for C1: ~3.8 x the MIM''s fF / um2 at 0.9 V (7.5 fF / um2), the MIMs stack over it, and both LVS tools
+  extract it. Phase 2 first used cap_var_hvt varactors (similar C(V)); Undine''s KLayout LVS has no reference mapping for
+  cap_var_* (pll_lf could not match) and their model stalled the transient step at tt 125 C. Its cost is that C1 drops to
+  ~38 % at VZ = 0 (start-up, below the threshold): the loop is faster and less damped during the first microsecond of the
+  acquisition, which the lock testbenches cover (they start from VCTRL = 0); at the locked VZ of 0.7..1.1 V it is in inversion
+  (5.3..6.4 pF per 800 um2 over the corners and -40..125 C). VZ (the C1 node) is a pin: the VCTRL T-switch tap to ua[0]
+  sits there, so leakage integrates on C1.'
+ports:
+  VCP:
+    kind: signal_in
+    side: W
+  VCTRL:
+    kind: signal_out
+    side: E
+  VZ:
+    kind: inout
+    side: S
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VSS: ground
+items:
+- id: g1
+  kind: goal
+  text: 'Phase margin at least 45 deg (sampled loop >= 38 deg) over the whole K = Icp Kvco range (3.5 : 1), fref 6.9..10.6
+    MHz at N = 16 and the R +-20 % / C +-10 % process spread'
+  source:
+    by: agent:tt_pll-phase2
+- id: p1
+  kind: preference
+  text: 'Margin over area: the tile is a 2x2 (phase 2), the filter is its largest block'
+  source:
+    by: agent:tt_pll-phase2
+- id: s1
+  kind: spec
+  text: Total capacitance at VCP 85..105 pF at the locked point (0.9 V)
+  spec:
+    measure: ctot09
+    testbench: tb_pll_lf_cv
+    min: 8.5e-11
+    max: 1.05e-10
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s2
+  kind: spec
+  text: C at 0 V at least 35 % of C at 0.9 V (the nMOS C1 at start-up, below its threshold; the lock specs of the tile,
+    which all start from VCTRL = 0, cover the start-up itself)
+  spec:
+    measure: c_ratio
+    testbench: tb_pll_lf_cv
+    min: 0.35
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s3
+  kind: spec
+  text: Continuous-time phase margin at least 45 deg at K = 2362 / 5129 / 8352 A Hz/V (the K extremes combine -20 / +20
+    % bias with ss -40 / ff 125 C)
+  spec:
+    measure: pm
+    testbench: tb_pll_loop_ac
+    min: 45
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions:
+      tb_pll_loop_ac/Gv.value: &id001
+      - '5.5877e+07'
+      - '1.2133e+08'
+      - '1.9758e+08'
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s4
+  kind: spec
+  text: Phase margin with the sampling lag (e^-sT/2) at least 38 deg at the same K and fref 6.9 / 8.75 / 10.6 MHz (Rlp sets
+    the all-pass tau = T / 4)
+  spec:
+    measure: pm_ap
+    testbench: tb_pll_loop_ac
+    min: 38
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions: &id002
+      tb_pll_loop_ac/Gv.value: *id001
+      tb_pll_loop_ac/Rlp.value:
+      - '36232'
+      - '28571'
+      - '23585'
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s5
+  kind: spec
+  text: Unity-gain frequency 0.25..1.1 MHz at the same K (fref / 35 .. fref / 8)
+  spec:
+    measure: fc
+    testbench: tb_pll_loop_ac
+    min: 250000.0
+    max: 1100000.0
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions:
+      tb_pll_loop_ac/Gv.value: *id001
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s6
+  kind: spec
+  text: 's3 with R x 0.8, C x 0.9 (process spread: stand-in pll_lf_r08c09)'
+  spec:
+    measure: pm
+    testbench: tb_pll_loop_ac
+    min: 45
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions:
+      tb_pll_loop_ac/Gv.value: *id001
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s7
+  kind: spec
+  text: s4 with R x 0.8, C x 0.9 (stand-in pll_lf_r08c09), fref 6.9..10.6 MHz
+  spec:
+    measure: pm_ap
+    testbench: tb_pll_loop_ac
+    min: 38
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions: *id002
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s8
+  kind: spec
+  text: 's3 with R x 0.8, C x 1.1 (process spread: stand-in pll_lf_r08c11)'
+  spec:
+    measure: pm
+    testbench: tb_pll_loop_ac
+    min: 45
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions:
+      tb_pll_loop_ac/Gv.value: *id001
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c11
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s9
+  kind: spec
+  text: s4 with R x 0.8, C x 1.1 (stand-in pll_lf_r08c11), fref 6.9..10.6 MHz
+  spec:
+    measure: pm_ap
+    testbench: tb_pll_loop_ac
+    min: 38
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions: *id002
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c11
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s10
+  kind: spec
+  text: 's3 with R x 1.2, C x 0.9 (process spread: stand-in pll_lf_r12c09)'
+  spec:
+    measure: pm
+    testbench: tb_pll_loop_ac
+    min: 45
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions:
+      tb_pll_loop_ac/Gv.value: *id001
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r12c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s11
+  kind: spec
+  text: s4 with R x 1.2, C x 0.9 (stand-in pll_lf_r12c09), fref 6.9..10.6 MHz
+  spec:
+    measure: pm_ap
+    testbench: tb_pll_loop_ac
+    min: 38
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions: *id002
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r12c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s12
+  kind: spec
+  text: 's3 with R x 1.2, C x 1.1 (process spread: stand-in pll_lf_r12c11)'
+  spec:
+    measure: pm
+    testbench: tb_pll_loop_ac
+    min: 45
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions:
+      tb_pll_loop_ac/Gv.value: *id001
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r12c11
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s13
+  kind: spec
+  text: s4 with R x 1.2, C x 1.1 (stand-in pll_lf_r12c11), fref 6.9..10.6 MHz
+  spec:
+    measure: pm_ap
+    testbench: tb_pll_loop_ac
+    min: 38
+    corners:
+    - tt
+    temps:
+    - 27
+    conditions: *id002
+    substitute:
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r12c11
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2

@@ -1,0 +1,46 @@
+version: 1
+notes: 'Supply decoupling of tt_um_kadomoto_pll: nfet_01v8 W 10 L 4 x 48 as gate capacitors (gate = VDD, source / drain
+  / body = VSS; layout: two 24-finger PCells), ~15 pF between VDPWR and VGND (phase 2: doubled, the 2x2 tile has the room).
+  It is next to the charge pump and VCO, whose supply pushing (ana_vco_cs: up to ~100 MHz/V at ss -40 C) turns supply noise
+  into phase noise. L = 4 um: long gates keep the series resistance of the channel well below the decap''s impedance at
+  the 140 MHz ring frequency (the channel''s RC corner is ~1 GHz) and the area efficiency close to Cox.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Capacitance at 1.8 V at least 13 pF
+  spec:
+    measure: cdec
+    testbench: tb_pll_decap
+    min: 1.3e-11
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s2
+  kind: spec
+  text: Leakage at 1.8 V at most 20 nA at 125 C
+  spec:
+    measure: ileak_na
+    testbench: tb_pll_decap_leak
+    max: 20.0
+    corners:
+    - tt
+    - ff
+    temps:
+    - 125
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2

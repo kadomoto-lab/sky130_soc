@@ -1,0 +1,10 @@
+# feasibility fixture: more nets than pins (10 on uo, 7 on ua).
+kind: tt-analog-tile
+lib: fx_nets
+cell: tt_nets
+top_module: tt_um_fixture_nets
+tiles: 1x2
+info: {title: "nets fixture", author: fixture, language: Analog, clock_hz: 0, description: "too many nets"}
+pins:
+  uo: {"0..9": {net: "d[{i}]", desc: "data bit {i}"}}
+  ua: {"0..6": {net: "a{i}", desc: "analog {i}"}}

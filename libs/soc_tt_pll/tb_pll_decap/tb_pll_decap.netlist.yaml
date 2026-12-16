@@ -1,0 +1,27 @@
+version: 1
+ports: []
+instances:
+  Vb:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vb, m: '0'}
+  Rb:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: vb, M: vdd}
+  Iac:
+    symbol: devices/isource.sym
+    props: {value: dc 0 ac 1}
+    pins: {p: '0', m: vdd}
+  xdc:
+    symbol: soc_tt_pll/pll_decap/pll_decap.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.ac dec 10 10k 10meg
+
+      .meas ac vim FIND vi(vdd) AT=100k
+
+      .meas ac cdec param=''-1/(2*3.14159265*100k*vim)'''}

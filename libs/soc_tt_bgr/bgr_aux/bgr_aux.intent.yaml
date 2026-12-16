@@ -1,0 +1,86 @@
+version: 1
+notes: 'Own analog cell of tt_bgr: (1) RC low-pass between ana_bgr''s VREF and ana_vbuf''s VIN: XR1 res_xhigh_po_0p35
+  L 35 um (~200 kOhm) and XMC, 10 x nfet_01v8 W 6.4 / L 4 um as a gate capacitor (gate on VF, source / drain / body
+  on VSS; in inversion at 1.15 V: ~2.1 pF). With ana_bgr''s ~100 kOhm output resistance the pole sits near 250 kHz;
+  ana_bgr itself sees the capacitor only through XR1 (its intent: load VREF with at most a few pF). VF goes only
+  to a gate: no DC error. (2) XMS, nfet W 2 / L 0.15 um in series with the buffer bias (ana_ibias_bmr IOUT_P0 ->
+  ana_vbuf IBIAS), gate EN from the glue: EN low cuts the bias and the buffer''s tail currents. An nMOS (not a pMOS)
+  because the IBIAS node sits at ~0.7 V: gate 1.8 V gives |Vgs| ~1.1 V. Disabled (EN low), ana_vbuf is not off:
+  its output stage still holds ua[0] at 1.1 .. 1.35 V into a 1 MOhm meter, also with IBIAS shorted to VSS (runs
+  2026-12-15, scratch v3s_bgr); a pull-down on ua[0] then fights it (about 1100 uA at ff -40 C). A disable that
+  releases ua[0] needs a supply switch for ana_vbuf.'
+ports:
+  VREF:
+    kind: signal_in
+    side: N
+  VF:
+    kind: signal_out
+    side: E
+  IIN:
+    kind: bias_in
+    side: W
+  IOUT:
+    kind: signal_out
+    side: E
+  EN:
+    kind: signal_in
+    side: W
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: 'RC filter VREF -> VF: -3 dB frequency 120 .. 500 kHz with a 100 kOhm source (ana_bgr''s output resistance)'
+  spec:
+    measure: f3db
+    testbench: tb_bgr_aux
+    min: 120000.0
+    max: 500000.0
+    corners:
+    - tt
+    - ss
+    - ff
+- id: s2
+  kind: spec
+  text: 'RC filter: DC gain VREF -> VF within 0.1 % (no DC path from VF)'
+  spec:
+    measure: abs(g0-1)
+    testbench: tb_bgr_aux
+    max: 0.001
+    corners:
+    - tt
+    - ss
+    - ff
+- id: s3
+  kind: spec
+  text: 'bias switch on (EN 1.8 V): drop at ~10 uA (IOUT at 0.7 V) under 50 mV'
+  spec:
+    measure: von
+    testbench: tb_bgr_aux_sw
+    max: 0.05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s4
+  kind: spec
+  text: 'bias switch off (EN 0): leakage at 1.8 V across it under 1 nA'
+  spec:
+    measure: abs(ioff)
+    testbench: tb_bgr_aux_sw
+    max: 1.0e-09
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125

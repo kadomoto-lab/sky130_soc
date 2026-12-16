@@ -1,0 +1,22 @@
+# job 20261207-200035-000c, cell tb_tt_sar8_ctl, state done, 488 s, options {"corner": "tt", "temp": 27.0}
+# (short copy: header, warnings, .meas results, tail)
+Undine: models: sky130.lib.spice section tt as a copy reduced to the 42 of its 650 cards this netlist can reach (<undine model cache>/sky130A-8afc8346a57f-sky130.lib.spice-tt-b79bf39dfcb6b066aa22.spice)
+
+Note: No compatibility mode selected!
+
+Warning: redefinition of .subckt sky130_fd_pr__diode_pw2nd_05v5, ignored
+
+Circuit: ** sch_path: libs/soc_tt_sar/tb_tt_sar8_ctl/tb_tt_sar8_ctl.sch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Warning: dpw2nd_05v5_rs0: IKR too small - model effect disabled!
+busy_dis            =  2.72955e-09 at=  1.20067e-06
+samp_dis            =  2.74312e-09 at=  3.00200e-07
+c_en                =  1.00000e+02
+busy_rst            =  2.70603e-09
+c_rst               =  0.00000e+00
+c_rec               =  1.00000e+02
+ctl_ok              =  1.00000e+00
+
+binary raw file "out.raw"
+ngspice-47 done

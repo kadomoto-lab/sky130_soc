@@ -1,0 +1,409 @@
+undine: request id 043af20a69ab4e068fbcd2ef1fd9eef2
+{
+  "specs": [
+    {
+      "id": "s1",
+      "text": "Resolution 8 bits: the DC test converts codes 0x02 .. 0xFD (plain binary on uo_out[7:0]); the largest code is at least 253 (full scale reached)",
+      "measure": "cmax",
+      "min": 253.0,
+      "max": null,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 253.0,
+      "margin": 0.0,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s2",
+      "text": "Conversion time at clk = 10 MHz (continuous mode, ui_in[0] = ena = 1): 10 clocks = 1.0 us from one done rising edge to the next (2 sample + 8 bit cycles; 1 MS/s), within 1.0 +- 0.01 us",
+      "measure": "tconv",
+      "min": 9.9e-07,
+      "max": 1.01e-06,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 1e-06,
+      "margin": 1e-08,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s3",
+      "text": "DC transfer at tt 27 C, VREFP = 1.8 V and VCM = 0.9 V through the TT pin model (50 Ohm source, 4.5 pF pad, 500 Ohm mux, 0.5 pF tile side), clk 10 MHz: 8 DC inputs at code centres from near 0 to near full scale (codes 2, 17, 64, 100, 128, 192, 240, 253), largest |code - round(VIN / LSB - 0.5)| at most 1 LSB. The metric is quantised: with inputs at code centres it reads 0 while the transfer error is under 0.5 LSB and 1 up to 1.5 LSB (s12 and the README give the analog error terms)",
+      "measure": "errmax",
+      "min": null,
+      "max": 1.0,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 1.0,
+      "margin": 0.0,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s4",
+      "text": "DC transfer over corners (tt / ss / ff x -40 / 27 / 125 C), same test: largest code error at most 2 LSB (offset + gain + INL)",
+      "measure": "errmax",
+      "min": null,
+      "max": 2.0,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 1.0,
+      "margin": 1.0,
+      "worst_at": {
+        "corner": "tt",
+        "temp": -40.0
+      },
+      "points_met": "9/9",
+      "job": "20261205-181553-0007"
+    },
+    {
+      "id": "s5",
+      "text": "Input range: VIN 0 .. VREFP (1.8 V): VIN = 17.6 mV gives a code of at most 3 and VIN = 1.7824 V a code of at least 252 (no code saturation inside the range)",
+      "measure": "range_ok",
+      "min": 1.0,
+      "max": null,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 1.0,
+      "margin": 0.0,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s6",
+      "text": "VREFP droop at the strobe after the MSB decision (worst case: VIN near 0, the MSB trial switches the 128 units back): VREFP inside the tile within 0.5 LSB (3.5 mV) of its settled value at the falling clk edge of the bit-6 trial, with the TT pin model and the sar_decap on ua[1]",
+      "measure": "vref_err",
+      "min": null,
+      "max": 0.0035,
+      "testbench": "soc_tt_sar/tb_tt_sar8_vref",
+      "status": "met",
+      "worst": 0.000328826,
+      "margin": 0.003171,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0011"
+    },
+    {
+      "id": "s7",
+      "text": "VREFP droop at the strobe over corners (tt / ss / ff x -40 / 125 C) within 0.5 LSB",
+      "measure": "vref_err",
+      "min": null,
+      "max": 0.0035,
+      "testbench": "soc_tt_sar/tb_tt_sar8_vref",
+      "status": "met",
+      "worst": 0.000385209,
+      "margin": 0.003115,
+      "worst_at": {
+        "corner": "ff",
+        "temp": 125.0
+      },
+      "points_met": "6/6",
+      "job": "20261205-194637-0002"
+    },
+    {
+      "id": "s8",
+      "text": "Differential nonlinearity from the code-transition sweep (tb_tt_sar8_ramp: VIN over codes 123 .. 134 around the major carry, 1 conversion per 0.25 LSB; code widths of 124 .. 132): |DNL| at most 0.5 LSB, no missing code. Resolution 0.25 LSB (a width of 4 steps reads as DNL 0, so a pass means |DNL| < 0.25 .. 0.5); tt 27 C only, nominal capacitors (no mismatch: the package's ana_cdac8 mismatch / ENOB results apply to the real C-DAC)",
+      "measure": "dnlmax",
+      "min": null,
+      "max": 0.5,
+      "testbench": "soc_tt_sar/tb_tt_sar8_ramp",
+      "status": "met",
+      "worst": 0.0,
+      "margin": 0.5,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0020"
+    },
+    {
+      "id": "s9",
+      "text": "Integral nonlinearity estimate from the DC test (code errors after removing the end-point line): at most 1 LSB at tt 27 C. Coarse: 8 quantised codes, so 0.5 LSB of it can be quantisation alone",
+      "measure": "inlmax",
+      "min": null,
+      "max": 1.0,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 0.609562,
+      "margin": 0.3904,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s10",
+      "text": "Supply current from VDPWR at clk = 10 MHz, continuous conversion, at most 200 uA (tt 27 C)",
+      "measure": "iddabs",
+      "min": null,
+      "max": 0.0002,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 2.34296e-05,
+      "margin": 0.0001766,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s11",
+      "text": "Testbench sanity: VCM at the tile pin before the first conversion within 2 mV of 0.9 V (catches a lost diode_2 model override, see the README: VCM would sit near 0.47 V)",
+      "measure": "vcm0_err",
+      "min": null,
+      "max": 0.002,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 9.90486e-05,
+      "margin": 0.001901,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s12",
+      "text": "Sampling error: the top plate 5 ns after SAMPLE falls minus the source voltage, over the 8 DC inputs: spread (largest - smallest; the VIN-dependent part, a gain error) at most 0.75 LSB (5.27 mV) with the TT pin model, over tt / ss / ff x -40 / 27 / 125 C",
+      "measure": "ped_spread",
+      "min": null,
+      "max": 0.005273,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 0.00444378,
+      "margin": 0.0008292,
+      "worst_at": {
+        "corner": "ff",
+        "temp": 125.0
+      },
+      "points_met": "9/9",
+      "job": "20261205-194457-0013"
+    },
+    {
+      "id": "s13",
+      "text": "VIN pin kick: when sampling starts, the C-DAC's 5.1 pF and the bootstrap circuit draw charge through the 500 Ohm mux. The VIN tile pin stays above -0.3 V (no forward-biased junction) in every conversion after the first one after reset (the first starts from the reset code 0x00 and is reported, not specified: vin_min0)",
+      "measure": "vin_min",
+      "min": -0.3,
+      "max": null,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": -0.109516,
+      "margin": 0.1905,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s14",
+      "text": "Average VREFP current at most 6.4 uA (tt 27 C, continuous conversion): its DC drop over the pin path's 550 Ohm stays under 0.5 LSB (3.5 mV) of gain error",
+      "measure": "irefabs",
+      "min": null,
+      "max": 6.4e-06,
+      "testbench": "soc_tt_sar/tb_tt_sar8_dc",
+      "status": "met",
+      "worst": 5.05608e-06,
+      "margin": 1.344e-06,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0006"
+    },
+    {
+      "id": "s15",
+      "text": "Control: with ena low (ui_in[0] high) no conversion starts (busy and sample stay low); with ena high the first code is right (+-1); rst_n low in mid-conversion clears busy and the code at once; after its release the next code is right (+-1) (tb_tt_sar8_ctl)",
+      "measure": "ctl_ok",
+      "min": 1.0,
+      "max": null,
+      "testbench": "soc_tt_sar/tb_tt_sar8_ctl",
+      "status": "met",
+      "worst": 1.0,
+      "margin": 0.0,
+      "worst_at": {},
+      "points_met": "1/1",
+      "job": "20261205-175321-0039"
+    }
+  ],
+  "met": "15/15",
+  "runs": {
+    "new": 0,
+    "reused": 19,
+    "reused_ran": "2026-12-05 18:03:25 .. 2026-12-05 20:13:10",
+    "note": "reused: runs on exactly the same inputs (netlist, models, options) that had already run, when they ran; fresh: true runs them all anew"
+  },
+  "points": [
+    {
+      "point": {},
+      "score": 0.0,
+      "values": {
+        "s1": 253.0,
+        "s2": 1e-06,
+        "s3": 1.0,
+        "s5": 1.0,
+        "s6": 0.000328826,
+        "s8": 0.0,
+        "s9": 0.609562,
+        "s10": 2.34296e-05,
+        "s11": 9.90486e-05,
+        "s13": -0.109516,
+        "s14": 5.05608e-06,
+        "s15": 1.0
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-175321-0006",
+        "tb_tt_sar8_vref": "20261205-175321-0011",
+        "tb_tt_sar8_ramp": "20261205-175321-0020",
+        "tb_tt_sar8_ctl": "20261205-175321-0039"
+      },
+      "reused": "2026-12-05 18:03:25"
+    },
+    {
+      "point": {
+        "corner": "tt",
+        "temp": -40.0
+      },
+      "score": 0.3258,
+      "values": {
+        "s4": 1.0,
+        "s7": 0.000321654,
+        "s12": 0.00355485
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-181553-0007",
+        "tb_tt_sar8_vref": "20261205-181554-0002"
+      },
+      "reused": "2026-12-05 19:27:44"
+    },
+    {
+      "point": {
+        "corner": "tt",
+        "temp": 27.0
+      },
+      "score": 0.2712,
+      "values": {
+        "s4": 1.0,
+        "s12": 0.00384275
+      },
+      "not_met": [],
+      "job": "20261205-181554-0010",
+      "reused": "2026-12-05 18:33:53"
+    },
+    {
+      "point": {
+        "corner": "tt",
+        "temp": 125.0
+      },
+      "score": 0.1919,
+      "values": {
+        "s4": 1.0,
+        "s7": 0.000327157,
+        "s12": 0.00426131
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-183446-000e",
+        "tb_tt_sar8_vref": "20261205-184913-000c"
+      },
+      "reused": "2026-12-05 18:49:13"
+    },
+    {
+      "point": {
+        "corner": "ss",
+        "temp": -40.0
+      },
+      "score": 0.3466,
+      "values": {
+        "s4": 1.0,
+        "s7": 0.000292714,
+        "s12": 0.00344515
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-190251-000c",
+        "tb_tt_sar8_vref": "20261205-191653-0000"
+      },
+      "reused": "2026-12-05 19:18:52"
+    },
+    {
+      "point": {
+        "corner": "ss",
+        "temp": 27.0
+      },
+      "score": 0.3611,
+      "values": {
+        "s4": 1.0,
+        "s12": 0.00336906
+      },
+      "not_met": [],
+      "job": "20261205-191852-0004",
+      "reused": "2026-12-05 19:32:04"
+    },
+    {
+      "point": {
+        "corner": "ss",
+        "temp": 125.0
+      },
+      "score": 0.2072,
+      "values": {
+        "s4": 1.0,
+        "s7": 0.000305636,
+        "s12": 0.00418063
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-193054-000a",
+        "tb_tt_sar8_vref": "20261205-193054-001f"
+      },
+      "reused": "2026-12-05 19:38:54"
+    },
+    {
+      "point": {
+        "corner": "ff",
+        "temp": -40.0
+      },
+      "score": 0.2736,
+      "values": {
+        "s4": 1.0,
+        "s7": 0.000367459,
+        "s12": 0.00383025
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-193204-000e",
+        "tb_tt_sar8_vref": "20261205-194456-000c"
+      },
+      "reused": "2026-12-05 19:46:37"
+    },
+    {
+      "point": {
+        "corner": "ff",
+        "temp": 27.0
+      },
+      "score": 0.2468,
+      "values": {
+        "s4": 1.0,
+        "s12": 0.00397147
+      },
+      "not_met": [],
+      "job": "20261205-194457-0000",
+      "reused": "2026-12-05 20:13:10"
+    },
+    {
+      "point": {
+        "corner": "ff",
+        "temp": 125.0
+      },
+      "score": 0.1573,
+      "values": {
+        "s4": 1.0,
+        "s7": 0.000385209,
+        "s12": 0.00444378
+      },
+      "not_met": [],
+      "jobs": {
+        "tb_tt_sar8_dc": "20261205-194457-0013",
+        "tb_tt_sar8_vref": "20261205-194637-0002"
+      },
+      "reused": "2026-12-05 19:55:18"
+    }
+  ]
+}

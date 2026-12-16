@@ -1,0 +1,369 @@
+version: 1
+notes: 'tt_um_kadomoto_sar8: an 8-bit SAR ADC as a Tiny Tapeout 1x2 analog tile (1.8 V template, 3 analog pins). ana_cdac8
+  (MIM C-DAC, bootstrapped top-plate sampling) + ana_comp_strongarm (StrongARM with NOR SR latch) + dig_sar_ctrl (hardened
+  SAR controller) + tt_sar8_glue (TT-facing standard-cell glue macro) + two sar_decap (VREFP, VCM) + a diode_2 on ua[0]
+  (placed at the comparator''s INN, critique P3).
+
+  Pins: ua[2] = VIN (0 .. VREFP), ua[1] = VREFP (1.8 V nominal, decoupled on chip), ua[0] = VCM (VREFP / 2 = 0.9 V, comparator
+  INN, decoupled on chip, antenna diode). VREFN is tied to VGND at the CDAC. clk = conversion clock, 10 MHz nominal (the
+  specified operating point, critique P4); rst_n; ui_in[0] = start (held high: continuous conversion; gated by ena). uo_out[7:0]
+  = dout (plain binary, updated with done), uio_out[0] = done, [1] = busy, [2] = sample, [3] = cmp (monitors), uio_oe[3:0]
+  = 1, uio_oe[7:4] = 0, uio_out[7:4] = 0. ui_in[7:1] and uio_in are unused (no ports: LVS sees labelled pins only).
+
+  Sequence (dig_sar_ctrl, SAMPLE_CYCLES = 2): 2 clocks of sampling with D = 1000_0000, then 8 bit cycles, MSB first; the
+  comparator strobes on clk''s falling edge (cmp_clk = ~clk, from the glue), the controller samples cmp on the rising edge.
+  One conversion = 10 clocks = 1 us at 10 MHz (1 MS/s).
+
+  Testbenches model each analog pin with the TT pin model (x1); dig_sar_ctrl and the glue are simulated at transistor level
+  (their gate-level schematics as sky130_fd_sc_hd SPICE).
+
+  DC error budget (README, DC accuracy and the post-layout attribution), uncalibrated: a VIN-dependent sampling pedestal
+  (charge injection of the bootstrapped switch through the 500 Ohm source impedance: nearly linear in VIN, so mostly gain
+  error); post-layout a +0.68 % gain error, 0.58 % of it from ana_cdac8''s own 25.7 fF top plate to ground (a read-only
+  package cell), -1.08 LSB of analog error at code 2 (C extraction; -1.18 LSB RC); plus the comparator''s in-situ threshold
+  of about +2 .. +4 mV (0.3 .. 0.5 LSB: its kickback on the floating top plate against the decoupled VCM). Uncalibrated
+  that is 1 LSB of code error in the schematic and 1 .. 2 LSB post-layout (s4: at most 2 LSB). Offset and gain depend on
+  the pin impedance, so the tile is specified with a two-point calibration (decision of 2026-12-06: re-spec s3 rather than
+  change ana_cdac8): the bench takes offset and gain from two inputs at codes 17 and 240 with the real source (docs/info.md),
+  and what is left is the C-DAC''s weight error, 0.04 LSB in the schematic and 0.17 LSB post-layout (s3, limit 0.5 LSB),
+  plus the comparator threshold''s variation from decision to decision (s17 bounds it at 0.25 LSB; the runs show at least
+  0.02 .. 0.04 LSB where an input sits near a boundary). The threshold''s +2 .. +4 mV itself moves mostly with the pin impedance,
+  between source variants; it is an offset and calibrated out with the rest.'
+ports:
+  clk:
+    kind: clock
+    side: N
+  rst_n:
+    kind: signal_in
+    side: N
+  ena:
+    kind: signal_in
+    side: N
+  ui_in[0]:
+    kind: signal_in
+    side: N
+  uo_out[0]:
+    kind: signal_out
+    side: N
+  uo_out[1]:
+    kind: signal_out
+    side: N
+  uo_out[2]:
+    kind: signal_out
+    side: N
+  uo_out[3]:
+    kind: signal_out
+    side: N
+  uo_out[4]:
+    kind: signal_out
+    side: N
+  uo_out[5]:
+    kind: signal_out
+    side: N
+  uo_out[6]:
+    kind: signal_out
+    side: N
+  uo_out[7]:
+    kind: signal_out
+    side: N
+  uio_out[0]:
+    kind: signal_out
+    side: N
+  uio_out[1]:
+    kind: signal_out
+    side: N
+  uio_out[2]:
+    kind: signal_out
+    side: N
+  uio_out[3]:
+    kind: signal_out
+    side: N
+  uio_out[4]:
+    kind: signal_out
+    side: N
+  uio_out[5]:
+    kind: signal_out
+    side: N
+  uio_out[6]:
+    kind: signal_out
+    side: N
+  uio_out[7]:
+    kind: signal_out
+    side: N
+  uio_oe[0]:
+    kind: signal_out
+    side: N
+  uio_oe[1]:
+    kind: signal_out
+    side: N
+  uio_oe[2]:
+    kind: signal_out
+    side: N
+  uio_oe[3]:
+    kind: signal_out
+    side: N
+  uio_oe[4]:
+    kind: signal_out
+    side: N
+  uio_oe[5]:
+    kind: signal_out
+    side: N
+  uio_oe[6]:
+    kind: signal_out
+    side: N
+  uio_oe[7]:
+    kind: signal_out
+    side: N
+  ua[0]:
+    kind: bias_in
+    side: S
+  ua[1]:
+    kind: bias_in
+    side: S
+  ua[2]:
+    kind: signal_in
+    side: S
+  VDPWR:
+    kind: supply
+  VGND:
+    kind: ground
+supplies:
+  VDPWR: supply
+  VGND: ground
+items:
+- id: s1
+  kind: spec
+  text: 'Resolution 8 bits: the DC test converts codes 0x02 .. 0xFD (plain binary on uo_out[7:0]); the largest code is at
+    least 253 (full scale reached)'
+  spec:
+    measure: cmax
+    min: 253
+    testbench: tb_tt_sar8_dc
+- id: s2
+  kind: spec
+  text: 'Conversion time at clk = 10 MHz (continuous mode, ui_in[0] = ena = 1): 10 clocks = 1.0 us from one done rising
+    edge to the next (2 sample + 8 bit cycles; 1 MS/s), within 1.0 +- 0.01 us'
+  spec:
+    measure: tconv
+    min: 9.9e-07
+    max: 1.01e-06
+    testbench: tb_tt_sar8_dc
+- id: s3
+  kind: spec
+  text: 'Analog DC error after a two-point calibration (offset and gain): the sampled-input / C-DAC error, quantisation-free,
+    over tt / ss / ff x -40 / 27 / 125 C: VREFP = 1.8 V and VCM = 0.9 V through the TT pin model (50 Ohm source, 4.5 pF
+    pad, 500 Ohm mux, 0.5 pF tile side), clk 10 MHz, the 8 DC inputs of tb_tt_sar8_dc at code centres (codes 2, 17, 64,
+    100, 128, 192, 240, 253). Measured per conversion: the input the converter effectively resolves, x = (code | 1) + (v(top)
+    - v(ua[0])) / LSB, read 1 ns before the conversion''s last comparator strobe (the C-DAC then holds the trial code |
+    1 and the top plate the final residue), and its error e = x - (c + 0.5) (ea0 .. ea7). The calibration is the line through
+    e at the inputs at codes 17 and 240, the two inputs the bench procedure takes offset and gain from (docs/info.md: well
+    inside the code range, so that averaging and dither there never clip at code 0 or 255); after removing it, the largest
+    |residual| at the six other inputs (calerr; the end inputs 2 and 253, extrapolated, included) is at most 0.5 LSB. In
+    it: the sampling pedestal''s nonlinear part, the C-DAC''s weight errors (its extracted fringe post-layout) and the kickback
+    the strobes leave on the top plate. Not in it, by construction: the comparator''s decisions (its threshold, the threshold''s
+    variation from decision to decision, a wrong bit decision: the codes are checked by s4, s9, s16 and s17), capacitor
+    mismatch (nominal capacitors: the package''s ana_cdac8 mismatch / ENOB results apply), and the accuracy of the calibration
+    on the bench (it needs sub-LSB end points). Uncalibrated, s4 bounds the code error at 2 LSB over the same corners, s18
+    the end-to-end gain error (gain_pct, +0.68 % post-layout at tt 27 C, 0.58 % of it ana_cdac8''s own top-plate parasitic)
+    and s19 the uncalibrated analog error (eamax). Post-layout it is checked at tt 27 C (README: the corner runs of the
+    extracted tile)'
+  spec:
+    measure: calerr
+    max: 0.5
+    testbench: tb_tt_sar8_dc
+    corners: &id001
+    - tt
+    - ss
+    - ff
+    temps: &id002
+    - -40
+    - 27
+    - 125
+- id: s4
+  kind: spec
+  text: 'DC transfer over corners (tt / ss / ff x -40 / 27 / 125 C), same test, uncalibrated: largest |code - round(VIN
+    / LSB - 0.5)| at most 2 LSB (offset + gain + INL + the comparator''s threshold; the code metric is quantised: inputs
+    at code centres read 2 from 1.5 LSB of transfer error on). This is what the tile does without the two-point calibration
+    of s3'
+  spec:
+    measure: errmax
+    max: 2.0
+    testbench: tb_tt_sar8_dc
+    corners: *id001
+    temps: *id002
+- id: s5
+  kind: spec
+  text: 'Input range: VIN 0 .. VREFP (1.8 V): VIN = 17.6 mV gives a code of at most 3 and VIN = 1.7824 V a code of at least
+    252 (no code saturation inside the range)'
+  spec:
+    measure: range_ok
+    min: 1
+    testbench: tb_tt_sar8_dc
+- id: s6
+  kind: spec
+  text: 'VREFP droop at the strobe after the MSB decision (worst case: VIN near 0, the MSB trial switches the 128 units
+    back): VREFP inside the tile within 0.5 LSB (3.5 mV) of its settled value at the falling clk edge of the bit-6 trial,
+    with the TT pin model and the sar_decap on ua[1]'
+  spec:
+    measure: vref_err
+    max: 0.0035
+    testbench: tb_tt_sar8_vref
+- id: s7
+  kind: spec
+  text: VREFP droop at the strobe over corners (tt / ss / ff x -40 / 125 C) within 0.5 LSB
+  spec:
+    measure: vref_err
+    max: 0.0035
+    testbench: tb_tt_sar8_vref
+    corners: *id001
+    temps:
+    - -40
+    - 125
+- id: s8
+  kind: spec
+  text: 'Differential nonlinearity from the code-transition sweep (tb_tt_sar8_ramp: VIN over codes 123 .. 134 around the
+    major carry, 1 conversion per 0.25 LSB; code widths of 124 .. 132): |DNL| at most 0.5 LSB, no missing code. Resolution
+    0.25 LSB (a width of 4 steps reads as DNL 0, so a pass means |DNL| < 0.25 .. 0.5); tt 27 C only, nominal capacitors
+    (no mismatch: the package''s ana_cdac8 mismatch / ENOB results apply to the real C-DAC)'
+  spec:
+    measure: dnlmax
+    max: 0.5
+    testbench: tb_tt_sar8_ramp
+- id: s9
+  kind: spec
+  text: 'Integral nonlinearity estimate from the DC codes at tt 27 C: the code errors after removing the end-point line
+    through the quantised codes of the lowest and highest test inputs (the code error a two-point calibration on single
+    conversions leaves), at most 1 LSB. Kept beside s3 because it is the one DC check on the whole chain as the output shows
+    it, the comparator''s threshold and its decision-to-decision variation included, which s3''s top-plate measure leaves
+    out. Coarse: 8 single conversions at code centres, so up to about 1 LSB of it can be quantisation (each code''s own
+    rounding plus the end codes'' rounding, which tilts the line); s3 is the quantisation-free figure, s16 the same estimate
+    over corners and s17 the quantisation-free check on the decisions'
+  spec:
+    measure: inlmax
+    max: 1.0
+    testbench: tb_tt_sar8_dc
+- id: s10
+  kind: spec
+  text: Supply current from VDPWR at clk = 10 MHz, continuous conversion, at most 200 uA (tt 27 C)
+  spec:
+    measure: iddabs
+    max: 0.0002
+    testbench: tb_tt_sar8_dc
+- id: s11
+  kind: spec
+  text: 'Testbench sanity: VCM at the tile pin before the first conversion within 2 mV of 0.9 V (catches a lost diode_2
+    model override, see the README: VCM would sit near 0.47 V)'
+  spec:
+    measure: vcm0_err
+    max: 0.002
+    testbench: tb_tt_sar8_dc
+- id: s12
+  kind: spec
+  text: 'Sampling error: the top plate 5 ns after SAMPLE falls minus the source voltage, over the 8 DC inputs: spread (largest
+    - smallest; the VIN-dependent part, a gain error) at most 0.75 LSB (5.27 mV) with the TT pin model, over tt / ss / ff
+    x -40 / 27 / 125 C'
+  spec:
+    measure: ped_spread
+    max: 0.005273
+    testbench: tb_tt_sar8_dc
+    corners: *id001
+    temps: *id002
+- id: s13
+  kind: spec
+  text: 'VIN pin kick: when sampling starts, the C-DAC''s 5.1 pF and the bootstrap circuit draw charge through the 500 Ohm
+    mux. The VIN tile pin stays above -0.3 V (no forward-biased junction) in every conversion after the first one after
+    reset (the first starts from the reset code 0x00 and is reported, not specified: vin_min0)'
+  spec:
+    measure: vin_min
+    min: -0.3
+    testbench: tb_tt_sar8_dc
+- id: s14
+  kind: spec
+  text: 'Average VREFP current at most 6.4 uA (tt 27 C, continuous conversion): its DC drop over the pin path''s 550 Ohm
+    stays under 0.5 LSB (3.5 mV) of gain error'
+  spec:
+    measure: irefabs
+    max: 6.4e-06
+    testbench: tb_tt_sar8_dc
+- id: s15
+  kind: spec
+  text: 'Control: with ena low (ui_in[0] high) no conversion starts (busy and sample stay low); with ena high the first
+    code is right (+-1); rst_n low in mid-conversion clears busy and the code at once; after its release the next code is
+    right (+-1) (tb_tt_sar8_ctl)'
+  spec:
+    measure: ctl_ok
+    min: 1
+    testbench: tb_tt_sar8_ctl
+- id: s16
+  kind: spec
+  text: 'The INL estimate of s9 (inlmax: the DC codes after the end-point line through the quantised end codes) over tt
+    / ss / ff x -40 / 27 / 125 C: at most 1.5 LSB. The calibrated check on the codes themselves at every corner: up to about
+    1 LSB of it is quantisation (s9), so 1.5 LSB leaves 0.5 LSB for the analog residual (s3) plus the comparator''s threshold
+    variation; a wrong bit decision larger than that shows here'
+  spec:
+    measure: inlmax
+    max: 1.5
+    testbench: tb_tt_sar8_dc
+    corners: *id001
+    temps: *id002
+- id: s17
+  kind: spec
+  text: 'Comparator decisions consistent with the analog input, quantisation-free, over tt / ss / ff x -40 / 27 / 125 C
+    (tb_tt_sar8_dc, the 8 DC conversions): with x the input each conversion effectively resolves (s3), w = x - code lies
+    in [th, th + 1) for every conversion when the comparator decides every bit at one common threshold th (code = floor(x
+    - th)). The window max w - min w over the 8 conversions (cwin) is at most 1.25 LSB: 1 LSB of code width plus 0.25 LSB
+    (1.76 mV) for the threshold''s variation from decision to decision (kickback, the residue''s history). A wrong bit decision
+    beyond that, at any of the 8 bits of a conversion, widens the window by its size. It is the check on what s3 leaves
+    out; it sees an inconsistency only where a test input sits near a decision boundary, so it is a lower bound on the variation,
+    not a measurement of it'
+  spec:
+    measure: cwin
+    max: 1.25
+    testbench: tb_tt_sar8_dc
+    corners: *id001
+    temps: *id002
+- id: s18
+  kind: spec
+  text: 'End-to-end gain error, uncalibrated, over tt / ss / ff x -40 / 27 / 125 C: gain_pct = 100 (ea7 - ea0) / 251 (s3''s
+    analog error at the inputs at codes 253 and 2) within +-1.5 %. It bounds the gain the bench calibration has to correct:
+    +0.04 % in the schematic and +0.68 % post-layout at tt 27 C, most of it the C-DAC''s own top-plate parasitic; a regression
+    there (more parasitic) shows here and not in s3, which calibrates it out'
+  spec:
+    measure: gain_pct
+    min: -1.5
+    max: 1.5
+    testbench: tb_tt_sar8_dc
+    corners: *id001
+    temps: *id002
+- id: s19
+  kind: spec
+  text: 'Uncalibrated analog DC error (offset + gain + INL, without the comparator''s threshold) over tt / ss / ff x -40
+    / 27 / 125 C: eamax = max |ea0 .. ea7| (s3) at most 1.5 LSB. With s18 it bounds the offset the bench calibration takes
+    out (largest at code 2 post-layout: -1.08 LSB at tt 27 C, C extraction)'
+  spec:
+    measure: eamax
+    max: 1.5
+    testbench: tb_tt_sar8_dc
+    corners: *id001
+    temps: *id002
+- id: x1
+  kind: context
+  text: 'TT analog pin model in every tile testbench (tinytapeout.com/specs/analog: < 500 Ohm, < 5 pF from pad to ua[]):
+    ideal source, 50 Ohm, 4.5 pF at the pad, 500 Ohm, 0.5 pF at the tile pin. Most of the capacitance on the pad side is
+    the pessimistic split for the sampling switch: its charge has to cross the 500 Ohm.'
+- id: x2
+  kind: context
+  text: 'Layout (phase 2): scripts/build_tt_sar8.py draws the tile through Undine''s HTTP API on the phase-1 floorplan (placement
+    and route plan of scripts/floorplan_tt_sar8.py), with the real sar_decap strips (17.1 x 107.9 um). Sign-off for tt-sky130-analog:
+    KLayout DRC decks, Magic DRC, Magic antenna (the INN diode protects the 11.3 um of met2 from the diode to INN; TOP reaches
+    INP over 35.4 um of met2), KLayout LVS, Magic + Netgen LVS (both compare the diode_2 as a physical cell, without its
+    device: its connection to ua[0] is checked in the Magic extraction, README). Post-layout specs run with extracted: soc_tt_sar/tt_sar8
+    and options maxstep 0.05n; the tile testbenches define sky130_fd_pr__diode_pw2nd_05v5 ahead of the model library as
+    a real junction diode on a copy of the PDK model with rs = 0, because the PDK model''s series resistance on the 0.43
+    um2 junction stalls the post-layout transient (DIODE_HDR in scripts/gen_tt_sar8_cells.py).'
+- id: x3
+  kind: context
+  text: 'tb_tt_sar8_ramp_carry (no spec names it; it backs s8): the ramp testbench cut to the major carry, 11 conversions
+    over VIN = 126.75 .. 129.25 LSB in 0.25 LSB steps, measuring the widths of codes 127 and 128 (w127, w128, dnlmax over
+    those two). It exists for post-layout runs: a quick check of the carry (about 1.5 h on the C-extracted tile against
+    about 6.5 h for the full 45-conversion ramp) and the schematic reference beside it. s8 itself is judged on tb_tt_sar8_ramp.'

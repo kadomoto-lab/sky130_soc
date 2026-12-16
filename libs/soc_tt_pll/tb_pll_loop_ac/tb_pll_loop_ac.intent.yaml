@@ -1,0 +1,5 @@
+version: 1
+notes: 'Linear open-loop gain of the PLL with the real pll_lf: Iin = Icp / 2 pi into VCP, Gv = 2 pi Kvco / N into a 1 F
+  integrator (theta). Node ap adds the PFD / CP sampling lag e^(-s T/2) as a first-order all-pass (tau = T/4). The specs
+  of pll_lf sweep Gv over the K = Icp Kvco extremes (conditions). Ri = 1 GOhm gives theta its DC path (1e15 made the operating
+  point ill-conditioned).'

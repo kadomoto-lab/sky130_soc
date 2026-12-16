@@ -1,0 +1,199 @@
+{
+ "extract_job": "20261209-180724-000e",
+ "jobs": {
+  "20261209-180728-0003": "done"
+ },
+ "result": {
+  "specs": [
+   {
+    "id": "s1",
+    "text": "Locks from VCTRL = 0 to 140 MHz (|f / (16 fref) - 1| <= 1e-4) at tt / ss / ff, -40 / 27 / 125 C",
+    "measure": "ferr",
+    "min": -0.0001,
+    "max": 0.0001,
+    "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll_k/pll_clkdiv_beh",
+     "soc_tt_pll_k/tt_pll_glue": "soc_tt_pll_k/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 8.97491e-07,
+    "margin": 9.91e-05,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261209-180728-0003"
+   },
+   {
+    "id": "s2",
+    "text": "Lock time (VCTRL within 5 mV of its final value, from reset release) at most 10 us",
+    "measure": "settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)",
+    "min": null,
+    "max": 1e-05,
+    "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll_k/pll_clkdiv_beh",
+     "soc_tt_pll_k/tt_pll_glue": "soc_tt_pll_k/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 7.469876922662035e-06,
+    "margin": 2.53e-06,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261209-180728-0003"
+   },
+   {
+    "id": "s3",
+    "text": "VCTRL ripple when locked at most 5 mV peak-peak",
+    "measure": "vcpp",
+    "min": null,
+    "max": 0.005,
+    "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll_k/pll_clkdiv_beh",
+     "soc_tt_pll_k/tt_pll_glue": "soc_tt_pll_k/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 0.000300975,
+    "margin": 0.004699,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261209-180728-0003"
+   },
+   {
+    "id": "s4",
+    "text": "Static phase offset (FB - REF at the PFD) at most 500 ps",
+    "measure": "tpe_ps",
+    "min": null,
+    "max": 500.0,
+    "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll_k/pll_clkdiv_beh",
+     "soc_tt_pll_k/tt_pll_glue": "soc_tt_pll_k/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 126.831,
+    "margin": 373.2,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261209-180728-0003"
+   },
+   {
+    "id": "s5",
+    "text": "VCTRL starts at 0 (supply ramp; the loop must pull up from the bottom of the range)",
+    "measure": "vc_start",
+    "min": null,
+    "max": 0.05,
+    "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll_k/pll_clkdiv_beh",
+     "soc_tt_pll_k/tt_pll_glue": "soc_tt_pll_k/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 0.0012431,
+    "margin": 0.04876,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261209-180728-0003"
+   },
+   {
+    "id": "s46",
+    "text": "Frequency within 0.1 % 10 us after power-up (frequency error over 9.5..10 us, N = 16, 8.75 MHz)",
+    "measure": "ferr_tl",
+    "min": -0.001,
+    "max": 0.001,
+    "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll_k/pll_clkdiv_beh",
+     "soc_tt_pll_k/tt_pll_glue": "soc_tt_pll_k/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": -2.00437e-05,
+    "margin": 0.00098,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261209-180728-0003"
+   }
+  ],
+  "met": "6/6",
+  "extracted": [
+   {
+    "cell": "soc_tt_pll_k/pll_ana",
+    "job": "20261209-180724-000e"
+   }
+  ],
+  "runs": {
+   "new": 0,
+   "reused": 1,
+   "reused_ran": "2026-12-09 18:20:02",
+   "note": "reused: runs on exactly the same inputs (netlist, models, options) that had already run, when they ran; fresh: true runs them all anew"
+  },
+  "stand_ins": {
+   "available": [
+    {
+     "cell": "sky130_ana_ip/ana_ibias_bmr",
+     "stand_in": "sky130_ana_ip/ana_ibias_bmr_beh",
+     "accuracy": "9/9 both. IOUT_N0 8.53 vs 8.47 uA (+0.7 %), -40/125 C 6.87/10.78 vs 6.82/10.71 uA; VDD 1.6->2.0 V change 3.24/3.64 % vs 3.25/3.33 % (N/P); start-up within 5.4 %; Idd 33.9 vs 34.2 uA. Real diode-connected output devices, so VBN/VBP DC levels match.",
+     "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xbmr"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_pfd",
+     "stand_in": "sky130_ana_ip/ana_pfd_beh",
+     "accuracy": "6/6 both. UP-DN width at 1 ns / 50 ps / 8 ns errors: 1.000 vs 1.009 ns, 50 vs 56.8 ps, 8.00 vs 7.98 ns; reset pulse 231 vs 229 ps. Ideal edges, tt only. Always powers up with UP = DN = 0 (flip-flops ic=0); the real cell can power up latched, so check the flush (ci1) with the real ana_pfd. Static phase offset and VCTRL ripple are not reproduced in a loop (PLL top 4 vs 50 ps): judge them with the real cells.",
+     "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xpfd"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_vco_cs",
+     "stand_in": "sky130_ana_ip/ana_vco_cs_beh",
+     "accuracy": "7/7 both. f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs 347.1 MHz/V; Idd 100.6 vs 99.9 uA. No supply pushing (0 vs 5.2 %/100 mV); start-up 114-126 vs 139-140 ns.",
+     "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xvco"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_tgate",
+     "stand_in": "sky130_ana_ip/ana_tgate_beh",
+     "accuracy": "tt check_specs 2/2 real and stand-in. Ron 590 vs 584 Ohm (+1 %); off leakage fitted at -40/27/125 C (3.4 pA / 1.0 nA / 0.24 uA at 1.8 V). No charge injection, no corner or VDD dependence.",
+     "testbench": "soc_tt_pll_k/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xtap1",
+      "x1.xana.xtap2",
+      "x1.xana.xtap3"
+     ]
+    }
+   ],
+   "why": "a run took 754 s",
+   "note": "behavioural models of the same pins their cells' intents declare; none was used. Pass substitute {cell: stand_in} to run with one where its accuracy is enough for what you measure (and say so)"
+  }
+ }
+}

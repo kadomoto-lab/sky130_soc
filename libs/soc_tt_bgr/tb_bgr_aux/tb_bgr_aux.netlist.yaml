@@ -1,0 +1,31 @@
+version: 1
+ports: []
+instances:
+  x1:
+    symbol: soc_tt_bgr/bgr_aux/bgr_aux.sym
+    props: {}
+    pins: {VREF: vref, VF: vf, IIN: en, IOUT: en, EN: en, VSS: '0'}
+  Vsrc:
+    symbol: devices/vsource.sym
+    props: {value: DC 1.15 AC 1}
+    pins: {p: vsrc, m: '0'}
+  Rsrc:
+    symbol: devices/res.sym
+    props: {value: 100k}
+    pins: {P: vsrc, M: vref}
+  Vz:
+    symbol: devices/vsource.sym
+    props: {value: '0'}
+    pins: {p: en, m: '0'}
+  Cg:
+    symbol: devices/capa.sym
+    props: {value: 10f}
+    pins: {p: vf, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.ac dec 50 1k 100Meg
+
+      .meas ac f3db WHEN vdb(vf)=-3.0103 FALL=1
+
+      .meas ac g0 FIND vm(vf) AT=1k'}

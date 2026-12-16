@@ -1,0 +1,64 @@
+# cf_mcu_ram: the 1 KiB RAM of cf_rv32_mcu (library soc_cf_mcu): sky130_dig_ip's dig_ram_sp RTL under this library's
+# name with vccd1 / vssd1 supplies (caravel role macro), so the hardened GDS / LEF / netlist carry no package cell name
+# (phase 2: the phase-1 flow dig_ram_sp hardened the package cell itself, top {lib: sky130_dig_ip}, whose GDS cell
+# dig_ram_sp would clash with / shadow the dependency's cell on import). Settings are those of the package flow dig_ram_sp
+# (the package's flow, sky130_ip notes/harden/dig_ram_sp.md, 20 ns) with:
+#  - caravel role macro (VDD_NETS vccd1, GND_NETS vssd1, met4, FP_PDN_MULTILAYER false: the last two were already set);
+#  - die fixed to the phase-1 result, 878.19 x 888.91 um (core_util 45 gave it): cf_mcu_core's N-edge pins are
+#    generated against this width (both edges have 1909 met2 tracks, 79 slots at 11.04 um);
+#  - every signal pin on the S edge (flows/cf_mcu_ram.pin_order.cfg, the order of the package flow);
+#  - DIODE_ON_PORTS in: its inputs come from the other macro over wrapper-level wires;
+#  - signoff SDC flows/cf_mcu_ram_signoff.sdc: dig_ram_sp_signoff.sdc without the input-port hold check, which
+#    the wrapper's multi-corner STA does with both macros' real views (the first run, job 20261205-083601-000a, had
+#    -0.43 ns at max_ss against base.sdc's fixed 4 ns input delay; see the SDC's header). A second try with 0.5 ns
+#    hold repair margins (job 20261205-090034-0003) failed: the margin applies to every one of the 8192 storage flops
+#    (each with its short Q -> mux -> D loop), 20,399 hold buffers, "max buffer count reached".
+target: librelane
+top:
+  lib: soc_cf_mcu
+  cell: cf_mcu_ram
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  die_area_um: [0, 0, 878.19, 888.91]
+caravel:
+  role: macro
+variables:
+  PL_TARGET_DENSITY_PCT: 55
+  DRT_THREADS: 16
+  ROUTING_CORES: 16
+  GRT_ANTENNA_REPAIR_ITERS: 10
+  DRT_ANTENNA_REPAIR_ITERS: 10
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  RUN_POST_GRT_RESIZER_TIMING: true
+  DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  DESIGN_REPAIR_MAX_CAP_PCT: 30
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  GRT_DESIGN_REPAIR_MAX_CAP_PCT: 30
+  CTS_SINK_CLUSTERING_SIZE: 8
+  MAX_FANOUT_CONSTRAINT: 10
+  RSZ_CORNERS:
+  - nom_tt_025C_1v80
+  - max_ss_100C_1v60
+  - min_ff_n40C_1v95
+  DESIGN_REPAIR_MAX_WIRE_LENGTH: 150
+  GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 150
+  EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s*
+  - sky130_fd_sc_hd__dlygate*
+  - sky130_fd_sc_hd__dlymetal*
+  - sky130_fd_sc_hd__buf_1
+  - sky130_fd_sc_hd__clkbuf_1
+  - sky130_fd_sc_hd__buf_2
+  - sky130_fd_sc_hd__clkbuf_2
+  - sky130_fd_sc_hd__nor2_1
+  - sky130_fd_sc_hd__nor2_2
+  - sky130_fd_sc_hd__nand2_1
+  CTS_CLK_MAX_WIRE_LENGTH: 150
+  CTS_MAX_CAP: 0.15
+  DIODE_ON_PORTS: in
+  # dir:: is the run directory, runs/<job>/ of the project
+  IO_PIN_ORDER_CFG: dir::../../flows/cf_mcu_ram.pin_order.cfg
+  PNR_SDC_FILE: dir::../../flows/cf_mcu_ram_pnr.sdc
+  SIGNOFF_SDC_FILE: dir::../../flows/cf_mcu_ram_signoff.sdc

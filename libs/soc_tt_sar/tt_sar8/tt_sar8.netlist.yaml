@@ -1,0 +1,75 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: ena, type: ipin}
+- {name: 'ui_in[0]', type: ipin}
+- {name: 'uo_out[0]', type: opin}
+- {name: 'uo_out[1]', type: opin}
+- {name: 'uo_out[2]', type: opin}
+- {name: 'uo_out[3]', type: opin}
+- {name: 'uo_out[4]', type: opin}
+- {name: 'uo_out[5]', type: opin}
+- {name: 'uo_out[6]', type: opin}
+- {name: 'uo_out[7]', type: opin}
+- {name: 'uio_out[0]', type: opin}
+- {name: 'uio_out[1]', type: opin}
+- {name: 'uio_out[2]', type: opin}
+- {name: 'uio_out[3]', type: opin}
+- {name: 'uio_out[4]', type: opin}
+- {name: 'uio_out[5]', type: opin}
+- {name: 'uio_out[6]', type: opin}
+- {name: 'uio_out[7]', type: opin}
+- {name: 'uio_oe[0]', type: opin}
+- {name: 'uio_oe[1]', type: opin}
+- {name: 'uio_oe[2]', type: opin}
+- {name: 'uio_oe[3]', type: opin}
+- {name: 'uio_oe[4]', type: opin}
+- {name: 'uio_oe[5]', type: opin}
+- {name: 'uio_oe[6]', type: opin}
+- {name: 'uio_oe[7]', type: opin}
+- {name: 'ua[0]', type: iopin}
+- {name: 'ua[1]', type: iopin}
+- {name: 'ua[2]', type: iopin}
+- {name: VDPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  x_glue:
+    symbol: soc_tt_sar/tt_sar8_glue/tt_sar8_glue.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, ui_in0: 'ui_in[0]', dout0: 'dout[0]', dout1: 'dout[1]', dout2: 'dout[2]', dout3: 'dout[3]',
+      dout4: 'dout[4]', dout5: 'dout[5]', dout6: 'dout[6]', dout7: 'dout[7]', done: done, busy: busy, sample: sample, cmp: cmp,
+      cmp_clk: cmp_clk, ctrl_clk: ctrl_clk, ctrl_rst_n: ctrl_rst_n, ctrl_start: ctrl_start, uo_out0: 'uo_out[0]', uo_out1: 'uo_out[1]',
+      uo_out2: 'uo_out[2]', uo_out3: 'uo_out[3]', uo_out4: 'uo_out[4]', uo_out5: 'uo_out[5]', uo_out6: 'uo_out[6]', uo_out7: 'uo_out[7]',
+      uio_out0: 'uio_out[0]', uio_out1: 'uio_out[1]', uio_out2: 'uio_out[2]', uio_out3: 'uio_out[3]', uio_out4: 'uio_out[4]',
+      uio_out5: 'uio_out[5]', uio_out6: 'uio_out[6]', uio_out7: 'uio_out[7]', uio_oe0: 'uio_oe[0]', uio_oe1: 'uio_oe[1]',
+      uio_oe2: 'uio_oe[2]', uio_oe3: 'uio_oe[3]', uio_oe4: 'uio_oe[4]', uio_oe5: 'uio_oe[5]', uio_oe6: 'uio_oe[6]', uio_oe7: 'uio_oe[7]',
+      VPWR: VDPWR, VGND: VGND}
+  x_ctrl:
+    symbol: sky130_dig_ip/dig_sar_ctrl/dig_sar_ctrl.sym
+    props: {}
+    pins: {clk: ctrl_clk, rst_n: ctrl_rst_n, start: ctrl_start, cmp: cmp, sample: sample, 'dac[7]': 'dac[7]', 'dac[6]': 'dac[6]',
+      'dac[5]': 'dac[5]', 'dac[4]': 'dac[4]', 'dac[3]': 'dac[3]', 'dac[2]': 'dac[2]', 'dac[1]': 'dac[1]', 'dac[0]': 'dac[0]',
+      'dout[7]': 'dout[7]', 'dout[6]': 'dout[6]', 'dout[5]': 'dout[5]', 'dout[4]': 'dout[4]', 'dout[3]': 'dout[3]', 'dout[2]': 'dout[2]',
+      'dout[1]': 'dout[1]', 'dout[0]': 'dout[0]', done: done, busy: busy, VPWR: VDPWR, VGND: VGND}
+  x_dac:
+    symbol: sky130_ana_ip/ana_cdac8/ana_cdac8.sym
+    props: {}
+    pins: {VDD: VDPWR, VREFP: 'ua[1]', VIN: 'ua[2]', SAMPLE: sample, D0: 'dac[0]', D1: 'dac[1]', D2: 'dac[2]', D3: 'dac[3]',
+      D4: 'dac[4]', D5: 'dac[5]', D6: 'dac[6]', D7: 'dac[7]', TOP: top, VREFN: VGND, VSS: VGND}
+  x_cmp:
+    symbol: sky130_ana_ip/ana_comp_strongarm/ana_comp_strongarm.sym
+    props: {}
+    pins: {VDD: VDPWR, CLK: cmp_clk, INP: top, INN: 'ua[0]', OUTP: cmp, OUTN: nc_x_cmp_OUTN, VSS: VGND}
+  x_dcap_ref:
+    symbol: soc_tt_sar/sar_decap/sar_decap.sym
+    props: {}
+    pins: {C: 'ua[1]', VSS: VGND}
+  x_dcap_cm:
+    symbol: soc_tt_sar/sar_decap/sar_decap.sym
+    props: {}
+    pins: {C: 'ua[0]', VSS: VGND}
+  x_dio_cm:
+    symbol: sky130_stdcells/diode_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {DIODE: 'ua[0]'}

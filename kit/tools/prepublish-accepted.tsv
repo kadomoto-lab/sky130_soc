@@ -1,0 +1,9 @@
+# Findings of kit/tools/prepublish.py that a human reviewed and accepted (plan 7.5, decision 3: logs are kept and
+# never edited; what is published with them is decided here). One row per accepted match, tab-separated:
+#   check <TAB> path glob <TAB> match (exactly as the finding prints it) <TAB> reason (who decided, when, why)
+# A row without a reason accepts nothing. Secrets are never accepted. `python3 -m kit.tools.prepublish
+# --suggest-accept` prints a row, with the reason left empty, for every finding not accepted yet.
+check	path	match	reason
+secrets	evidence/soc_tt_pll/switch/finish.log	claire@yosyshq.com	kadomoto 2026-12-16: the public copyright line of the Yosys banner in a tool log
+history	history/soc_tt_bgr.jsonl	/home/kadomoto	kadomoto 2026-12-17: published as written (decision 3a, logs are not edited); the path shows only the public user name
+history	history/soc_tt_sar.jsonl	/home/kadomoto	kadomoto 2026-12-17: published as written (decision 3a, logs are not edited); the path shows only the public user name

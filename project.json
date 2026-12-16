@@ -1,0 +1,18 @@
+{
+  "name": "sky130_soc",
+  "format": 4,
+  "pdk": "sky130A@8afc8346a57f",
+  "libraries": {
+    "sky130_ana_ip": {
+      "version": "^0.3.0"
+    },
+    "sky130_dig_ip": {
+      "version": "^0.3.0"
+    },
+    "soc_tt_sar": "libs/soc_tt_sar",
+    "soc_tt_pll": "libs/soc_tt_pll",
+    "soc_cf_mcu": "libs/soc_cf_mcu",
+    "soc_tt_bgr": "libs/soc_tt_bgr"
+  },
+  "created": "2026-12-04T23:56:29+0900"
+}

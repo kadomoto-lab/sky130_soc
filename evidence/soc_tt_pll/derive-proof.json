@@ -1,0 +1,494 @@
+{
+ "status": "switched (track B3, P2c, 2026-12-14): soc_tt_pll is kit-built. cs-89c4f4 (the D4 prepare) is applied (32c2997); the real finish signed off soc_tt_pll/tt_pll clean (suite 8/8 fresh), exported tt_um_kadomoto_pll-20261214-190338 (XOR-empty against the phase-2 export on all 42 layers) and rebuilt tapeout/tt_um_kadomoto_pll/ (TT precheck 19/19); the post-layout tt 27 C refresh met 6/6 with the published lock time; the PLL legacy scripts are deleted. Earlier: V1 recorded (track B2, P2b, 2026-12-09): soc_tt_pll_k (cs-33ebcb, applied as 1e43fa7) finished in the scratch place with precheck 19/19 and its post-layout tt 27 C lock smoke met 6/6 with the published lock time; the D4 prepare of soc_tt_pll is changeset cs-89c4f4, open for the person to apply",
+ "tile": "libs/soc_tt_pll/tile.yaml",
+ "hooks": {
+  "blocks": "libs/soc_tt_pll/blocks.py",
+  "assemble": "libs/soc_tt_pll/assemble.py",
+  "cells": "libs/soc_tt_pll/cells.py",
+  "intents": "libs/soc_tt_pll/intents.py",
+  "loop": "libs/soc_tt_pll/loop.py",
+  "measures": "libs/soc_tt_pll/measures.py"
+ },
+ "derived": {
+  "library": "soc_tt_pll_k",
+  "top": "tt_pll",
+  "top_module": "tt_um_kadomoto_pll",
+  "glue": "tt_pll_glue",
+  "route": "libs/soc_tt_pll_k/tile.yaml (copy, hooks are shims to libs/soc_tt_pll/*.py); cells.py --lib soc_tt_pll_k; intents.py --lib soc_tt_pll_k; kit.tt prepare --create-library",
+  "changeset": {
+   "id": "cs-33ebcb",
+   "status": "applied (1e43fa7 Apply cs-33ebcb)",
+   "title": "kit.tt prepare soc_tt_pll_k",
+   "git_head": "d222037f48c21836a8cebdf90f1dcd7abc324b01",
+   "base": "8734fad5577bfb7d24d7f69cc225b8b815a77571",
+   "tip": "6a40b3aad88baff8dc9afb941a5e43e8d1fd5367",
+   "commits": 2,
+   "contents": "115 layout views added, all in soc_tt_pll_k; project.json (library soc_tt_pll_k added); history/soc_tt_pll_k.jsonl. No other library touched."
+  },
+  "blocks": {
+   "pll_cp": "import_layout of .undine/kit/soc_tt_pll_k-pll_cp.gds (package-defect workaround until S1)",
+   "pll_lf": {
+    "calls": 376,
+    "boxes": 352
+   },
+   "pll_decap": {
+    "calls": 409,
+    "boxes": 402
+   },
+   "pll_ana": {
+    "calls": 296,
+    "boxes": 278
+   }
+  },
+  "librelane": {
+   "job": "20261208-235258-0001",
+   "macro": "tt_pll_glue",
+   "flow": "tt_pll_glue",
+   "state": "done",
+   "cells": 541,
+   "note": "the first job 20261208-234724-0002 finished (done), but the kit's env.wait_job polls the main project's jobs route, which does not see a changeset's runs (HTTP 404, kit defect, track K); prepare was resumed with wait_job replaced by Undine's wait_for tool (a scratch wrapper, not kept): --changeset cs-33ebcb, blocks skipped (they were already in the changeset). That rerun's job is this one; the first job's run folder stays in the changeset's runs/"
+  },
+  "assembly": {
+   "calls": 476,
+   "boxes": 406,
+   "tt_frame": 1
+  }
+ },
+ "published": {
+  "gds": "tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261207-202710/gds/tt_um_kadomoto_pll.gds",
+  "sha256": "c2d8f83aee79e6b8f5b3a836ed17100b1558bdb87d185d9a5739d75cf5b95aa1",
+  "cell": "tt_um_kadomoto_pll"
+ },
+ "xor": {
+  "command": "python -m kit.tt libs/soc_tt_pll_k/tile.yaml xor --changeset cs-33ebcb --against <published gds>",
+  "result": "PASS",
+  "exit": 0,
+  "layers": 42,
+  "empty_on_every_layer": true,
+  "labels_equal": true,
+  "listing": [
+   "xor tt_pll (<undine root>/.changesets/sky130_soc/cs-33ebcb/work/libs/soc_tt_pll_k/tt_pll/tt_pll.oas)",
+   "  against tt_um_kadomoto_pll (tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261207-202710/gds/tt_um_kadomoto_pll.gds)",
+   "  working copy of cs-33ebcb, tip 6a40b3a 2026-12-08 23:53:58 +0900",
+   "  64/5: polygons 0 / 0, xor 0; labels 1056 / 1056",
+   "  64/16: polygons 1056 / 1056, xor 0",
+   "  64/20: polygons 1298 / 1298, xor 0",
+   "  64/59: polygons 0 / 0, xor 0; labels 1056 / 1056",
+   "  65/20: polygons 2576 / 2576, xor 0",
+   "  65/44: polygons 365 / 365, xor 0",
+   "  66/13: polygons 4 / 4, xor 0",
+   "  66/15: polygons 42 / 42, xor 0",
+   "  66/20: polygons 4148 / 4148, xor 0",
+   "  66/44: polygons 39023 / 39023, xor 0",
+   "  67/5: polygons 0 / 0, xor 0; labels 3812 / 3812",
+   "  67/16: polygons 4033 / 4033, xor 0",
+   "  67/20: polygons 10209 / 10209, xor 0",
+   "  67/44: polygons 35002 / 35002, xor 0",
+   "  68/5: polygons 0 / 0, xor 0; labels 2398 / 2398",
+   "  68/16: polygons 2380 / 2380, xor 0",
+   "  68/20: polygons 7149 / 7149, xor 0",
+   "  68/44: polygons 3306 / 3306, xor 0",
+   "  69/5: polygons 0 / 0, xor 0; labels 26 / 26",
+   "  69/20: polygons 1821 / 1821, xor 0",
+   "  69/44: polygons 958 / 958, xor 0",
+   "  70/5: polygons 0 / 0, xor 0; labels 35 / 35",
+   "  70/16: polygons 28 / 28, xor 0",
+   "  70/20: polygons 520 / 520, xor 0",
+   "  70/44: polygons 45108 / 45108, xor 0",
+   "  71/5: polygons 0 / 0, xor 0; labels 71 / 71",
+   "  71/16: polygons 87 / 87, xor 0",
+   "  71/20: polygons 232 / 232, xor 0",
+   "  78/44: polygons 1271 / 1271, xor 0",
+   "  79/20: polygons 3 / 3, xor 0",
+   "  81/4: polygons 1190 / 1190, xor 0",
+   "  81/23: polygons 17 / 17, xor 0",
+   "  83/44: polygons 0 / 0, xor 0; labels 1274 / 1274",
+   "  86/20: polygons 1 / 1, xor 0",
+   "  89/44: polygons 9 / 9, xor 0",
+   "  93/44: polygons 1472 / 1472, xor 0",
+   "  94/20: polygons 1486 / 1486, xor 0",
+   "  95/20: polygons 1390 / 1390, xor 0",
+   "  122/16: polygons 1056 / 1056, xor 0",
+   "  125/44: polygons 11 / 11, xor 0",
+   "  235/4: polygons 3 / 3, xor 0",
+   "  236/0: polygons 846 / 846, xor 0",
+   "xor: PASS (empty on every layer)"
+  ],
+  "rerun": "2026-12-09 (track B fix): same listing, layer by layer"
+ },
+ "dry_run_equivalence": {
+  "method": "the legacy scripts/build_tt_pll.py was run with a recording Undine client and the kit hooks (blocks, then assemble, with tt_frame expanded to its shapes) with a recording ctx in dry mode; every shape, text and placement compared as a multiset in nm (scratch tools, not kept)",
+  "legacy_ops": 1679,
+  "kit_ops": 1679,
+  "only_legacy": 0,
+  "only_kit": 0,
+  "rerun": "2026-12-09 after the blocks.py VALUES fixes (r_model, geometry asserts): unchanged"
+ },
+ "finish": {
+  "command": "python -m kit.tt libs/soc_tt_pll_k/tile.yaml finish",
+  "scratch": "libs/soc_tt_pll_k/tile.yaml scratch: true (kit/tt/place.py): export, repo and precheck under tapeout/scratch/soc_tt_pll_k/",
+  "first_run": {
+   "when": "2026-12-09 03:23",
+   "result": "stopped at the sign-off suite: KLayout LVS (job 20261209-032344-0063) and Magic + Netgen LVS (job 20261209-032345-0002) did not match",
+   "cause": "soc_tt_pll_k had no gate-level schematic of tt_pll_glue, so the tile schematic's xglue was an empty box (netgen lvs.out: layout 5330 devices, schematic 2859 with tt_pll_glue as one unmatched element). cs-33ebcb's prepare ran before track K's tile_netlist fix: it looked for the LibreLane final netlist in the main project only and logged 'its gate-level schematic is not written'",
+   "fix": "python -m kit.gatesch --lib soc_tt_pll_k --netlist <cs-33ebcb's run 20261208-235258-0001>/runs/undine/final/nl/tt_pll_glue.nl.v tt_pll_glue: 262 cells; the file equals libs/soc_tt_pll/tt_pll_glue/tt_pll_glue.sch apart from the library name and the generator note (the same netlist as the published glue). Written outside a changeset (a schematic, not a layout); the real library's D4 changeset writes it inside (below)"
+  },
+  "result": "passed (2026-12-09 03:29 .. 03:32)",
+  "connectivity": "ok (tied as connectivity.tied)",
+  "layout_checks": "pass, except cellnames warn / tt_metal warn / tt_verilog manual, each accepted by signoff.allow (as soc_tt_pll)",
+  "suite": {
+   "KLayout sky130A_mr.drc": "20261209-032344-000f",
+   "KLayout met_min_ca_density.lydrc": "20261209-032344-001e",
+   "KLayout pin_label_purposes_overlapping_drawing.rb.drc": "20261209-032344-0021",
+   "KLayout zeroarea.rb.drc": "20261209-032344-0039",
+   "Magic DRC": "20261209-032344-0040",
+   "Magic antenna": "20261209-032344-005e",
+   "KLayout LVS": "20261209-032903-0006",
+   "Magic + Netgen LVS": "20261209-032903-001c",
+   "all": "passed, fresh"
+  },
+  "export": "tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261209-033007 (1307 files) + .zip, moved to tapeout/scratch/soc_tt_pll_k/tt-sky130-analog/",
+  "repo": "tapeout/scratch/soc_tt_pll_k/tt_um_kadomoto_pll (template d774a89a9a5f, libs/soc_tt_pll_k/info.md)",
+  "precheck": "19 / 19 passed (tapeout/scratch/soc_tt_pll_k/tt_um_kadomoto_pll/precheck/results.md, results.xml: 19 testcases, 0 failures)",
+  "published_untouched": "sha256 of every file under tapeout/ except tapeout/scratch/ before and after: 15388 files, identical (tapeout/tt_um_kadomoto_pll/ and every real export)",
+  "xor_applied": "python -m kit.tt libs/soc_tt_pll_k/tile.yaml xor --against <published gds>: PASS, empty on every layer (the applied library, read from the project)"
+ },
+ "connectivity": {
+  "check": "Undine's ttassembly.connectivity, strict, on the cs-33ebcb preview of tt_pll (hierarchy from the working copy only), without the schematic's expected nets (the library is not registered before the apply)",
+  "tied_before": [
+   "xdiv.div[15:3]",
+   "xana.xtap3.A"
+  ],
+  "result_before": "14 errors (the list matched nothing)",
+  "tied": [
+   "xdiv.div[3]",
+   "xdiv.div[4]",
+   "xdiv.div[5]",
+   "xdiv.div[6]",
+   "xdiv.div[7]",
+   "xdiv.div[8]",
+   "xdiv.div[9]",
+   "xdiv.div[10]",
+   "xdiv.div[11]",
+   "xdiv.div[12]",
+   "xdiv.div[13]",
+   "xdiv.div[14]",
+   "xdiv.div[15]",
+   "ana_tgate.A"
+  ],
+  "result": "ok, 0 errors, 0 warnings"
+ },
+ "notes": [
+  "libs/soc_tt_pll_k's pll_lf intent keeps the pasted Gv values of the legacy intent; the real intent now derives them (pll_lf_loop_ac: the loop-AC specs move by < 0.01 degree)."
+ ],
+ "d4_prepare": {
+  "what": "decision D4 in the real library: tile.yaml cell tt_pll (top_module stays tt_um_kadomoto_pll); cells.py, intents.py, gen; then ONE uninterrupted prepare and, in the same process and changeset, delete_cell of the legacy tt_um_kadomoto_pll",
+  "changeset": {
+   "id": "cs-89c4f4",
+   "status": "open (the person applies it)",
+   "title": "kit.tt prepare soc_tt_pll",
+   "base": "ec442a6",
+   "tip": "c258789",
+   "commits": 2,
+   "contents": "new layout tt_pll (tt_frame + 476 calls: xglue, xdiv, xana, tie row, routes); tt_pll_glue gate-level schematic (kit.gatesch, the note line only differs from the committed one); .kit-hashes.json (that schematic's hash); the legacy cell tt_um_kadomoto_pll deleted (layout, schematic, symbol, netlist, intent); history/soc_tt_pll.jsonl"
+  },
+  "steps": "blocks: pll_cp / pll_lf / pll_decap / pll_ana kept (the library has them); librelane: job 20261209-033750-0004 done after 1 min (541 cells, setup slack 0.11 ns), import_layout 'every cell the same: nothing changed', gate-level schematic written in the working copy (262 cells); assemble: 476 calls",
+  "uninterrupted": "the prepare (blocks, librelane, assemble) and delete_cell ran in one process; the intent file removal (delete_intent) was a second process",
+  "wait_job": "env.wait_job polled the preview project's job (sky130_soc~cs-89c4f4) to done: no 404, no resume (track K's d4919b9 fix, end to end)",
+  "wall_times_s": {
+   "prepare": 75.4,
+   "delete_cell": 0.2,
+   "total": 75.6,
+   "process_wall": "1:16.08 (/usr/bin/time)"
+  },
+  "delete_intent": "delete_cell leaves the intent file, and Undine has no tool that deletes a whole intent (remove_intent removes one item). So after the prepare process ended (03:39:05), a second process continued cs-89c4f4 and removed libs/soc_tt_pll/tt_um_kadomoto_pll/tt_um_kadomoto_pll.intent.yaml from its working copy (commit c258789, 03:39:39, no history record). Undine gap: delete_cell with the intent, or a delete_intent tool.",
+  "xor": {
+   "command": "python -m kit.tt libs/soc_tt_pll/tile.yaml xor --changeset cs-89c4f4 --against tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261207-202710/gds/tt_um_kadomoto_pll.gds",
+   "result": "PASS",
+   "exit": 0,
+   "layers": 42,
+   "empty_on_every_layer": true,
+   "labels_equal": true
+  },
+  "finish": "not run on the real library (the permission system denied the command); by code it would refuse: kit/tt/finish.py require_applied reads .undine/kit/tt-soc_tt_pll.json (changeset cs-89c4f4) and changesets/cs-89c4f4.json says status open, so it raises KitError. The refusal itself was not observed."
+ },
+ "pll_lf_loop_ac": {
+  "command": "check_specs soc_tt_pll/pll_lf ids s3..s13 (tt 27 C, the intent's Gv / Rlp conditions); before: the same on soc_tt_pll_k/pll_lf, whose intent keeps the pasted Gv",
+  "gv_before": [
+   "5.5883e+07",
+   "1.2133e+08",
+   "1.9757e+08"
+  ],
+  "gv_after": [
+   "5.5877e+07",
+   "1.2133e+08",
+   "1.9758e+08"
+  ],
+  "after": "11/11 met",
+  "before": "11/11 met",
+  "values_after_before": {
+   "s3 pm": [
+    57.3526,
+    57.3544
+   ],
+   "s4 pm_ap": [
+    46.2985,
+    46.2995
+   ],
+   "s5 fc": [
+    286676.0,
+    286701.0
+   ],
+   "s6 pm": [
+    47.4454,
+    47.4474
+   ],
+   "s7 pm_ap": [
+    40.6045,
+    40.606
+   ],
+   "s8 pm": [
+    51.1237,
+    51.1256
+   ],
+   "s9 pm_ap": [
+    44.6529,
+    44.6543
+   ],
+   "s10 pm": [
+    61.4603,
+    61.4619
+   ],
+   "s11 pm_ap": [
+    41.5738,
+    41.5752
+   ],
+   "s12 pm": [
+    64.1723,
+    64.1736
+   ],
+   "s13 pm_ap": [
+    40.6114,
+    40.613
+   ]
+  }
+ },
+ "postlayout_smoke": {
+  "result": "PASS: 6/6 met (s1 s2 s3 s4 s5 s46, tt 27 C); frequency lock time equal to the published post-layout run's",
+  "bench": "soc_tt_pll_k/tb_tt_pll_lock (check_specs on soc_tt_pll_k/tt_pll), tt 27 C, pll_ana extracted (mode rc, res_nets as published), glue stand-in Cvco 16f (tile.yaml sim.postlayout)",
+  "before": [
+   "LVS 20261209-180704-0000 (match) and netgen-lvs 20261209-180714-000d ('Circuits match uniquely'), so the extraction keeps the schematic's node names",
+   "extract_parasitics mode rc res_nets [VCTRL, VZ, VCP, UP, DN, MID] (the published extraction's, evidence/soc_tt_pll/summary.md): job 20261209-180724-000e, 3863 resistors / 2077 capacitors (published 20261205-143723-000a: 3854 / 2072), C totals ground 1904.0 fF / coupling 351.8 fF in both, pex.tcl identical to the published one's"
+  ],
+  "run": {
+   "job": "20261209-180728-0003",
+   "seconds": 754,
+   "script": "evidence/soc_tt_pll/v1/smoke3.py (log smoke3.log, result smoke3.json; copied from ~/kscratch-B2 at P2c)",
+   "collect": "check_specs called again only after the job was done: reused 1, new 0"
+  },
+  "results": {
+   "s1 ferr [-1e-4, 1e-4]": {
+    "kit": 8.97491e-07,
+    "published": 9.58342e-06
+   },
+   "s2 settle_s [<= 1e-5]": {
+    "kit": 7.46988e-06,
+    "published": 7.4695e-06
+   },
+   "s3 vcpp_V [<= 5e-3]": {
+    "kit": 0.000300975,
+    "published": 0.00023304
+   },
+   "s4 tpe_ps [<= 500]": {
+    "kit": 126.831,
+    "published": 125.213
+   },
+   "s5 vc_start [<= 0.05]": {
+    "kit": 0.0012431,
+    "published": 0.0012431
+   },
+   "s46 ferr_tl [-1e-3, 1e-3]": {
+    "kit": -2.00437e-05,
+    "published": -5.38984e-06
+   },
+   "flock (libs/soc_tt_pll/measures.py, ftarget 140 MHz)": {
+    "kit": "lock(0.1%) 8.60 us, lock(0.01%) 9.65 us",
+    "published": "lock(0.1%) 8.60 us, lock(0.01%) 9.65 us (20261207-195730-0028; evidence/soc_tt_pll/flock-postlayout.txt)"
+   }
+  },
+  "published_run": "p1_lock_tt 20261207-195730-0028 (870 s) on extraction 20261205-143723-000a",
+  "earlier_attempts": {
+   "cause": "the track's own extraction call (job 20261209-033338-000d) left out res_nets, so extresist drew resistor networks on all 100 nets (53460 resistors, extracted.spice 63360 lines; pex.tcl 'set want [list ]' against the published 'set want [list {vctrl} {vz} {vcp} {up} {dn} {mid}]'). Not an Undine regression: with the published res_nets today's extraction matches the published one (above).",
+   "runs": [
+    {
+     "call": "check_specs as sim-plan pass 3 gives it (22 ids, time_limit_s 7200)",
+     "jobs": [
+      "20261209-033342-0008",
+      "20261209-033343-000f",
+      "20261209-033343-0013",
+      "20261209-033343-0021"
+     ],
+     "result": "all 4 failed: stopped at the 7200 s limit"
+    },
+    {
+     "call": "the same call again (a polling loop; Undine reran the failed runs)",
+     "jobs": [
+      "20261209-053427-0007",
+      "20261209-053428-0006",
+      "20261209-053428-0011",
+      "20261209-053429-0000"
+     ],
+     "result": "stopped at 7200 s (not ours to cancel: another MCP session)"
+    },
+    {
+     "call": "ids s1 s2 s3 s4 s5 s46 (the P1 smoke's), fresh, time_limit_s 43200 (Undine's maximum)",
+     "jobs": [
+      "20261209-054825-0004"
+     ],
+     "result": "failed: stopped at 43200 s"
+    }
+   ],
+   "still_running": "20261209-174827-000d (soc_tt_pll_k/tb_tt_pll_lock on extraction 033338-000d, 43200 s limit), started by a collect call that reran a failed run; its MCP session has ended, so cancel_job refuses it: the person stops it in Undine"
+  }
+ },
+ "switch": {
+  "date": "2026-12-14 (track B3, P2c; uncommitted at the time of writing)",
+  "head": "8221bd8 (cs-89c4f4 applied as 32c2997, cs-ea795a as 3deaff9); the kit as track K3 left it in the working tree",
+  "layout": "unchanged: no changeset opened; libs/soc_tt_pll/*.oas untouched (git status); history/soc_tt_pll.jsonl gained only seq 8089, the watcher's import_drawing of tb_tt_pll_kit_pins' netlist after gen (2026-12-14T19:09:22)",
+  "finish": {
+   "command": "python -m kit.tt libs/soc_tt_pll/tile.yaml finish (no --changeset: cs-89c4f4 is applied)",
+   "log": "evidence/soc_tt_pll/switch/finish.log (wall 114 s, rc 0)",
+   "connectivity": "tt_connectivity ok with connectivity.tied (xdiv.div[3..15], ana_tgate.A)",
+   "tt_checks": "all pass except the 3 accepted by signoff.allow: cellnames warn (41 names > 32 characters, PDK / package device sub-cells), tt_metal warn (the 14 tied labels), tt_verilog manual",
+   "suite": {
+    "result": "8/8 passed and fresh, nothing waived beyond signoff.allow",
+    "jobs": {
+     "KLayout sky130A_mr.drc": "20261214-190205-000e",
+     "KLayout met_min_ca_density.lydrc": "20261214-190205-001f",
+     "KLayout pin_label_purposes_overlapping_drawing.rb.drc": "20261214-190205-0028",
+     "KLayout zeroarea.rb.drc": "20261214-190205-0035",
+     "Magic DRC": "20261214-190205-0041",
+     "Magic antenna": "20261214-190205-0059",
+     "KLayout LVS": "20261214-190205-0060",
+     "Magic + Netgen LVS": "20261214-190205-007d"
+    }
+   },
+   "export": "tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261214-190338 (1307 files, zip); report.json gds_written: top cell tt_um_kadomoto_pll, XOR-equal to the layout on 42 layers, 21 sub-cells renamed tt_um_kadomoto_pll__<name>",
+   "repo": "tapeout/tt_um_kadomoto_pll/ rebuilt from that bundle + ttsky-analog-template d774a89a9a5f + libs/soc_tt_pll/info.md (+ layout png + libs/soc_tt_pll/repo.md on the rebuild below)",
+   "precheck": "19/19 pass and the docs check, 'precheck exit 0' (tapeout/tt_um_kadomoto_pll/precheck/results.md)",
+   "rebuild_after_notes": "after png, repo.md and the info.md image name: kit.tt ... repo and ... precheck again, rc 0 / 0, 19/19 and the docs check (evidence/soc_tt_pll/switch/repo_precheck2.txt)",
+   "rebuild_after_review": "after the review's repo.md fix (TT CI tool versions as in libs/soc_tt_sar/repo.md): kit.tt ... repo and ... precheck again, rc 0 / 0, results.md 19 pass / 0 fail, docs check passed (evidence/soc_tt_pll/switch/repo_precheck3.txt); against the repository before it only README.md (those 4 lines of the repo.md section) and precheck/precheck.log, results.xml differ; the drift check repeated on that tree: gen and cells.py in a copy change nothing, every diff rc 0 (evidence/soc_tt_pll/switch/drift3.txt)"
+  },
+  "xor": {
+   "project": "kit.tt libs/soc_tt_pll/tile.yaml xor --against tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261207-202710/gds/tt_um_kadomoto_pll.gds: PASS, empty on all 42 layers, labels equal, rc 0 (evidence/soc_tt_pll/switch/xor.project.txt)",
+   "export_gds": "the new export's GDS against the same published GDS (kit.tt.xor.compare, evidence/soc_tt_pll/switch/xor_gds.py): 42 layers, 0 differ, PASS (evidence/soc_tt_pll/switch/xor.export.txt). The bytes differ (sha256 3b6e21d9... against c2d8f83a...) with the same 115 cell names on both sides"
+  },
+  "repo_vs_published": {
+   "before": "a copy of tapeout/tt_um_kadomoto_pll/ taken before finish (scratch, outside the project; the listing is evidence/soc_tt_pll/switch/repo.diffrq.final.txt; tapeout/ is git-ignored, so git cannot show this)",
+   "diff_rq": "evidence/soc_tt_pll/switch/repo.diffrq.final.txt: README.md, docs/info.md, docs/tt_um_kadomoto_pll_layout.png -> docs/tt_pll_layout.png, gds/tt_um_kadomoto_pll.gds, precheck/precheck.log, precheck/results.xml, report.json, vendor/vendor.json; equal: info.yaml, lef, src, test, .github, LICENSE, .gitignore, vendor/ packages, precheck/versions.txt and results.md",
+   "explained": {
+    "README.md": "the bundle line names the new bundle and cell tt_pll (D4); the file table gains the layout png; the library's notes (libs/soc_tt_pll/repo.md, K-3) are appended",
+    "docs/info.md": "the published datasheet unchanged except the image name (tt_pll_layout.png) and the kit's pin table block (## Pins, gen)",
+    "docs png": "kit.tt png names it <cell>_layout.png: tt_pll_layout.png; 0.64 % of its pixels differ from the old render (drawing order; the layouts XOR empty)",
+    "gds": "Undine's new export of the same geometry (XOR above); same cell names",
+    "report.json": "cell tt_pll, design_revision, layout sha, the new sign-off jobs and keys, time, the gds / vendor.json hashes",
+    "vendor/vendor.json": "only its time stamp",
+    "precheck/": "the new run's log and timings; results.md and versions.txt equal"
+   }
+  },
+  "postlayout_refresh_tt27": {
+   "decision": "5a: post-layout refresh at tt 27 C only, on the real soc_tt_pll/tt_pll after the D4 apply",
+   "calls": "sim-plan pass 3's lvs, netgen-lvs and extract_parasitics for pll_ana (tile.yaml sim.postlayout.extract, K-7; evidence/soc_tt_pll/switch/simplan.txt lines 23-25), then the lock smoke s1 s2 s3 s4 s5 s46 of pass 3's tb_tt_pll_lock check_specs call (that call lists 22 ids; pass 3 prints 10 check_specs calls in all; only these 6 were run, as decision 5a's smoke), tt / 27, extracted soc_tt_pll/pll_ana, Cvco 16f, time_limit_s 7200, fresh; waited on the job id, collected once (evidence/soc_tt_pll/switch/refresh.py, refresh.log, refresh.json)",
+   "lvs": "20261214-190302-000e match; netgen-lvs 20261214-190313-000b 'Circuits match uniquely'",
+   "extract": "20261214-190323-0003 mode rc res_nets [VCTRL, VZ, VCP, UP, DN, MID]: 3862 resistors / 2077 capacitors, C ground 1904.0 fF / coupling 351.8 fF, pex.tcl identical to 20261209-180724-000e's (scratch: 3863 / 2077; published 20261205-143723-000a: 3854 / 2072, same C totals); the three extractions share the pll_ana layout sha e137011f..., pex.tcl md5 d520c389... and Magic 8.3.678, so the 3854 / 3862 / 3863 resistor spread is Magic extresist's own run-to-run variation, not a layout difference",
+   "run": {
+    "job": "20261214-190327-0000",
+    "seconds": 771,
+    "collect": "6/6 met, reused 1, new 0"
+   },
+   "results": {
+    "s1 ferr [-1e-4, 1e-4]": {
+     "now": 1.56176e-05,
+     "scratch_20261209-180728-0003": 8.97491e-07,
+     "published_20261207-195730-0028": 9.58342e-06
+    },
+    "s2 settle_s [<= 1e-5]": {
+     "now": 7.47021e-06,
+     "scratch_20261209-180728-0003": 7.46988e-06,
+     "published_20261207-195730-0028": 7.4695e-06
+    },
+    "s3 vcpp_V [<= 5e-3]": {
+     "now": 0.000245454,
+     "scratch_20261209-180728-0003": 0.000300975,
+     "published_20261207-195730-0028": 0.00023304
+    },
+    "s4 tpe_ps [<= 500]": {
+     "now": 126.898,
+     "scratch_20261209-180728-0003": 126.831,
+     "published_20261207-195730-0028": 125.213
+    },
+    "s5 vc_start [<= 0.05]": {
+     "now": 0.0012431,
+     "scratch_20261209-180728-0003": 0.0012431,
+     "published_20261207-195730-0028": 0.0012431
+    },
+    "s46 ferr_tl [-1e-3, 1e-3]": {
+     "now": 1.55488e-06,
+     "scratch_20261209-180728-0003": -2.00437e-05,
+     "published_20261207-195730-0028": -5.38984e-06
+    },
+    "flock 0.1 % / 0.01 % (us)": {
+     "now": [
+      8.6,
+      9.65
+     ],
+     "scratch_20261209-180728-0003": [
+      8.6,
+      9.65
+     ],
+     "published_20261207-195730-0028": [
+      8.6,
+      9.65
+     ],
+     "how": "libs/soc_tt_pll/measures.py on the three runs (evidence/soc_tt_pll/switch/flock.txt)"
+    }
+   },
+   "reading": "every value is far inside its limit; ferr / ferr_tl / vcpp move by noise-level amounts (ferr is a 1 us average of a locked loop, 1e-5 of 140 MHz; the extractions differ only by extresist's run-to-run variation on the same layout and deck), the lock time is equal in all three"
+  },
+  "tile_yaml": "sim.postlayout.extract {soc_tt_pll/pll_ana: {mode: rc, res_nets: [VCTRL, VZ, VCP, UP, DN, MID]}} (K-7 schema): sim-plan pass 3 now prints lvs, netgen-lvs and extract_parasitics with these settings; the header comment says cs-89c4f4 is applied",
+  "flow": "flows/tt_pll_glue.yaml got the kit.tt head / pins / sdc markers around the existing, identical lines (gen --show-blocks, evidence/soc_tt_pll/switch/showblocks.txt; content unchanged without the 6 marker lines, cmp); gen: 'kit blocks unchanged'",
+  "pins_cfg": "flows/tt_pll_glue.pins.cfg kit-owned (libs/soc_tt_pll/.kit-hashes.json, since B2); gen: 'unchanged'",
+  "gen": "kit.tt ... gen: rewrote only tb_tt_pll_kit_pins.sch (K-1's pins-bench measures; Undine rewrote its netlist.yaml) and .kit-hashes.json; offers the s_kit_* specs (not added: the human's decision) (evidence/soc_tt_pll/switch/gen1.txt)",
+  "drift_check": "a copy of the project (rsync without runs / tapeout / .git / llm) (a scratch copy outside the project, since removed): kit.tt gen in the copy (every file unchanged, kit blocks unchanged, pin table unchanged) and libs/soc_tt_pll/cells.py --project <copy>; diff -r of libs/soc_tt_pll and flows against the real tree: no difference (evidence/soc_tt_pll/switch/drift.sh, drift.txt); rerun on the final tree (after every edit of this track): the same, and the whole-tree diff is empty too (evidence/soc_tt_pll/switch/drift2.txt); gen --dry-run: \"dry run: nothing would change\" (evidence/soc_tt_pll/switch/gen.dry2.txt)",
+  "png": "kit.tt ... png -> libs/soc_tt_pll/docs/tt_pll_layout.png; the old docs/tt_um_kadomoto_pll_layout.png and an unreferenced phase-2 libs/soc_tt_pll/tt_pll_layout.png deleted (they are in git at 8221bd8)",
+  "repo_notes": "libs/soc_tt_pll/repo.md (K-3): library cell vs top cell, local precheck vs TT's CI, bundle vs repository, before submitting, how to submit",
+  "deleted_scripts": {
+   "files": [
+    "scripts/build_tt_pll.py",
+    "scripts/gen_tt_pll.py",
+    "scripts/gen_tt_pll_intent.py",
+    "scripts/loop_tt_pll.py",
+    "scripts/pll_values.py",
+    "scripts/tt_pll_flock.py",
+    "scripts/build_pll_cp.py"
+   ],
+   "replaced_by": "blocks.py + assemble.py (layouts, pll_cp), cells.py (schematics, VALUES), intents.py, loop.py, measures.py",
+   "imports": "none outside the seven (grep of import / from lines); they are in git at 8221bd8"
+  },
+  "kit_tests": "302 passed, 2 skipped after the deletions (the same 2 skips as K3)",
+  "kit_pins_bench_after_K1": {
+   "job": "20261214-192242-000f",
+   "seconds": 2690,
+   "how": "run_simulation soc_tt_pll/tb_tt_pll_kit_pins tt 27 C (schematic), evidence/soc_tt_pll/switch/pins.py, pins.log, pins.json",
+   "measurements_V": {
+    "ua0_src": 0.0,
+    "ua0_pin": 9.9108e-10,
+    "ua0_drop": -9.9108e-10,
+    "ua0_drop_max": -9.45645e-10,
+    "ua0_drop_min": -1.00051e-09
+   },
+   "reading": "all 5 measures evaluate (the K-1 fix holds on the PLL bench); ua[0] is driven at 0 V (tile.yaml sim.sources ua0) with the tap off, so the drop is about 1 nV. tt_pll's intent has no s_kit_* spec (the human's decision)"
+  },
+  "evidence_dir": "evidence/soc_tt_pll/switch/: copies of this record's logs and scripts (finish.log trimmed of KLayout per-operation progress lines; the home directory written as ~/ before publishing); the paths below name files in it unless they say otherwise"
+ }
+}

@@ -1,0 +1,108 @@
+# cf_mcu_core: the logic macro of cf_rv32_mcu (library soc_cf_mcu), flat from the own fabric RTL plus the
+# sky130_dig_ip RTL it instantiates (Undine takes those files from the dependency: src/deps/sky130_dig_ip/).
+# caravel role macro: VDD_NETS vccd1 / GND_NETS vssd1, FP_PDN_MULTILAYER false, RT_MAX_LAYER met4 (the wrapper's
+# met5 stripes reach the met4 straps). Settings after sky130_ip flows/dig_soc_top_1k.yaml (35 ns there; the RAM,
+# which caused its slew trouble, is a separate macro here), as 03-critique C.4 asks: antenna repair 10 / 10,
+# post-GRT repair, 30 % slew / cap margins, 24 routing threads, DIODE_ON_PORTS in (every input comes over a
+# wrapper-level wire), output buffering on (LibreLane's default), 40 ns.
+# History:
+#  - trial 1 (job 20261205-013129-001d, these settings without the "trial 2" block): clean DRC / LVS / antenna /
+#    timing, but 3364 max-slew (ss; 147 at nom_tt), 112 max-fanout (mostly CTS buffers) and 7 max-cap violations;
+#  - trial 2 (job 20261205-015254-0003, 700 x 700 um) adds the settings that cleaned dig_ram_sp (sky130_ip
+#    notes/harden/dig_ram_sp.md): 150 um max wire length, CTS cap / wire limits, 3 resizer corners, no buf_2 /
+#    clkbuf_2, a PnR SDC with fanout limit - 2; 75 ss-only slews left. At core_util 45 it failed in the post-GRT
+#    repair on congestion (job 20261205-014721-0005), hence a fixed die;
+#  - trial 3 (phase-1 review fixes, the flow as it stands): the SDCs carry the Caravel template's min / max input and
+#    output delays (finding 1; the core RTL samples every Caravel input on the falling edge, so their hold is a
+#    half-period check: hold buffers for the 0.18 ns min input delay did not route, jobs 20261205-030125-0000 at
+#    600 um and 20261205-030813-000e at 760 um, and dlygate4sd3 as hold buffer, job 20261205-031237-000d, became a
+#    fanout buffer and broke setup at ss), ram_rdata hold is checked by kit/caravel/macro_sta.sh instead; the die is
+#    as wide as dig_ram_sp (878.19 um; 760 um high) and flows/cf_mcu_core.pin_order.cfg (kit/caravel/pins.py)
+#    puts every ram_* pin at the x of its RAM pin (finding 2); the paths are relative to the run directory
+#    (runs/<job>/), so the flow works in any checkout of the project (finding 5).
+#  - trial 4 (phase 2, the 65 ss-only max-slew violations of trial 3f, job 20261205-035103-0003): they sat on nets
+#    driven by weak inverting cells (nor2_1 / nor2_2 / o21ai_2 / nor3_2 ...) whose slew the post-GRT repair met with
+#    global-route parasitics and detailed routing then pushed over 0.75 ns at ss. 4a (job 20261205-083603-000e) also
+#    excludes nor2_1 / nor2_2 / nand2_1, as dig_ram_sp does: 36 left at max_ss (26 nom_ss, 7 min_ss, 0 at tt / ff),
+#    worst 1.00 ns (was 1.24), setup +7.51 ns, hold +0.054 ns; 4b (50 % repair margins, job 20261205-083604-0000)
+#    was still in the post-placement repair after 45 min (63 GB) and was cancelled; 4c (65 % density, 100 um wires, job
+#    20261205-083605-000d) failed global routing on congestion. This flow is 4a. The rest are justified in the
+#    library README (slews under the 1.5 ns liberty limit, inside the characterised tables, timed by the STA).
+#  - trial 5 (wrapper antenna): the first wrapper run (job 20261205-094806-000e) left 16 antenna violations on
+#    core input pins (worst io_in[24] 2.12x on met4): the Caravel pads are up to ~3 mm away and the pin's gate was a
+#    buf_4 (0.25 um2). Every used Caravel input now enters through cf_mcu_pin_in (inv_16 + inv_2, 3.96 um2 gate);
+#    the resizer neither buffers the input ports nor touches the inv_16 or the port nets (RSZ_DONT_TOUCH_RX).
+#    Job 20261205-100953-0005: antenna 0, pin gate 4.39 um2 in the LEF, setup +7.70, but one reg-to-reg hold path
+#    at max_ff (-0.005 ns). A 0.1 ns post-GRT hold margin alone (job 20261205-104246-0009) changed nothing: the
+#    resizer did not see max_ff ("No hold violations found"), which is now a fourth RSZ corner.
+#  - trial 6 (phase-2 review: Undine's Magic antenna check, job 20261205-125153-000d, flagged net2165 of job
+#    20261205-110654-000d, metal3 585.9 > 400, where OpenROAD's check gives 8.4 / 400: a 72.7 um met3 piece that hangs
+#    off met4 at both ends, which Magic counts as connected): LibreLane's heuristic diode insertion. Threshold 90 um
+#    (job 20261205-134420-0008) inserted 14965 diodes and global routing failed on congestion; 500 um (job
+#    20261205-135657-0006) inserted none (the run is identical to 110654-000d); 250 um (job 20261205-135656-000e)
+#    inserted 5, the reroute leaves no net Magic flags (Magic antennacheck on its GDS: 0), and the run is clean:
+#    setup +7.23 ns, hold +0.021 ns (max_ff), 48 ss-only slews (53 before). This flow is trial 6 at 250 um.
+target: librelane
+top:
+  lib: soc_cf_mcu
+  cell: cf_mcu_core
+clock:
+  port: wb_clk_i
+  period_ns: 40.0
+floorplan:
+  # the width of dig_ram_sp's die (its N / S edges then have the same pin slots). 760 um high (0.667 mm2): at 600 um
+  # (0.527 mm2) global routing failed on congestion (job 20261205-030125-0000: 6238 hold buffers for 2929 endpoints,
+  # the Caravel input delays plus the reg-to-reg hold at ss that trial 2 already needed 4477 buffers for)
+  die_area_um: [0, 0, 878.19, 760]
+caravel:
+  role: macro
+variables:
+  PL_TARGET_DENSITY_PCT: 55
+  DRT_THREADS: 24
+  ROUTING_CORES: 24
+  GRT_ANTENNA_REPAIR_ITERS: 10
+  DRT_ANTENNA_REPAIR_ITERS: 10
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  RUN_POST_GRT_RESIZER_TIMING: true
+  GRT_RESIZER_HOLD_SLACK_MARGIN: 0.1
+  DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  DESIGN_REPAIR_MAX_CAP_PCT: 30
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  GRT_DESIGN_REPAIR_MAX_CAP_PCT: 30
+  DIODE_ON_PORTS: in
+  # trial 6 (phase-2 review): a diode on every net whose pins span more than 250 um (LibreLane's heuristic insertion),
+  # so the long nets Magic's antenna check may count through an upper metal have diffusion (see the history)
+  RUN_HEURISTIC_DIODE_INSERTION: true
+  HEURISTIC_ANTENNA_THRESHOLD: 250
+  # trial 5: the port -> inv_16 nets stay unbuffered so the pin's gate area is the inv_16 (cf_mcu_pin_in)
+  DESIGN_REPAIR_BUFFER_INPUT_PORTS: false
+  RSZ_DONT_TOUCH_RX: 'u_ant_big|^(wb_rst_i$|wbs_(stb|cyc|we)_i$|wbs_(sel|dat|adr)_i\W|la_data_in\W|io_in\W)'
+  EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s*
+  - sky130_fd_sc_hd__dlygate*
+  - sky130_fd_sc_hd__dlymetal*
+  - sky130_fd_sc_hd__buf_1
+  - sky130_fd_sc_hd__clkbuf_1
+  # trial 2
+  - sky130_fd_sc_hd__buf_2
+  - sky130_fd_sc_hd__clkbuf_2
+  # trial 4: the weak NOR / NAND drivers dig_ram_sp excludes
+  - sky130_fd_sc_hd__nor2_1
+  - sky130_fd_sc_hd__nor2_2
+  - sky130_fd_sc_hd__nand2_1
+  MAX_FANOUT_CONSTRAINT: 10
+  RSZ_CORNERS:
+  - nom_tt_025C_1v80
+  - max_ss_100C_1v60
+  - min_ff_n40C_1v95
+  - max_ff_n40C_1v95
+  DESIGN_REPAIR_MAX_WIRE_LENGTH: 150
+  GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 150
+  CTS_SINK_CLUSTERING_SIZE: 8
+  CTS_CLK_MAX_WIRE_LENGTH: 150
+  CTS_MAX_CAP: 0.15
+  # LibreLane resolves dir:: against the run directory, runs/<job>/ of the project
+  PNR_SDC_FILE: dir::../../flows/cf_mcu_core_pnr.sdc
+  SIGNOFF_SDC_FILE: dir::../../flows/cf_mcu_core_signoff.sdc
+  # the intent's sides (N ram_*, S Wishbone / LA, E io) with the order within each side (kit/caravel/pins.py, CF_PINS_cf_mcu_core of cf.env)
+  IO_PIN_ORDER_CFG: dir::../../flows/cf_mcu_core.pin_order.cfg

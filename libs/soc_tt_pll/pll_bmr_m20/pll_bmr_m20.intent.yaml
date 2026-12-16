@@ -1,0 +1,4 @@
+version: 1
+notes: 'Stand-in of sky130_ana_ip/ana_ibias_bmr with its core resistor R1 1.118 x longer: the beta multiplier''s current
+  goes as 1 / R^2, so about -20 % (the high-poly sheet-resistance and bmr spread that the MOSFET corners do not move). Used
+  by the lock specs at the slow-loop extreme (ss -40 C).'

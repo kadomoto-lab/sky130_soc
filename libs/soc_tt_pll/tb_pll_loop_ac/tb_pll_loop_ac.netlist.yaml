@@ -1,0 +1,76 @@
+version: 1
+ports: []
+instances:
+  Vb:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: vb, m: '0'}
+  Rb:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: vb, M: vcp}
+  Iin:
+    symbol: devices/isource.sym
+    props: {value: dc 0 ac 2.64197e-06}
+    pins: {p: '0', m: vcp}
+  xlf:
+    symbol: soc_tt_pll/pll_lf/pll_lf.sym
+    props: {}
+    pins: {VCP: vcp, VCTRL: vctrl, VZ: vz, VSS: '0'}
+  Gv:
+    symbol: devices/vccs.sym
+    props: {value: '1.2133e+08'}
+    pins: {p: '0', m: theta, cp: vctrl, cm: vb}
+  Ci:
+    symbol: devices/capa.sym
+    props: {m: '1', value: '1'}
+    pins: {p: theta, m: '0'}
+  Ri:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1e9}
+    pins: {P: theta, M: '0'}
+  Eb:
+    symbol: devices/vcvs.sym
+    props: {value: '1'}
+    pins: {p: lpin, m: '0', cp: theta, cm: '0'}
+  Rlp:
+    symbol: devices/res.sym
+    props: {m: '1', value: '28571.4'}
+    pins: {P: lpin, M: lp}
+  Clp:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: lp, m: '0'}
+  Ea:
+    symbol: devices/vcvs.sym
+    props: {value: '2'}
+    pins: {p: ap, m: apm, cp: lp, cm: '0'}
+  Em:
+    symbol: devices/vcvs.sym
+    props: {value: '-1'}
+    pins: {p: apm, m: '0', cp: theta, cm: '0'}
+  Rap:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1e12}
+    pins: {P: ap, M: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* open-loop gain theta / theta_err; Iin.value = Icp/(2 pi) (Icp = 16.6 uA), Gv.value
+      =
+
+      * 2 pi Kvco / N (N = 16; Gv 5.5877e+07 / 1.2133e+08 / 1.9758e+08 for
+
+      * K = Icp Kvco = 2362 / 5129 / 8352); ap: with the sampling lag (tau = 28.57 ns)
+
+      .ac dec 40 1k 1g
+
+      .meas ac fc WHEN vdb(theta)=0 FALL=1
+
+      .meas ac phc FIND vp(theta) WHEN vdb(theta)=0 FALL=1
+
+      .meas ac pm param=''180+phc*180/3.14159265''
+
+      .meas ac phc_ap FIND vp(ap) WHEN vdb(ap)=0 FALL=1
+
+      .meas ac pm_ap param=''180+phc_ap*180/3.14159265'''}

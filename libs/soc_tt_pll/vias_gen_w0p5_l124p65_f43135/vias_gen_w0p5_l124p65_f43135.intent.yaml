@@ -1,0 +1,4 @@
+version: 1
+notes: 'Via-stack sub-cell (vias_gen: a via array of a given size between two metals) that came with an imported layout
+  (a sky130_ana_ip 0.2.0 cell''s GDS); a layout sub-cell with no schematic of its own, which LVS reads as plain metal. Not
+  edited here; the cells that place it decide whether it is in the tile''s GDS.'

@@ -1,0 +1,218 @@
+version: 1
+ports: []
+instances:
+  x_tile:
+    symbol: soc_tt_sar/tt_sar8/tt_sar8.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, 'ui_in[0]': ui0, 'ua[0]': vcm_pin, 'ua[1]': vrefp_pin, 'ua[2]': vin_pin, 'uo_out[0]': uo0,
+      'uo_out[1]': uo1, 'uo_out[2]': uo2, 'uo_out[3]': uo3, 'uo_out[4]': uo4, 'uo_out[5]': uo5, 'uo_out[6]': uo6, 'uo_out[7]': uo7,
+      'uio_out[0]': uio0, 'uio_out[1]': uio1, 'uio_out[2]': uio2, 'uio_out[3]': uio3, 'uio_out[4]': nc_uio4, 'uio_out[5]': nc_uio5,
+      'uio_out[6]': nc_uio6, 'uio_out[7]': nc_uio7, 'uio_oe[0]': nc_oe0, 'uio_oe[1]': nc_oe1, 'uio_oe[2]': nc_oe2, 'uio_oe[3]': nc_oe3,
+      'uio_oe[4]': nc_oe4, 'uio_oe[5]': nc_oe5, 'uio_oe[6]': nc_oe6, 'uio_oe[7]': nc_oe7, VDPWR: VDPWR, VGND: '0'}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDPWR, m: '0'}
+  Vrp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vrefp_src, m: '0'}
+  Rsrp:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: vrefp_src, M: vrefp_pad}
+  Cprp:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vrefp_pad, m: '0'}
+  Rrp:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vrefp_pad, M: vrefp_pin}
+  Ctrp:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vrefp_pin, m: '0'}
+  Vcm:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: vcm_src, m: '0'}
+  Rscm:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: vcm_src, M: vcm_pad}
+  Cpcm:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vcm_pad, m: '0'}
+  Rcm:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vcm_pad, M: vcm_pin}
+  Ctcm:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vcm_pin, m: '0'}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.891211 850.0n 0.891211 851.0n 0.892969 1850.0n 0.892969 1851.0n 0.894727
+        2850.0n 0.894727 2851.0n 0.896484 3850.0n 0.896484 3851.0n 0.898242 4850.0n 0.898242 4851.0n 0.900000 5850.0n 0.900000
+        5851.0n 0.901758 6850.0n 0.901758 6851.0n 0.903516 7850.0n 0.903516 7851.0n 0.905273 8850.0n 0.905273 8851.0n 0.907031
+        9850.0n 0.907031 9851.0n 0.908789)}
+    pins: {p: vin_src, m: '0'}
+  Rsin:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: vin_src, M: vin_pad}
+  Cpin:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vin_pad, m: '0'}
+  Rin:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vin_pad, M: vin_pin}
+  Ctin:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vin_pin, m: '0'}
+  Vclk:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 50n 0.2n 0.2n 49.8n 100n)}
+    pins: {p: clk, m: '0'}
+  Vrst:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 150n 0 150.2n 1.8)}
+    pins: {p: rst_n, m: '0'}
+  Vena:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ena, m: '0'}
+  Vui0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ui0, m: '0'}
+  Cuo0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo0, m: '0'}
+  Cuo1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo1, m: '0'}
+  Cuo2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo2, m: '0'}
+  Cuo3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo3, m: '0'}
+  Cuo4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo4, m: '0'}
+  Cuo5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo5, m: '0'}
+  Cuo6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo6, m: '0'}
+  Cuo7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo7, m: '0'}
+  Cuio0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio0, m: '0'}
+  Cuio1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio1, m: '0'}
+  Cuio2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio2, m: '0'}
+  Cuio3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uio3, m: '0'}
+  Bcode:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1*0.5*(1+tanh(20*(v(uo0)-0.9)))+2*0.5*(1+tanh(20*(v(uo1)-0.9)))+4*0.5*(1+tanh(20*(v(uo2)-0.9)))+8*0.5*(1+tanh(20*(v(uo3)-0.9)))+16*0.5*(1+tanh(20*(v(uo4)-0.9)))+32*0.5*(1+tanh(20*(v(uo5)-0.9)))+64*0.5*(1+tanh(20*(v(uo6)-0.9)))+128*0.5*(1+tanh(20*(v(uo7)-0.9))),
+      VAR: V}
+    pins: {p: code, m: '0'}
+  Ccode:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1f}
+    pins: {p: code, m: '0'}
+code:
+- name: s0
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', place: header, value: '* sky130_fd_pr__diode_pw2nd_05v5 as a real junction diode with rs
+      = 0 (scripts/gen_tt_sar8_cells.py, DIODE_HDR)
+
+      .subckt sky130_fd_pr__diode_pw2nd_05v5 N P area=0.4347 perim=2.64
+
+      D0 N P dpw2nd_05v5_rs0 area={area} pj={perim}
+
+      .ends
+
+      .lib $::UNDINE_MODEL_LIB tt
+
+      * the PDK''s sky130_fd_pr__diode_pw2nd_05v5 model (libs.ref/sky130_fd_pr/spice) with rs = 0
+
+      .model dpw2nd_05v5_rs0 d level=3 tlevc=1 area=1e12
+
+      + cj=''0.0013459*1e-12*sky130_fd_pr__nfet_01v8__ajunction_mult'' mj=0.44 pb=0.729
+
+      + cjsw=''3.6001e-011*1e-6*sky130_fd_pr__nfet_01v8__pjunction_mult'' mjsw=0.0009 php=0.2
+
+      + cta=0.000792 ctp=1e-005 tpb=0.0012287 tphp=0 js=2.75e-015 jsw=6e-016 n=1.2928 rs=0
+
+      + ik=''1.3e-009/1e-12'' ikr=''0/1e-12'' bv=11.7 ibv=0.00106 trs=0 eg=1.05 xti=2.0 tref=30 tcv=0
+
+      + gap1=0.000473 gap2=1110.0'}
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* ramp: VIN from code 126.75 to 129.25 in 0.25 LSB steps, one conversion per step
+      (11 conversions)
+
+      .tran 0.1n 11350n
+
+      .options method=gear reltol=1e-3
+
+      .include $::SKYWATER_STDCELLS/sky130_fd_sc_hd.spice
+
+      .save v(code) v(vin_pin) v(uio0)
+
+      .meas tran r0 FIND v(code) AT=1300.0n
+
+      .meas tran r1 FIND v(code) AT=2300.0n
+
+      .meas tran r2 FIND v(code) AT=3300.0n
+
+      .meas tran r3 FIND v(code) AT=4300.0n
+
+      .meas tran r4 FIND v(code) AT=5300.0n
+
+      .meas tran r5 FIND v(code) AT=6300.0n
+
+      .meas tran r6 FIND v(code) AT=7300.0n
+
+      .meas tran r7 FIND v(code) AT=8300.0n
+
+      .meas tran r8 FIND v(code) AT=9300.0n
+
+      .meas tran r9 FIND v(code) AT=10300.0n
+
+      .meas tran r10 FIND v(code) AT=11300.0n
+
+      .meas tran w127 param=''((abs(r0-127)<0.5)+(abs(r1-127)<0.5)+(abs(r2-127)<0.5)+(abs(r3-127)<0.5)+(abs(r4-127)<0.5)+(abs(r5-127)<0.5)+(abs(r6-127)<0.5)+(abs(r7-127)<0.5)+(abs(r8-127)<0.5)+(abs(r9-127)<0.5)+(abs(r10-127)<0.5))/4-1''
+
+      .meas tran w128 param=''((abs(r0-128)<0.5)+(abs(r1-128)<0.5)+(abs(r2-128)<0.5)+(abs(r3-128)<0.5)+(abs(r4-128)<0.5)+(abs(r5-128)<0.5)+(abs(r6-128)<0.5)+(abs(r7-128)<0.5)+(abs(r8-128)<0.5)+(abs(r9-128)<0.5)+(abs(r10-128)<0.5))/4-1''
+
+      .meas tran dnlmax param=''max(abs(w127),abs(w128))'''}

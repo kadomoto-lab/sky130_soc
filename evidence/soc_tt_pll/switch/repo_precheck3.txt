@@ -1,0 +1,37 @@
+# ~/kscratch-B3/fix/repo_precheck3.txt, only the repo / precheck summary lines kept
+tapeout/tt_um_kadomoto_pll: from tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261214-190338 + ttsky-analog-template d774a89a9a5f + libs/soc_tt_pll/info.md + layout png + libs/soc_tt_pll/repo.md
+rc=0
+INFO: Running magic DRC on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds (module=tt_um_kadomoto_pll)
+Loading "~/tapeout-deps/tt-support-tools/precheck/magic_drc.tcl" from command line.
+[INFO]: DRC Checking DONE (~/tapeout-deps/tt-support-tools/precheck/reports/magic_drc.txt)
+INFO: Reading ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.lef with magic
+Loading "~/tapeout-deps/tt-support-tools/precheck/magic_lef_read.tcl" from command line.
+Reading LEF data from file ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.lef.
+INFO: Running klayout feol on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_feol.xml ..
+INFO: Running klayout beol on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_beol.xml ..
+INFO: Running klayout offgrid on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_offgrid.xml ..
+INFO: Running klayout pin_label_purposes_overlapping_drawing on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Running pin_label_purposes_overlapping_drawing.rb.drc on file=~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds, topcell=, output to ~/tapeout-deps/tt-support-tools/precheck/reports/drc_pin_label_purposes_overlapping_drawing.xml
+Writing report...
+INFO: Running klayout zero_area on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+INFO: * gds: ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+INFO: * lef: ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.lef
+INFO: Running klayout nwell_urpm on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_nwell_urpm.xml ..
+INFO: Running klayout nwell_hvtp on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_nwell_hvtp.xml ..
+INFO: Running klayout nwell_lvtn on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_nwell_lvtn.xml ..
+INFO: Running klayout special_cl on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds
+Writing report database: ~/tapeout-deps/tt-support-tools/precheck/reports/drc_special_cl.xml ..
+INFO: Running Verilog syntax check on ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.v
+-- Running command `read_verilog -sv "~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.v"' --
+1. Executing Verilog-2005 frontend: ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.v
+Parsing SystemVerilog input from `~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.v' to AST representation.
+INFO: Precheck passed for ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.439440/tt_submission/tt_um_kadomoto_pll.gds! 🎉
+Documentation check passed successfully.
+precheck exit 0
+rc=0

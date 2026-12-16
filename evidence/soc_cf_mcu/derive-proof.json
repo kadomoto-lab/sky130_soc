@@ -1,0 +1,147 @@
+{
+ "status": "V2 done (P3, 2026-12-16): example C (soc_cf_mcu, cf_rv32_mcu) proved again on commit 8968a5d and Undine main ae4d681 with the kit and Undine's #53 path only. pads / pins / SDC / firmware checks up to date; wrapper and macro STA PASS (the same numbers to the last digit as 2026-12-07); suite 7 jobs fresh (reuse false): DRC 0, Magic antenna 1 accepted finding, run-netlist LVS Circuits match uniquely; #53 export with cf_tree_run pass; gate-level simulations PASS; cf-precheck 16/16 PASS on the first run and --lvs PASS. The wrapper LibreLane run and the Caravel boot test were reused, because nothing they read changed (reuse below).",
+ "written_by": "hand (P3 / V2): the kit has no writer for this file although evidence/README.md says 'written by the kit'",
+ "library": "soc_cf_mcu",
+ "design": "cf_rv32_mcu (CF_DESIGN), top user_project_wrapper (Caravel), macros cf_mcu_core (mprj) and cf_mcu_ram (u_ram, sky130_dig_ip dig_ram_sp)",
+ "config": "libs/soc_cf_mcu/cf.env",
+ "commit": "8968a5d (working tree clean before the runs)",
+ "undine": {
+  "required": "MIN_UNDINE ae4d681 (kit/env.py), the merge of #53",
+  "server": "http://127.0.0.1:8710, pid 2101730 (started 2026-12-08 22:50 from a source export without .git; its newest server .py was written 2026-12-07 19:09); every 2026-12-16 job's status.json names that process. It is not the process of the 2026-12-07 sign-off: those 7 suite jobs (runs/20261207-19513*) name pid 134580, an earlier server process. What ties the two runs is the input key of each job (unchanged_since_layout.suite_input_keys), not the process. The jobs record only undine 0.1.0, no commit, so ae4d681 is the version the lead states for this server, not one the jobs record"
+ },
+ "tools": {
+  "pdk": "sky130A@8afc8346a57f (Undine suite); cf-precheck Open PDKs 3e0e31dc (full run), 6d4d1178 (--lvs)",
+  "suite": "KLayout 0.30.4, Magic 8.3.678, Netgen 1.5.272",
+  "librelane_image": "ghcr.io/librelane/librelane@sha256:24640bd645ae992fa22d4a3e18fde10d728763c78fb140184f9975aa6c7d3e5e (LibreLane 3.0.17): OpenSTA for wrapper_sta / macro_sta, Icarus Verilog 13.0 (devel) for gl_sim",
+  "precheck_image": "docker.io/chipfoundry/mpw_precheck@sha256:14e87a52cbc307e42f9ae65b0b420f1f8953d63021962ce59a77e257dd0f0841: cf-precheck 1.4.0 from the local checkout, KLayout 0.29.12, Magic 8.3.471, Netgen 1.5.272",
+  "caravel_template": "chipfoundry/caravel_user_project b510613cec367828966b37583f9090ac5ddb6491 (CARAVEL_TEMPLATE_COMMIT)",
+  "riscv_gcc": "xPack riscv-none-elf-gcc 15.2.0-1 (kit/fw/build.py --check)"
+ },
+ "unchanged_since_layout": {
+  "wrapper_v": "libs/soc_cf_mcu/user_project_wrapper/user_project_wrapper.v last changed in 11fc5c2 (2026-12-06), before wrapper run 20261205-161422-0007 was imported",
+  "since_a720918": "only the three *.intent.yaml notes (cbc6fae, applied as 903f03d) and 2 lines of kit/caravel/gencheck.py; no RTL, macro, layout or flow change",
+  "layout_sha256": "b2a9c46eb3a7a85ea5c202e38dfb0b1b960bcff7aa1acf7bc5be32d1be529c08 (user_project_wrapper layout view, the same in the 2026-12-07 and 2026-12-16 suite jobs)",
+  "suite_input_keys": "each 2026-12-16 suite job has the input key (design, PDK, deck, tools, options) of its 2026-12-07 counterpart"
+ },
+ "reuse": {
+  "macro_runs": {
+   "cf_mcu_core": "20261205-143416-0003",
+   "cf_mcu_ram": "20261205-092116-000d",
+   "why": "V2 says reuse the macro layouts; their RTL and flows did not change"
+  },
+  "wrapper_run": {
+   "job": "20261205-161422-0007",
+   "why": "not rerun: wrapper.v and the macros are unchanged since the run (above). a720918 dropped the MACROS block of flows/user_project_wrapper.yaml (#49 derives it; check_flow's derived block equals the one the run used) and regenerated the core SDCs (the same constraints, reordered): no run has been made from the committed recipes, and V2 does not ask for one"
+  },
+  "row_islands": "kit/caravel/rows.py block in flows/user_project_wrapper.yaml, from the trial run before 20261205-161422-0007; not rerun (the macros, their pins and positions did not change)",
+  "import_prune": "not rerun: it writes the design and the library already holds only the run's cells. Proved in changeset cs-e4ab49 (2026-12-07, discarded 2026-12-08 after the proof; it changed nothing): re-import with prune changed no cell, 143 stale prefixed copies pruned, 169 cells, empty per-layer XOR (signoff.md)",
+  "caravel_boot": {
+   "evidence": "sim/caravel_boot.log (kit/caravel/caravel_sim.sh on export user_project_wrapper-20261207-203220, 2026-12-07, 4244 s, Passed, 1829909 user clocks)",
+   "why": "not rerun: wrapper.v unchanged, and the 2026-12-16 export is byte-identical to the 2026-12-07 tree in 149 of the 150 files report.json lists; the GDS (which the simulation does not read) is identical once its time stamps are zeroed"
+  },
+  "rtl_sims": "sim/rtl.log (2026-12-07): RTL unchanged; kit/fw/build.py --check says the hex images and the rendered testbenches are up to date"
+ },
+ "steps": [
+  {
+   "step": "pads",
+   "commands": [
+    "python -m kit.caravel.pads --check --lib soc_cf_mcu",
+    "python -m kit.caravel.check_pads --lib soc_cf_mcu",
+    "python -m kit.caravel.pins cf_mcu_core --check",
+    "python -m kit.caravel.sdc cf_mcu_core --check",
+    "python3 kit/fw/build.py --check"
+   ],
+   "when": "2026-12-16T19:55",
+   "wall_s": {"pads": 0.3, "check_pads": 0.3, "pins_sdc_fw": 0.9},
+   "exit": [0, 0, 0, 0, 0],
+   "result": "user_defines.v, tb_pads.svh, docs/pads.md up to date (loader pad header skipped: CF_PADS_HEADER deliberately unset, the loader sets the pad modes itself); check_pads OK, consistent with pads.yaml; cf_mcu_core pin_order.cfg, signoff and PnR SDC up to date; fw.hex, periph.hex, both testbenches and cf_mcu_image.h up to date (main.c 816 of 1024 bytes, periph.c 744)"
+  },
+  {
+   "step": "macro-sta",
+   "command": "kit/caravel/macro_sta.sh --lib soc_cf_mcu",
+   "when": "2026-12-16T20:53:38 to 20:54:35 (during the precheck)",
+   "wall_s": 56.9,
+   "exit": 0,
+   "result": "PASS (5/5 corners, worst setup 7.233, worst hold 0.044), identical to sta.md of 2026-12-07"
+  },
+  {
+   "step": "signoff: wrapper STA",
+   "command": "kit/caravel/wrapper_sta.sh --lib soc_cf_mcu (CF_WRAPPER_RUN 20261205-161422-0007)",
+   "when": "2026-12-16T19:58",
+   "wall_s": 261.7,
+   "exit": 0,
+   "result": "PASS (9/9 corners, worst setup 7.233 at max_ss, worst hold 0.021 at max_ff, 0 slew / cap violators); every corner line identical to sta.md of 2026-12-07"
+  },
+  {
+   "step": "signoff: suite",
+   "command": "POST /api/p/sky130_soc/l/soc_cf_mcu/tapeout/user_project_wrapper/suite {\"target\": \"chipfoundry-caravel\", \"reuse\": false}",
+   "when": "2026-12-16T19:58:20 to 20:45:35",
+   "wall_s": 2834.6,
+   "clean": "no, by one accepted finding: 6 of 7 jobs pass; the Magic antenna job has passed false in report.json (1 finding), accepted in signoff.md as on 2026-12-07",
+   "fresh": true,
+   "jobs": {
+    "KLayout sky130A_mr.drc": {"job": "20261216-195820-000d", "s": 401.5, "result": 0},
+    "KLayout met_min_ca_density.lydrc": {"job": "20261216-195821-0002", "s": 22.9, "result": 0},
+    "KLayout pin_label_purposes_overlapping_drawing.rb.drc": {"job": "20261216-195821-0012", "s": 12.2, "result": 0},
+    "KLayout zeroarea.rb.drc": {"job": "20261216-195822-0007", "s": 4.1, "result": 0},
+    "Magic DRC": {"job": "20261216-195822-0016", "s": 1934.4, "result": 0},
+    "Magic antenna": {"job": "20261216-195822-002c", "s": 1333.7, "result": "1 finding: wire227/A, met3, ratio 2157.59 > 400, process order not_connected; accepted (signoff.md), OpenROAD antenna 0"},
+    "Magic + Netgen LVS (run netlist of 20261205-161422-0007, #53)": {"job": "20261216-195823-0002", "s": 2832.1, "result": "Circuits match uniquely, 708079 devices, 367801 nets, 633 symmetries; lvs.out identical to job 20261207-195133-0019"}
+   },
+   "superseded": ["20261207-195131-0000", "20261207-195131-001d", "20261207-195131-002c", "20261207-195132-0001", "20261207-195132-0010", "20261207-195133-0001", "20261207-195133-0019"]
+  },
+  {
+   "step": "signoff: #53 export",
+   "command": "POST /api/p/sky130_soc/l/soc_cf_mcu/tapeout/user_project_wrapper/export {\"target\": \"chipfoundry-caravel\", \"params\": {\"wrapper\": \"digital\", \"golden_gds\": \"$TAPEOUT_DEPS/golden/user_project_wrapper_empty.gds\", \"template\": \"$TAPEOUT_DEPS/caravel_user_project\", \"run\": \"20261205-161422-0007\", \"user_defines\": \"libs/soc_cf_mcu/caravel_dv/user_defines.v\", \"dv\": [\"libs/soc_cf_mcu/caravel_dv/cf_mcu_boot\"]}} (paths sent absolute)",
+   "when": "2026-12-16T20:51:08 to 20:52:40",
+   "wall_s": 91.6,
+   "result": "tapeout/chipfoundry-caravel/user_project_wrapper-20261216-205219/ (caravel_user_project, 150 files in report.json, .cf/repo.json included); checks pass except cellnames (warn, 2 names over 32 characters) and cf_gpio / cf_oeb (manual: cf-precheck); cf_xor pass; cf_tree_run pass; report.json signoff names the 7 fresh jobs above",
+   "against_2026-12-07_export": "user_project_wrapper-20261207-203220: 149 of the 150 tree files report.json lists byte-identical (both exports list the same 150); gds/user_project_wrapper.gds identical with the BGNLIB / BGNSTR time stamps zeroed (7819862 records, 160 time stamps)"
+  },
+  {
+   "step": "gl",
+   "commands": [
+    "kit/caravel/gl_sim.sh --lib soc_cf_mcu (tb_cf_mcu_soc)",
+    "kit/caravel/gl_sim.sh --lib soc_cf_mcu --tb tb_cf_mcu_periph"
+   ],
+   "when": "2026-12-16T19:58, side by side with the suite",
+   "wall_s": {"tb_cf_mcu_soc": 1077.2, "tb_cf_mcu_periph": 437.7},
+   "exit": [0, 0],
+   "result": "PASS: tb_cf_mcu_soc 221838 cycles, tb_cf_mcu_periph 85595 cycles (the RTL and 2026-12-07 counts); slower than 2026-12-07 (447 s / 166 s) because of the load (suite, other users)"
+  },
+  {
+   "step": "precheck",
+   "commands": [
+    "kit/caravel/precheck.sh --lib soc_cf_mcu -- --magic-drc",
+    "kit/caravel/precheck.sh --lib soc_cf_mcu --lvs"
+   ],
+   "tree": "tapeout/chipfoundry-caravel/user_project_wrapper-20261216-205219/caravel_user_project (the newest, the default)",
+   "when": "2026-12-16T20:52:58 to 21:21:26",
+   "wall_s": {"full": 1360.7, "lvs": 347.4},
+   "exit": [0, 0],
+   "result": "16/16 PASS on the first run (Klayout FEOL passed at once; on 2026-12-07 KLayout crashed twice before it passed); OEB warns only GPIO 15 / 16 user output fixed at vssd* (open-drain I2C, by design); --lvs Circuits match uniquely (344 s), report identical to 2026-12-07 apart from time stamps. The --lvs run overwrote the tree's .cf/project.json (hard-linked into the .lvs copy), so the 16/16 record is only in precheck_results/16_DEC_2026___11_53_00; precheck.sh now copies .cf/, and a second --lvs run with it (21:32 to 21:38, 352 s, PASS, lvs.report identical to 2026-12-07) left .cf/project.json unchanged"
+  },
+  {
+   "step": "kit tests",
+   "command": "python -m pytest kit/tests -q -p no:cacheprovider (Undine's pixi env)",
+   "wall_s": 13,
+   "result": "302 passed, 2 skipped (test_env.py KIT_UNDINE_GIT unset, test_tt_finish.py KIT_TT_TILE unset; neither is a Caravel test)"
+  },
+  {
+   "step": "derive dry run",
+   "command": "python -m kit.derive new-soc soc_cf_v2chk --like soc_cf_mcu --dry-run",
+   "exit": 0,
+   "result": "lists the files it would seed and the kit-owned ones to regenerate; no changeset opened, nothing written"
+  }
+ ],
+ "not_rerun": {
+  "wrapper LibreLane run": "wrapper.v and the macros unchanged (unchanged_since_layout)",
+  "Caravel boot test": "wrapper.v unchanged and the exported tree is the same (reuse.caravel_boot)",
+  "import --prune": "writes the design; nothing to prune (reuse.import_prune)",
+  "RTL simulations": "RTL unchanged (reuse.rtl_sims)"
+ },
+ "wall_total": "19:55 to 21:21 (86 min), the suite, wrapper STA and gl_sim side by side, then export, precheck and --lvs",
+ "changesets": "none opened: no step wrote the design",
+ "t3_fresh_clone": "partly met (audit 2026-12-16): pads, check_pads, pins, SDC, firmware checks and the Caravel kit tests run on a fresh clone with only cf.env and TAPEOUT_DEPS; macro_sta, wrapper_sta and gl_sim stop with rc 2 'no LibreLane run', caravel_sim and precheck with rc 2 'no exported tree', because runs/ and tapeout/ are not committed; gl_sim also needs .undine/deps from pkg sync",
+ "legacy": "none left in code: scripts/ (cf_export_caravel, cf_pnl2spice, cf_gl_sim, cf_caravel_sim, cf_precheck_local, cf_sta_macros, cf_wrapper_sta, cf_wrapper_rows, cf_build_loader, undine_patches/cf_erase_vias.patch) was deleted in a720918 / 35f0b93; the names remain only in history docs and in the phase-2 comparisons of signoff.md, sta.md, tree.md and sim/*.log"
+}

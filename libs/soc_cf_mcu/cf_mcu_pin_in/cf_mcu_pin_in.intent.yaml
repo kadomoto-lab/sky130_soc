@@ -1,0 +1,24 @@
+version: 1
+notes: |
+  cf_mcu_pin_in: antenna-protection input stage of cf_mcu_core, per bit sky130_fd_sc_hd__inv_16 then inv_2 (y = a).
+  Every Caravel input of the core that arrives over a wrapper wire (wb_rst_i, wbs_*_i, la_data_in[47:0], the io_in
+  bits the pin map reads) goes through it first, so the macro pin sees 3.96 um2 of gate (plus LibreLane's port
+  diode) instead of an input buffer's 0.25 um2: the wrapper has no rows, so its long pad wires can only be made
+  antenna-safe inside the macro. The flow keeps the cells (RSZ_DONT_TOUCH_RX u_ant_big) and does not buffer the
+  input ports (DESIGN_REPAIR_BUFFER_INPUT_PORTS false).
+ports:
+  a: {kind: signal_in, side: W}
+  y: {kind: signal_out, side: E}
+items:
+- id: g1
+  kind: goal
+  text: y = a for every bit (two inversions); checked in tb_cf_mcu_soc / tb_cf_mcu_periph (every protected input is
+    exercised through the core) and the gate-level simulation of the wrapper
+  source: {by: agent:soc_cf_mcu}
+- id: c1
+  kind: constraint
+  strength: must
+  text: The wrapper's antenna check (LibreLane OpenROAD.CheckAntennas after detailed routing, and Magic's antenna
+    check in the Undine sign-off) finds no violation on any core input pin
+  reason: the wrapper is only elaborated and cannot hold diodes or buffers of its own
+  source: {by: agent:soc_cf_mcu}

@@ -1,0 +1,21 @@
+# Magic + Netgen LVS of soc_cf_mcu/user_project_wrapper against the powered netlists of LibreLane run 20261205-161422-0007
+# (suite job 20261216-195823-0002, 2026-12-16, Undine main ae4d681, Magic 8.3.678, Netgen 1.5.272, sky130A 8afc8346a57f;
+# 2832 s; lvs.out identical to that of job 20261207-195133-0019). Lines 1241-1253 and the last lines of lvs.out.
+Subcircuit summary:
+Circuit 1: user_project_wrapper            |Circuit 2: user_project_wrapper            
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (463930->299456)   |sky130_fd_pr__nfet_01v8 (463930->299456)   
+sky130_fd_pr__pfet_01v8_hvt (518740->35380 |sky130_fd_pr__pfet_01v8_hvt (518740->35380 
+sky130_fd_pr__special_nfet_01v8 (54778)    |sky130_fd_pr__special_nfet_01v8 (54778)    
+sky130_fd_pr__res_generic_po (70->37)      |sky130_fd_pr__res_generic_po (70->37)      
+Number of devices: 708079                  |Number of devices: 708079                  
+Number of nets: 367801                     |Number of nets: 367801                     
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match with 633 symmetries.
+...
+Device classes user_project_wrapper and user_project_wrapper are equivalent.
+
+Final result: Circuits match uniquely.
+.

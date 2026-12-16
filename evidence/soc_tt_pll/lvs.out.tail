@@ -1,0 +1,34 @@
+# KLayout LVS, job 20261207-195728-0061 (2026-12-07, Undine main ae4d681), soc_tt_pll/tt_um_kadomoto_pll, flat, no waiver
+# end of log.txt:
+LVS Total Run time 6.470413 seconds
+==========================================
+INFO : Congratulations! Netlists match.
+==========================================
+# summary: Match, nets ok 2682, MatchWithWarning 47 (ambiguous nets resolved by symmetry)
+
+# Magic + Netgen LVS, job 20261207-195729-000e (same date and commit), top-cell section of lvs.out:
+Subcircuit summary:
+Circuit 1: tt_um_kadomoto_pll              |Circuit 2: tt_um_kadomoto_pll              
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (3729->2331)       |sky130_fd_pr__nfet_01v8 (3703->2331)       
+sky130_fd_pr__special_nfet_01v8 (328)      |sky130_fd_pr__special_nfet_01v8 (328)      
+sky130_fd_pr__pfet_01v8_hvt (3770->2560)   |sky130_fd_pr__pfet_01v8_hvt (3770->2560)   
+sky130_fd_pr__res_generic_po (42->23)      |sky130_fd_pr__res_generic_po (42->23)      
+sky130_fd_pr__pfet_01v8 (97->72)           |sky130_fd_pr__pfet_01v8 (76->72)           
+sky130_fd_pr__pfet_01v8_lvt (10->5)        |sky130_fd_pr__pfet_01v8_lvt (5)            
+sky130_fd_pr__cap_mim_m3_1 (9->4)          |sky130_fd_pr__cap_mim_m3_1 (9->4)          
+sky130_fd_pr__nfet_01v8_lvt (3)            |sky130_fd_pr__nfet_01v8_lvt (3)            
+sky130_fd_pr__res_high_po_0p35 (1)         |sky130_fd_pr__res_high_po_0p35 (1)         
+sky130_fd_pr__res_xhigh_po_1p41 (2)        |sky130_fd_pr__res_xhigh_po_1p41 (2)        
+sky130_fd_pr__res_xhigh_po_0p35 (1)        |sky130_fd_pr__res_xhigh_po_0p35 (1)        
+Number of devices: 5330                    |Number of devices: 5330                    
+Number of nets: 2709                       |Number of nets: 2709                       
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match with 36 symmetries.
+...
+Cell pin lists are equivalent.
+Device classes tt_um_kadomoto_pll and tt_um_kadomoto_pll are equivalent.
+
+Final result: Circuits match uniquely.

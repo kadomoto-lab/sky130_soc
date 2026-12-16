@@ -1,0 +1,702 @@
+version: 1
+ports: []
+instances:
+  x_glue:
+    symbol: soc_tt_sar/tt_sar8_glue/tt_sar8_glue.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, ui_in0: ui_in0, dout0: dout0, dout1: dout1, dout2: dout2, dout3: dout3, dout4: dout4,
+      dout5: dout5, dout6: dout6, dout7: dout7, done: done, busy: busy, sample: sample, cmp: cmp, cmp_clk: cmp_clk, ctrl_clk: ctrl_clk,
+      ctrl_rst_n: ctrl_rst_n, ctrl_start: ctrl_start, uo_out0: uo_out0, uo_out1: uo_out1, uo_out2: uo_out2, uo_out3: uo_out3,
+      uo_out4: uo_out4, uo_out5: uo_out5, uo_out6: uo_out6, uo_out7: uo_out7, uio_out0: uio_out0, uio_out1: uio_out1, uio_out2: uio_out2,
+      uio_out3: uio_out3, uio_out4: uio_out4, uio_out5: uio_out5, uio_out6: uio_out6, uio_out7: uio_out7, uio_oe0: uio_oe0,
+      uio_oe1: uio_oe1, uio_oe2: uio_oe2, uio_oe3: uio_oe3, uio_oe4: uio_oe4, uio_oe5: uio_oe5, uio_oe6: uio_oe6, uio_oe7: uio_oe7,
+      VPWR: VPWR, VGND: '0'}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VPWR, m: '0'}
+  Vclk:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 1.8)}
+    pins: {p: clk, m: '0'}
+  Vrst_n:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 1.8 250.0n 1.8 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 1.8)}
+    pins: {p: rst_n, m: '0'}
+  Vena:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 1.8 350.0n 1.8 350.2n 0.0)}
+    pins: {p: ena, m: '0'}
+  Vui_in0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 1.8 350.0n 1.8 350.2n 1.8)}
+    pins: {p: ui_in0, m: '0'}
+  Vdone:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 1.8)}
+    pins: {p: done, m: '0'}
+  Vbusy:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 1.8)}
+    pins: {p: busy, m: '0'}
+  Vsample:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 0.0)}
+    pins: {p: sample, m: '0'}
+  Vcmp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 0.0)}
+    pins: {p: cmp, m: '0'}
+  Vdout0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 0.0)}
+    pins: {p: dout0, m: '0'}
+  Vdout1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 0.0)}
+    pins: {p: dout1, m: '0'}
+  Vdout2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 1.8)}
+    pins: {p: dout2, m: '0'}
+  Vdout3:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 1.8 300.0n 1.8 300.2n 0.0 350.0n 0.0 350.2n 1.8)}
+    pins: {p: dout3, m: '0'}
+  Vdout4:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 1.8)}
+    pins: {p: dout4, m: '0'}
+  Vdout5:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 1.8)}
+    pins: {p: dout5, m: '0'}
+  Vdout6:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 1.8 100.0n 1.8 100.2n 0.0 150.0n 0.0 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 0.0)}
+    pins: {p: dout6, m: '0'}
+  Vdout7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.0 50.0n 0.0 50.2n 0.0 100.0n 0.0 100.2n 1.8 150.0n 1.8 150.2n 1.8 200.0n
+        1.8 200.2n 0.0 250.0n 0.0 250.2n 0.0 300.0n 0.0 300.2n 1.8 350.0n 1.8 350.2n 0.0)}
+    pins: {p: dout7, m: '0'}
+  Ccmp_clk:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: cmp_clk, m: '0'}
+  Cctrl_clk:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: ctrl_clk, m: '0'}
+  Cctrl_rst_n:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: ctrl_rst_n, m: '0'}
+  Cctrl_start:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: ctrl_start, m: '0'}
+  Cuo_out0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out0, m: '0'}
+  Cuo_out1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out1, m: '0'}
+  Cuo_out2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out2, m: '0'}
+  Cuo_out3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out3, m: '0'}
+  Cuo_out4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out4, m: '0'}
+  Cuo_out5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out5, m: '0'}
+  Cuo_out6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out6, m: '0'}
+  Cuo_out7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uo_out7, m: '0'}
+  Cuio_out0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out0, m: '0'}
+  Cuio_out1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out1, m: '0'}
+  Cuio_out2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out2, m: '0'}
+  Cuio_out3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out3, m: '0'}
+  Cuio_out4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out4, m: '0'}
+  Cuio_out5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out5, m: '0'}
+  Cuio_out6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out6, m: '0'}
+  Cuio_out7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_out7, m: '0'}
+  Cuio_oe0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe0, m: '0'}
+  Cuio_oe1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe1, m: '0'}
+  Cuio_oe2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe2, m: '0'}
+  Cuio_oe3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe3, m: '0'}
+  Cuio_oe4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe4, m: '0'}
+  Cuio_oe5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe5, m: '0'}
+  Cuio_oe6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe6, m: '0'}
+  Cuio_oe7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uio_oe7, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* 8 input vectors of 50 ns; each output is checked 2 ns before the end of each vector
+      (bad = number of wrong levels, 0.5 V / 1.3 V thresholds)
+
+      .tran 0.02n 400n
+
+      .include $::SKYWATER_STDCELLS/sky130_fd_sc_hd.spice
+
+      .meas tran v_cmp_clk_0 FIND v(cmp_clk) AT=48.0n
+
+      .meas tran v_ctrl_clk_0 FIND v(ctrl_clk) AT=48.0n
+
+      .meas tran v_ctrl_rst_n_0 FIND v(ctrl_rst_n) AT=48.0n
+
+      .meas tran v_ctrl_start_0 FIND v(ctrl_start) AT=48.0n
+
+      .meas tran v_uo_out0_0 FIND v(uo_out0) AT=48.0n
+
+      .meas tran v_uo_out1_0 FIND v(uo_out1) AT=48.0n
+
+      .meas tran v_uo_out2_0 FIND v(uo_out2) AT=48.0n
+
+      .meas tran v_uo_out3_0 FIND v(uo_out3) AT=48.0n
+
+      .meas tran v_uo_out4_0 FIND v(uo_out4) AT=48.0n
+
+      .meas tran v_uo_out5_0 FIND v(uo_out5) AT=48.0n
+
+      .meas tran v_uo_out6_0 FIND v(uo_out6) AT=48.0n
+
+      .meas tran v_uo_out7_0 FIND v(uo_out7) AT=48.0n
+
+      .meas tran v_uio_out0_0 FIND v(uio_out0) AT=48.0n
+
+      .meas tran v_uio_out1_0 FIND v(uio_out1) AT=48.0n
+
+      .meas tran v_uio_out2_0 FIND v(uio_out2) AT=48.0n
+
+      .meas tran v_uio_out3_0 FIND v(uio_out3) AT=48.0n
+
+      .meas tran v_uio_out4_0 FIND v(uio_out4) AT=48.0n
+
+      .meas tran v_uio_out5_0 FIND v(uio_out5) AT=48.0n
+
+      .meas tran v_uio_out6_0 FIND v(uio_out6) AT=48.0n
+
+      .meas tran v_uio_out7_0 FIND v(uio_out7) AT=48.0n
+
+      .meas tran v_uio_oe0_0 FIND v(uio_oe0) AT=48.0n
+
+      .meas tran v_uio_oe1_0 FIND v(uio_oe1) AT=48.0n
+
+      .meas tran v_uio_oe2_0 FIND v(uio_oe2) AT=48.0n
+
+      .meas tran v_uio_oe3_0 FIND v(uio_oe3) AT=48.0n
+
+      .meas tran v_uio_oe4_0 FIND v(uio_oe4) AT=48.0n
+
+      .meas tran v_uio_oe5_0 FIND v(uio_oe5) AT=48.0n
+
+      .meas tran v_uio_oe6_0 FIND v(uio_oe6) AT=48.0n
+
+      .meas tran v_uio_oe7_0 FIND v(uio_oe7) AT=48.0n
+
+      .meas tran v_cmp_clk_1 FIND v(cmp_clk) AT=98.0n
+
+      .meas tran v_ctrl_clk_1 FIND v(ctrl_clk) AT=98.0n
+
+      .meas tran v_ctrl_rst_n_1 FIND v(ctrl_rst_n) AT=98.0n
+
+      .meas tran v_ctrl_start_1 FIND v(ctrl_start) AT=98.0n
+
+      .meas tran v_uo_out0_1 FIND v(uo_out0) AT=98.0n
+
+      .meas tran v_uo_out1_1 FIND v(uo_out1) AT=98.0n
+
+      .meas tran v_uo_out2_1 FIND v(uo_out2) AT=98.0n
+
+      .meas tran v_uo_out3_1 FIND v(uo_out3) AT=98.0n
+
+      .meas tran v_uo_out4_1 FIND v(uo_out4) AT=98.0n
+
+      .meas tran v_uo_out5_1 FIND v(uo_out5) AT=98.0n
+
+      .meas tran v_uo_out6_1 FIND v(uo_out6) AT=98.0n
+
+      .meas tran v_uo_out7_1 FIND v(uo_out7) AT=98.0n
+
+      .meas tran v_uio_out0_1 FIND v(uio_out0) AT=98.0n
+
+      .meas tran v_uio_out1_1 FIND v(uio_out1) AT=98.0n
+
+      .meas tran v_uio_out2_1 FIND v(uio_out2) AT=98.0n
+
+      .meas tran v_uio_out3_1 FIND v(uio_out3) AT=98.0n
+
+      .meas tran v_uio_out4_1 FIND v(uio_out4) AT=98.0n
+
+      .meas tran v_uio_out5_1 FIND v(uio_out5) AT=98.0n
+
+      .meas tran v_uio_out6_1 FIND v(uio_out6) AT=98.0n
+
+      .meas tran v_uio_out7_1 FIND v(uio_out7) AT=98.0n
+
+      .meas tran v_uio_oe0_1 FIND v(uio_oe0) AT=98.0n
+
+      .meas tran v_uio_oe1_1 FIND v(uio_oe1) AT=98.0n
+
+      .meas tran v_uio_oe2_1 FIND v(uio_oe2) AT=98.0n
+
+      .meas tran v_uio_oe3_1 FIND v(uio_oe3) AT=98.0n
+
+      .meas tran v_uio_oe4_1 FIND v(uio_oe4) AT=98.0n
+
+      .meas tran v_uio_oe5_1 FIND v(uio_oe5) AT=98.0n
+
+      .meas tran v_uio_oe6_1 FIND v(uio_oe6) AT=98.0n
+
+      .meas tran v_uio_oe7_1 FIND v(uio_oe7) AT=98.0n
+
+      .meas tran v_cmp_clk_2 FIND v(cmp_clk) AT=148.0n
+
+      .meas tran v_ctrl_clk_2 FIND v(ctrl_clk) AT=148.0n
+
+      .meas tran v_ctrl_rst_n_2 FIND v(ctrl_rst_n) AT=148.0n
+
+      .meas tran v_ctrl_start_2 FIND v(ctrl_start) AT=148.0n
+
+      .meas tran v_uo_out0_2 FIND v(uo_out0) AT=148.0n
+
+      .meas tran v_uo_out1_2 FIND v(uo_out1) AT=148.0n
+
+      .meas tran v_uo_out2_2 FIND v(uo_out2) AT=148.0n
+
+      .meas tran v_uo_out3_2 FIND v(uo_out3) AT=148.0n
+
+      .meas tran v_uo_out4_2 FIND v(uo_out4) AT=148.0n
+
+      .meas tran v_uo_out5_2 FIND v(uo_out5) AT=148.0n
+
+      .meas tran v_uo_out6_2 FIND v(uo_out6) AT=148.0n
+
+      .meas tran v_uo_out7_2 FIND v(uo_out7) AT=148.0n
+
+      .meas tran v_uio_out0_2 FIND v(uio_out0) AT=148.0n
+
+      .meas tran v_uio_out1_2 FIND v(uio_out1) AT=148.0n
+
+      .meas tran v_uio_out2_2 FIND v(uio_out2) AT=148.0n
+
+      .meas tran v_uio_out3_2 FIND v(uio_out3) AT=148.0n
+
+      .meas tran v_uio_out4_2 FIND v(uio_out4) AT=148.0n
+
+      .meas tran v_uio_out5_2 FIND v(uio_out5) AT=148.0n
+
+      .meas tran v_uio_out6_2 FIND v(uio_out6) AT=148.0n
+
+      .meas tran v_uio_out7_2 FIND v(uio_out7) AT=148.0n
+
+      .meas tran v_uio_oe0_2 FIND v(uio_oe0) AT=148.0n
+
+      .meas tran v_uio_oe1_2 FIND v(uio_oe1) AT=148.0n
+
+      .meas tran v_uio_oe2_2 FIND v(uio_oe2) AT=148.0n
+
+      .meas tran v_uio_oe3_2 FIND v(uio_oe3) AT=148.0n
+
+      .meas tran v_uio_oe4_2 FIND v(uio_oe4) AT=148.0n
+
+      .meas tran v_uio_oe5_2 FIND v(uio_oe5) AT=148.0n
+
+      .meas tran v_uio_oe6_2 FIND v(uio_oe6) AT=148.0n
+
+      .meas tran v_uio_oe7_2 FIND v(uio_oe7) AT=148.0n
+
+      .meas tran v_cmp_clk_3 FIND v(cmp_clk) AT=198.0n
+
+      .meas tran v_ctrl_clk_3 FIND v(ctrl_clk) AT=198.0n
+
+      .meas tran v_ctrl_rst_n_3 FIND v(ctrl_rst_n) AT=198.0n
+
+      .meas tran v_ctrl_start_3 FIND v(ctrl_start) AT=198.0n
+
+      .meas tran v_uo_out0_3 FIND v(uo_out0) AT=198.0n
+
+      .meas tran v_uo_out1_3 FIND v(uo_out1) AT=198.0n
+
+      .meas tran v_uo_out2_3 FIND v(uo_out2) AT=198.0n
+
+      .meas tran v_uo_out3_3 FIND v(uo_out3) AT=198.0n
+
+      .meas tran v_uo_out4_3 FIND v(uo_out4) AT=198.0n
+
+      .meas tran v_uo_out5_3 FIND v(uo_out5) AT=198.0n
+
+      .meas tran v_uo_out6_3 FIND v(uo_out6) AT=198.0n
+
+      .meas tran v_uo_out7_3 FIND v(uo_out7) AT=198.0n
+
+      .meas tran v_uio_out0_3 FIND v(uio_out0) AT=198.0n
+
+      .meas tran v_uio_out1_3 FIND v(uio_out1) AT=198.0n
+
+      .meas tran v_uio_out2_3 FIND v(uio_out2) AT=198.0n
+
+      .meas tran v_uio_out3_3 FIND v(uio_out3) AT=198.0n
+
+      .meas tran v_uio_out4_3 FIND v(uio_out4) AT=198.0n
+
+      .meas tran v_uio_out5_3 FIND v(uio_out5) AT=198.0n
+
+      .meas tran v_uio_out6_3 FIND v(uio_out6) AT=198.0n
+
+      .meas tran v_uio_out7_3 FIND v(uio_out7) AT=198.0n
+
+      .meas tran v_uio_oe0_3 FIND v(uio_oe0) AT=198.0n
+
+      .meas tran v_uio_oe1_3 FIND v(uio_oe1) AT=198.0n
+
+      .meas tran v_uio_oe2_3 FIND v(uio_oe2) AT=198.0n
+
+      .meas tran v_uio_oe3_3 FIND v(uio_oe3) AT=198.0n
+
+      .meas tran v_uio_oe4_3 FIND v(uio_oe4) AT=198.0n
+
+      .meas tran v_uio_oe5_3 FIND v(uio_oe5) AT=198.0n
+
+      .meas tran v_uio_oe6_3 FIND v(uio_oe6) AT=198.0n
+
+      .meas tran v_uio_oe7_3 FIND v(uio_oe7) AT=198.0n
+
+      .meas tran v_cmp_clk_4 FIND v(cmp_clk) AT=248.0n
+
+      .meas tran v_ctrl_clk_4 FIND v(ctrl_clk) AT=248.0n
+
+      .meas tran v_ctrl_rst_n_4 FIND v(ctrl_rst_n) AT=248.0n
+
+      .meas tran v_ctrl_start_4 FIND v(ctrl_start) AT=248.0n
+
+      .meas tran v_uo_out0_4 FIND v(uo_out0) AT=248.0n
+
+      .meas tran v_uo_out1_4 FIND v(uo_out1) AT=248.0n
+
+      .meas tran v_uo_out2_4 FIND v(uo_out2) AT=248.0n
+
+      .meas tran v_uo_out3_4 FIND v(uo_out3) AT=248.0n
+
+      .meas tran v_uo_out4_4 FIND v(uo_out4) AT=248.0n
+
+      .meas tran v_uo_out5_4 FIND v(uo_out5) AT=248.0n
+
+      .meas tran v_uo_out6_4 FIND v(uo_out6) AT=248.0n
+
+      .meas tran v_uo_out7_4 FIND v(uo_out7) AT=248.0n
+
+      .meas tran v_uio_out0_4 FIND v(uio_out0) AT=248.0n
+
+      .meas tran v_uio_out1_4 FIND v(uio_out1) AT=248.0n
+
+      .meas tran v_uio_out2_4 FIND v(uio_out2) AT=248.0n
+
+      .meas tran v_uio_out3_4 FIND v(uio_out3) AT=248.0n
+
+      .meas tran v_uio_out4_4 FIND v(uio_out4) AT=248.0n
+
+      .meas tran v_uio_out5_4 FIND v(uio_out5) AT=248.0n
+
+      .meas tran v_uio_out6_4 FIND v(uio_out6) AT=248.0n
+
+      .meas tran v_uio_out7_4 FIND v(uio_out7) AT=248.0n
+
+      .meas tran v_uio_oe0_4 FIND v(uio_oe0) AT=248.0n
+
+      .meas tran v_uio_oe1_4 FIND v(uio_oe1) AT=248.0n
+
+      .meas tran v_uio_oe2_4 FIND v(uio_oe2) AT=248.0n
+
+      .meas tran v_uio_oe3_4 FIND v(uio_oe3) AT=248.0n
+
+      .meas tran v_uio_oe4_4 FIND v(uio_oe4) AT=248.0n
+
+      .meas tran v_uio_oe5_4 FIND v(uio_oe5) AT=248.0n
+
+      .meas tran v_uio_oe6_4 FIND v(uio_oe6) AT=248.0n
+
+      .meas tran v_uio_oe7_4 FIND v(uio_oe7) AT=248.0n
+
+      .meas tran v_cmp_clk_5 FIND v(cmp_clk) AT=298.0n
+
+      .meas tran v_ctrl_clk_5 FIND v(ctrl_clk) AT=298.0n
+
+      .meas tran v_ctrl_rst_n_5 FIND v(ctrl_rst_n) AT=298.0n
+
+      .meas tran v_ctrl_start_5 FIND v(ctrl_start) AT=298.0n
+
+      .meas tran v_uo_out0_5 FIND v(uo_out0) AT=298.0n
+
+      .meas tran v_uo_out1_5 FIND v(uo_out1) AT=298.0n
+
+      .meas tran v_uo_out2_5 FIND v(uo_out2) AT=298.0n
+
+      .meas tran v_uo_out3_5 FIND v(uo_out3) AT=298.0n
+
+      .meas tran v_uo_out4_5 FIND v(uo_out4) AT=298.0n
+
+      .meas tran v_uo_out5_5 FIND v(uo_out5) AT=298.0n
+
+      .meas tran v_uo_out6_5 FIND v(uo_out6) AT=298.0n
+
+      .meas tran v_uo_out7_5 FIND v(uo_out7) AT=298.0n
+
+      .meas tran v_uio_out0_5 FIND v(uio_out0) AT=298.0n
+
+      .meas tran v_uio_out1_5 FIND v(uio_out1) AT=298.0n
+
+      .meas tran v_uio_out2_5 FIND v(uio_out2) AT=298.0n
+
+      .meas tran v_uio_out3_5 FIND v(uio_out3) AT=298.0n
+
+      .meas tran v_uio_out4_5 FIND v(uio_out4) AT=298.0n
+
+      .meas tran v_uio_out5_5 FIND v(uio_out5) AT=298.0n
+
+      .meas tran v_uio_out6_5 FIND v(uio_out6) AT=298.0n
+
+      .meas tran v_uio_out7_5 FIND v(uio_out7) AT=298.0n
+
+      .meas tran v_uio_oe0_5 FIND v(uio_oe0) AT=298.0n
+
+      .meas tran v_uio_oe1_5 FIND v(uio_oe1) AT=298.0n
+
+      .meas tran v_uio_oe2_5 FIND v(uio_oe2) AT=298.0n
+
+      .meas tran v_uio_oe3_5 FIND v(uio_oe3) AT=298.0n
+
+      .meas tran v_uio_oe4_5 FIND v(uio_oe4) AT=298.0n
+
+      .meas tran v_uio_oe5_5 FIND v(uio_oe5) AT=298.0n
+
+      .meas tran v_uio_oe6_5 FIND v(uio_oe6) AT=298.0n
+
+      .meas tran v_uio_oe7_5 FIND v(uio_oe7) AT=298.0n
+
+      .meas tran v_cmp_clk_6 FIND v(cmp_clk) AT=348.0n
+
+      .meas tran v_ctrl_clk_6 FIND v(ctrl_clk) AT=348.0n
+
+      .meas tran v_ctrl_rst_n_6 FIND v(ctrl_rst_n) AT=348.0n
+
+      .meas tran v_ctrl_start_6 FIND v(ctrl_start) AT=348.0n
+
+      .meas tran v_uo_out0_6 FIND v(uo_out0) AT=348.0n
+
+      .meas tran v_uo_out1_6 FIND v(uo_out1) AT=348.0n
+
+      .meas tran v_uo_out2_6 FIND v(uo_out2) AT=348.0n
+
+      .meas tran v_uo_out3_6 FIND v(uo_out3) AT=348.0n
+
+      .meas tran v_uo_out4_6 FIND v(uo_out4) AT=348.0n
+
+      .meas tran v_uo_out5_6 FIND v(uo_out5) AT=348.0n
+
+      .meas tran v_uo_out6_6 FIND v(uo_out6) AT=348.0n
+
+      .meas tran v_uo_out7_6 FIND v(uo_out7) AT=348.0n
+
+      .meas tran v_uio_out0_6 FIND v(uio_out0) AT=348.0n
+
+      .meas tran v_uio_out1_6 FIND v(uio_out1) AT=348.0n
+
+      .meas tran v_uio_out2_6 FIND v(uio_out2) AT=348.0n
+
+      .meas tran v_uio_out3_6 FIND v(uio_out3) AT=348.0n
+
+      .meas tran v_uio_out4_6 FIND v(uio_out4) AT=348.0n
+
+      .meas tran v_uio_out5_6 FIND v(uio_out5) AT=348.0n
+
+      .meas tran v_uio_out6_6 FIND v(uio_out6) AT=348.0n
+
+      .meas tran v_uio_out7_6 FIND v(uio_out7) AT=348.0n
+
+      .meas tran v_uio_oe0_6 FIND v(uio_oe0) AT=348.0n
+
+      .meas tran v_uio_oe1_6 FIND v(uio_oe1) AT=348.0n
+
+      .meas tran v_uio_oe2_6 FIND v(uio_oe2) AT=348.0n
+
+      .meas tran v_uio_oe3_6 FIND v(uio_oe3) AT=348.0n
+
+      .meas tran v_uio_oe4_6 FIND v(uio_oe4) AT=348.0n
+
+      .meas tran v_uio_oe5_6 FIND v(uio_oe5) AT=348.0n
+
+      .meas tran v_uio_oe6_6 FIND v(uio_oe6) AT=348.0n
+
+      .meas tran v_uio_oe7_6 FIND v(uio_oe7) AT=348.0n
+
+      .meas tran v_cmp_clk_7 FIND v(cmp_clk) AT=398.0n
+
+      .meas tran v_ctrl_clk_7 FIND v(ctrl_clk) AT=398.0n
+
+      .meas tran v_ctrl_rst_n_7 FIND v(ctrl_rst_n) AT=398.0n
+
+      .meas tran v_ctrl_start_7 FIND v(ctrl_start) AT=398.0n
+
+      .meas tran v_uo_out0_7 FIND v(uo_out0) AT=398.0n
+
+      .meas tran v_uo_out1_7 FIND v(uo_out1) AT=398.0n
+
+      .meas tran v_uo_out2_7 FIND v(uo_out2) AT=398.0n
+
+      .meas tran v_uo_out3_7 FIND v(uo_out3) AT=398.0n
+
+      .meas tran v_uo_out4_7 FIND v(uo_out4) AT=398.0n
+
+      .meas tran v_uo_out5_7 FIND v(uo_out5) AT=398.0n
+
+      .meas tran v_uo_out6_7 FIND v(uo_out6) AT=398.0n
+
+      .meas tran v_uo_out7_7 FIND v(uo_out7) AT=398.0n
+
+      .meas tran v_uio_out0_7 FIND v(uio_out0) AT=398.0n
+
+      .meas tran v_uio_out1_7 FIND v(uio_out1) AT=398.0n
+
+      .meas tran v_uio_out2_7 FIND v(uio_out2) AT=398.0n
+
+      .meas tran v_uio_out3_7 FIND v(uio_out3) AT=398.0n
+
+      .meas tran v_uio_out4_7 FIND v(uio_out4) AT=398.0n
+
+      .meas tran v_uio_out5_7 FIND v(uio_out5) AT=398.0n
+
+      .meas tran v_uio_out6_7 FIND v(uio_out6) AT=398.0n
+
+      .meas tran v_uio_out7_7 FIND v(uio_out7) AT=398.0n
+
+      .meas tran v_uio_oe0_7 FIND v(uio_oe0) AT=398.0n
+
+      .meas tran v_uio_oe1_7 FIND v(uio_oe1) AT=398.0n
+
+      .meas tran v_uio_oe2_7 FIND v(uio_oe2) AT=398.0n
+
+      .meas tran v_uio_oe3_7 FIND v(uio_oe3) AT=398.0n
+
+      .meas tran v_uio_oe4_7 FIND v(uio_oe4) AT=398.0n
+
+      .meas tran v_uio_oe5_7 FIND v(uio_oe5) AT=398.0n
+
+      .meas tran v_uio_oe6_7 FIND v(uio_oe6) AT=398.0n
+
+      .meas tran v_uio_oe7_7 FIND v(uio_oe7) AT=398.0n
+
+      .meas tran bad0 param=''(v_cmp_clk_0<1.3)+(v_ctrl_clk_0>0.5)+(v_ctrl_rst_n_0>0.5)+(v_ctrl_start_0>0.5)+(v_uo_out0_0>0.5)+(v_uo_out1_0>0.5)+(v_uo_out2_0>0.5)+(v_uo_out3_0>0.5)+(v_uo_out4_0>0.5)+(v_uo_out5_0>0.5)+(v_uo_out6_0>0.5)+(v_uo_out7_0>0.5)+(v_uio_out0_0>0.5)+(v_uio_out1_0>0.5)+(v_uio_out2_0>0.5)+(v_uio_out3_0>0.5)+(v_uio_out4_0>0.5)+(v_uio_out5_0>0.5)+(v_uio_out6_0>0.5)+(v_uio_out7_0>0.5)+(v_uio_oe0_0<1.3)+(v_uio_oe1_0<1.3)+(v_uio_oe2_0<1.3)+(v_uio_oe3_0<1.3)''
+
+      .meas tran bad1 param=''(v_uio_oe4_0>0.5)+(v_uio_oe5_0>0.5)+(v_uio_oe6_0>0.5)+(v_uio_oe7_0>0.5)+(v_cmp_clk_1>0.5)+(v_ctrl_clk_1<1.3)+(v_ctrl_rst_n_1<1.3)+(v_ctrl_start_1>0.5)+(v_uo_out0_1<1.3)+(v_uo_out1_1>0.5)+(v_uo_out2_1<1.3)+(v_uo_out3_1>0.5)+(v_uo_out4_1<1.3)+(v_uo_out5_1>0.5)+(v_uo_out6_1<1.3)+(v_uo_out7_1>0.5)+(v_uio_out0_1<1.3)+(v_uio_out1_1>0.5)+(v_uio_out2_1<1.3)+(v_uio_out3_1>0.5)+(v_uio_out4_1>0.5)+(v_uio_out5_1>0.5)+(v_uio_out6_1>0.5)+(v_uio_out7_1>0.5)''
+
+      .meas tran bad2 param=''(v_uio_oe0_1<1.3)+(v_uio_oe1_1<1.3)+(v_uio_oe2_1<1.3)+(v_uio_oe3_1<1.3)+(v_uio_oe4_1>0.5)+(v_uio_oe5_1>0.5)+(v_uio_oe6_1>0.5)+(v_uio_oe7_1>0.5)+(v_cmp_clk_2<1.3)+(v_ctrl_clk_2>0.5)+(v_ctrl_rst_n_2>0.5)+(v_ctrl_start_2>0.5)+(v_uo_out0_2>0.5)+(v_uo_out1_2<1.3)+(v_uo_out2_2>0.5)+(v_uo_out3_2<1.3)+(v_uo_out4_2>0.5)+(v_uo_out5_2<1.3)+(v_uo_out6_2>0.5)+(v_uo_out7_2<1.3)+(v_uio_out0_2>0.5)+(v_uio_out1_2<1.3)+(v_uio_out2_2>0.5)+(v_uio_out3_2<1.3)''
+
+      .meas tran bad3 param=''(v_uio_out4_2>0.5)+(v_uio_out5_2>0.5)+(v_uio_out6_2>0.5)+(v_uio_out7_2>0.5)+(v_uio_oe0_2<1.3)+(v_uio_oe1_2<1.3)+(v_uio_oe2_2<1.3)+(v_uio_oe3_2<1.3)+(v_uio_oe4_2>0.5)+(v_uio_oe5_2>0.5)+(v_uio_oe6_2>0.5)+(v_uio_oe7_2>0.5)+(v_cmp_clk_3>0.5)+(v_ctrl_clk_3<1.3)+(v_ctrl_rst_n_3<1.3)+(v_ctrl_start_3<1.3)+(v_uo_out0_3<1.3)+(v_uo_out1_3<1.3)+(v_uo_out2_3<1.3)+(v_uo_out3_3<1.3)+(v_uo_out4_3<1.3)+(v_uo_out5_3<1.3)+(v_uo_out6_3<1.3)+(v_uo_out7_3<1.3)''
+
+      .meas tran bad4 param=''(v_uio_out0_3<1.3)+(v_uio_out1_3<1.3)+(v_uio_out2_3<1.3)+(v_uio_out3_3<1.3)+(v_uio_out4_3>0.5)+(v_uio_out5_3>0.5)+(v_uio_out6_3>0.5)+(v_uio_out7_3>0.5)+(v_uio_oe0_3<1.3)+(v_uio_oe1_3<1.3)+(v_uio_oe2_3<1.3)+(v_uio_oe3_3<1.3)+(v_uio_oe4_3>0.5)+(v_uio_oe5_3>0.5)+(v_uio_oe6_3>0.5)+(v_uio_oe7_3>0.5)+(v_cmp_clk_4<1.3)+(v_ctrl_clk_4>0.5)+(v_ctrl_rst_n_4<1.3)+(v_ctrl_start_4>0.5)+(v_uo_out0_4>0.5)+(v_uo_out1_4>0.5)+(v_uo_out2_4>0.5)+(v_uo_out3_4>0.5)''
+
+      .meas tran bad5 param=''(v_uo_out4_4>0.5)+(v_uo_out5_4>0.5)+(v_uo_out6_4>0.5)+(v_uo_out7_4>0.5)+(v_uio_out0_4>0.5)+(v_uio_out1_4>0.5)+(v_uio_out2_4>0.5)+(v_uio_out3_4>0.5)+(v_uio_out4_4>0.5)+(v_uio_out5_4>0.5)+(v_uio_out6_4>0.5)+(v_uio_out7_4>0.5)+(v_uio_oe0_4<1.3)+(v_uio_oe1_4<1.3)+(v_uio_oe2_4<1.3)+(v_uio_oe3_4<1.3)+(v_uio_oe4_4>0.5)+(v_uio_oe5_4>0.5)+(v_uio_oe6_4>0.5)+(v_uio_oe7_4>0.5)+(v_cmp_clk_5>0.5)+(v_ctrl_clk_5<1.3)+(v_ctrl_rst_n_5>0.5)+(v_ctrl_start_5<1.3)''
+
+      .meas tran bad6 param=''(v_uo_out0_5<1.3)+(v_uo_out1_5<1.3)+(v_uo_out2_5<1.3)+(v_uo_out3_5<1.3)+(v_uo_out4_5>0.5)+(v_uo_out5_5>0.5)+(v_uo_out6_5>0.5)+(v_uo_out7_5>0.5)+(v_uio_out0_5<1.3)+(v_uio_out1_5>0.5)+(v_uio_out2_5>0.5)+(v_uio_out3_5<1.3)+(v_uio_out4_5>0.5)+(v_uio_out5_5>0.5)+(v_uio_out6_5>0.5)+(v_uio_out7_5>0.5)+(v_uio_oe0_5<1.3)+(v_uio_oe1_5<1.3)+(v_uio_oe2_5<1.3)+(v_uio_oe3_5<1.3)+(v_uio_oe4_5>0.5)+(v_uio_oe5_5>0.5)+(v_uio_oe6_5>0.5)+(v_uio_oe7_5>0.5)''
+
+      .meas tran bad7 param=''(v_cmp_clk_6<1.3)+(v_ctrl_clk_6>0.5)+(v_ctrl_rst_n_6<1.3)+(v_ctrl_start_6<1.3)+(v_uo_out0_6>0.5)+(v_uo_out1_6>0.5)+(v_uo_out2_6>0.5)+(v_uo_out3_6>0.5)+(v_uo_out4_6<1.3)+(v_uo_out5_6<1.3)+(v_uo_out6_6<1.3)+(v_uo_out7_6<1.3)+(v_uio_out0_6>0.5)+(v_uio_out1_6<1.3)+(v_uio_out2_6<1.3)+(v_uio_out3_6>0.5)+(v_uio_out4_6>0.5)+(v_uio_out5_6>0.5)+(v_uio_out6_6>0.5)+(v_uio_out7_6>0.5)+(v_uio_oe0_6<1.3)+(v_uio_oe1_6<1.3)+(v_uio_oe2_6<1.3)+(v_uio_oe3_6<1.3)''
+
+      .meas tran bad8 param=''(v_uio_oe4_6>0.5)+(v_uio_oe5_6>0.5)+(v_uio_oe6_6>0.5)+(v_uio_oe7_6>0.5)+(v_cmp_clk_7>0.5)+(v_ctrl_clk_7<1.3)+(v_ctrl_rst_n_7<1.3)+(v_ctrl_start_7>0.5)+(v_uo_out0_7>0.5)+(v_uo_out1_7>0.5)+(v_uo_out2_7<1.3)+(v_uo_out3_7<1.3)+(v_uo_out4_7<1.3)+(v_uo_out5_7<1.3)+(v_uo_out6_7>0.5)+(v_uo_out7_7>0.5)+(v_uio_out0_7<1.3)+(v_uio_out1_7<1.3)+(v_uio_out2_7>0.5)+(v_uio_out3_7>0.5)+(v_uio_out4_7>0.5)+(v_uio_out5_7>0.5)+(v_uio_out6_7>0.5)+(v_uio_out7_7>0.5)''
+
+      .meas tran bad9 param=''(v_uio_oe0_7<1.3)+(v_uio_oe1_7<1.3)+(v_uio_oe2_7<1.3)+(v_uio_oe3_7<1.3)+(v_uio_oe4_7>0.5)+(v_uio_oe5_7>0.5)+(v_uio_oe6_7>0.5)+(v_uio_oe7_7>0.5)''
+
+      .meas tran bad param=''bad0+bad1+bad2+bad3+bad4+bad5+bad6+bad7+bad8+bad9''
+
+      .meas tran t_cmpclk TRIG v(clk) VAL=0.9 RISE=1 TARG v(cmp_clk) VAL=0.9 FALL=1
+
+      .meas tran t_ctrlclk TRIG v(clk) VAL=0.9 RISE=1 TARG v(ctrl_clk) VAL=0.9 RISE=1
+
+      .meas tran t_cmpclk_r TRIG v(clk) VAL=0.9 FALL=1 TARG v(cmp_clk) VAL=0.9 RISE=1
+
+      .meas tran t_uo TRIG v(dout0) VAL=0.9 RISE=1 TARG v(uo_out0) VAL=0.9 RISE=1
+
+      .meas tran t_start TRIG v(ena) VAL=0.9 RISE=2 TARG v(ctrl_start) VAL=0.9 RISE=1
+
+      .meas tran tpd_max param=''max(max(t_cmpclk,t_cmpclk_r),max(t_ctrlclk,t_start))''
+
+      .meas tran idd AVG i(Vdd) FROM=0 TO=400n'}

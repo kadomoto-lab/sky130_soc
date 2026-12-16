@@ -1,0 +1,1289 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vr0m400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0m400, m: '0'}
+  Vf0m400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.6000n 0 49.7000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0m400, m: '0'}
+  Rr0m400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0m400, M: r0m400}
+  Rf0m400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0m400, M: f0m400}
+  x0m400:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0m400, FB: f0m400, UP: up0m400, DN: dn0m400, VSS: '0'}
+  Cu0m400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0m400, m: '0'}
+  Cd0m400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0m400, m: '0'}
+  Vrum400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsum400, m: '0'}
+  Vfum400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.6000n 0 49.7000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsum400, m: '0'}
+  Rrum400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsum400, M: rum400}
+  Rfum400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsum400, M: fum400}
+  xum400:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rum400, FB: fum400, UP: upum400, DN: dnum400, VSS: '0'}
+  Cuum400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upum400, m: '0'}
+  Cdum400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnum400, m: '0'}
+  Vrdm400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdm400, m: '0'}
+  Vfdm400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 49.6000n 0 49.7000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdm400, m: '0'}
+  Rrdm400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdm400, M: rdm400}
+  Rfdm400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdm400, M: fdm400}
+  xdm400:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdm400, FB: fdm400, UP: updm400, DN: dndm400, VSS: '0'}
+  Cudm400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updm400, m: '0'}
+  Cddm400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndm400, m: '0'}
+  Vr0m300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0m300, m: '0'}
+  Vf0m300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.7000n 0 49.8000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0m300, m: '0'}
+  Rr0m300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0m300, M: r0m300}
+  Rf0m300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0m300, M: f0m300}
+  x0m300:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0m300, FB: f0m300, UP: up0m300, DN: dn0m300, VSS: '0'}
+  Cu0m300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0m300, m: '0'}
+  Cd0m300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0m300, m: '0'}
+  Vrum300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsum300, m: '0'}
+  Vfum300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.7000n 0 49.8000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsum300, m: '0'}
+  Rrum300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsum300, M: rum300}
+  Rfum300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsum300, M: fum300}
+  xum300:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rum300, FB: fum300, UP: upum300, DN: dnum300, VSS: '0'}
+  Cuum300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upum300, m: '0'}
+  Cdum300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnum300, m: '0'}
+  Vrdm300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdm300, m: '0'}
+  Vfdm300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 49.7000n 0 49.8000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdm300, m: '0'}
+  Rrdm300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdm300, M: rdm300}
+  Rfdm300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdm300, M: fdm300}
+  xdm300:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdm300, FB: fdm300, UP: updm300, DN: dndm300, VSS: '0'}
+  Cudm300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updm300, m: '0'}
+  Cddm300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndm300, m: '0'}
+  Vr0m200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0m200, m: '0'}
+  Vf0m200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.8000n 0 49.9000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0m200, m: '0'}
+  Rr0m200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0m200, M: r0m200}
+  Rf0m200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0m200, M: f0m200}
+  x0m200:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0m200, FB: f0m200, UP: up0m200, DN: dn0m200, VSS: '0'}
+  Cu0m200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0m200, m: '0'}
+  Cd0m200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0m200, m: '0'}
+  Vrum200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsum200, m: '0'}
+  Vfum200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.8000n 0 49.9000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsum200, m: '0'}
+  Rrum200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsum200, M: rum200}
+  Rfum200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsum200, M: fum200}
+  xum200:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rum200, FB: fum200, UP: upum200, DN: dnum200, VSS: '0'}
+  Cuum200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upum200, m: '0'}
+  Cdum200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnum200, m: '0'}
+  Vrdm200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdm200, m: '0'}
+  Vfdm200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 49.8000n 0 49.9000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdm200, m: '0'}
+  Rrdm200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdm200, M: rdm200}
+  Rfdm200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdm200, M: fdm200}
+  xdm200:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdm200, FB: fdm200, UP: updm200, DN: dndm200, VSS: '0'}
+  Cudm200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updm200, m: '0'}
+  Cddm200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndm200, m: '0'}
+  Vr0m150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0m150, m: '0'}
+  Vf0m150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.8500n 0 49.9500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0m150, m: '0'}
+  Rr0m150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0m150, M: r0m150}
+  Rf0m150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0m150, M: f0m150}
+  x0m150:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0m150, FB: f0m150, UP: up0m150, DN: dn0m150, VSS: '0'}
+  Cu0m150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0m150, m: '0'}
+  Cd0m150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0m150, m: '0'}
+  Vrum150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsum150, m: '0'}
+  Vfum150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.8500n 0 49.9500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsum150, m: '0'}
+  Rrum150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsum150, M: rum150}
+  Rfum150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsum150, M: fum150}
+  xum150:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rum150, FB: fum150, UP: upum150, DN: dnum150, VSS: '0'}
+  Cuum150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upum150, m: '0'}
+  Cdum150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnum150, m: '0'}
+  Vrdm150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdm150, m: '0'}
+  Vfdm150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 49.8500n 0 49.9500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdm150, m: '0'}
+  Rrdm150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdm150, M: rdm150}
+  Rfdm150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdm150, M: fdm150}
+  xdm150:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdm150, FB: fdm150, UP: updm150, DN: dndm150, VSS: '0'}
+  Cudm150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updm150, m: '0'}
+  Cddm150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndm150, m: '0'}
+  Vr0m100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0m100, m: '0'}
+  Vf0m100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.9000n 0 50.0000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0m100, m: '0'}
+  Rr0m100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0m100, M: r0m100}
+  Rf0m100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0m100, M: f0m100}
+  x0m100:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0m100, FB: f0m100, UP: up0m100, DN: dn0m100, VSS: '0'}
+  Cu0m100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0m100, m: '0'}
+  Cd0m100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0m100, m: '0'}
+  Vrum100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsum100, m: '0'}
+  Vfum100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.9000n 0 50.0000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsum100, m: '0'}
+  Rrum100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsum100, M: rum100}
+  Rfum100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsum100, M: fum100}
+  xum100:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rum100, FB: fum100, UP: upum100, DN: dnum100, VSS: '0'}
+  Cuum100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upum100, m: '0'}
+  Cdum100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnum100, m: '0'}
+  Vrdm100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdm100, m: '0'}
+  Vfdm100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 49.9000n 0 50.0000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdm100, m: '0'}
+  Rrdm100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdm100, M: rdm100}
+  Rfdm100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdm100, M: fdm100}
+  xdm100:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdm100, FB: fdm100, UP: updm100, DN: dndm100, VSS: '0'}
+  Cudm100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updm100, m: '0'}
+  Cddm100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndm100, m: '0'}
+  Vr0m50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0m50, m: '0'}
+  Vf0m50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.9500n 0 50.0500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0m50, m: '0'}
+  Rr0m50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0m50, M: r0m50}
+  Rf0m50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0m50, M: f0m50}
+  x0m50:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0m50, FB: f0m50, UP: up0m50, DN: dn0m50, VSS: '0'}
+  Cu0m50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0m50, m: '0'}
+  Cd0m50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0m50, m: '0'}
+  Vrum50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsum50, m: '0'}
+  Vfum50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 49.9500n 0 50.0500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsum50, m: '0'}
+  Rrum50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsum50, M: rum50}
+  Rfum50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsum50, M: fum50}
+  xum50:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rum50, FB: fum50, UP: upum50, DN: dnum50, VSS: '0'}
+  Cuum50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upum50, m: '0'}
+  Cdum50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnum50, m: '0'}
+  Vrdm50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdm50, m: '0'}
+  Vfdm50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 49.9500n 0 50.0500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdm50, m: '0'}
+  Rrdm50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdm50, M: rdm50}
+  Rfdm50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdm50, M: fdm50}
+  xdm50:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdm50, FB: fdm50, UP: updm50, DN: dndm50, VSS: '0'}
+  Cudm50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updm50, m: '0'}
+  Cddm50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndm50, m: '0'}
+  Vr0p0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p0, m: '0'}
+  Vf0p0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.0000n 0 50.1000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p0, m: '0'}
+  Rr0p0:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p0, M: r0p0}
+  Rf0p0:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p0, M: f0p0}
+  x0p0:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p0, FB: f0p0, UP: up0p0, DN: dn0p0, VSS: '0'}
+  Cu0p0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p0, m: '0'}
+  Cd0p0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p0, m: '0'}
+  Vrup0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup0, m: '0'}
+  Vfup0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.0000n 0 50.1000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup0, m: '0'}
+  Rrup0:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup0, M: rup0}
+  Rfup0:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup0, M: fup0}
+  xup0:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup0, FB: fup0, UP: upup0, DN: dnup0, VSS: '0'}
+  Cuup0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup0, m: '0'}
+  Cdup0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup0, m: '0'}
+  Vrdp0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp0, m: '0'}
+  Vfdp0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.0000n 0 50.1000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp0, m: '0'}
+  Rrdp0:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp0, M: rdp0}
+  Rfdp0:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp0, M: fdp0}
+  xdp0:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp0, FB: fdp0, UP: updp0, DN: dndp0, VSS: '0'}
+  Cudp0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp0, m: '0'}
+  Cddp0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp0, m: '0'}
+  Vr0p50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p50, m: '0'}
+  Vf0p50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.0500n 0 50.1500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p50, m: '0'}
+  Rr0p50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p50, M: r0p50}
+  Rf0p50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p50, M: f0p50}
+  x0p50:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p50, FB: f0p50, UP: up0p50, DN: dn0p50, VSS: '0'}
+  Cu0p50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p50, m: '0'}
+  Cd0p50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p50, m: '0'}
+  Vrup50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup50, m: '0'}
+  Vfup50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.0500n 0 50.1500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup50, m: '0'}
+  Rrup50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup50, M: rup50}
+  Rfup50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup50, M: fup50}
+  xup50:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup50, FB: fup50, UP: upup50, DN: dnup50, VSS: '0'}
+  Cuup50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup50, m: '0'}
+  Cdup50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup50, m: '0'}
+  Vrdp50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp50, m: '0'}
+  Vfdp50:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.0500n 0 50.1500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp50, m: '0'}
+  Rrdp50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp50, M: rdp50}
+  Rfdp50:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp50, M: fdp50}
+  xdp50:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp50, FB: fdp50, UP: updp50, DN: dndp50, VSS: '0'}
+  Cudp50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp50, m: '0'}
+  Cddp50:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp50, m: '0'}
+  Vr0p100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p100, m: '0'}
+  Vf0p100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.1000n 0 50.2000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p100, m: '0'}
+  Rr0p100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p100, M: r0p100}
+  Rf0p100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p100, M: f0p100}
+  x0p100:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p100, FB: f0p100, UP: up0p100, DN: dn0p100, VSS: '0'}
+  Cu0p100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p100, m: '0'}
+  Cd0p100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p100, m: '0'}
+  Vrup100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup100, m: '0'}
+  Vfup100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.1000n 0 50.2000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup100, m: '0'}
+  Rrup100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup100, M: rup100}
+  Rfup100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup100, M: fup100}
+  xup100:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup100, FB: fup100, UP: upup100, DN: dnup100, VSS: '0'}
+  Cuup100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup100, m: '0'}
+  Cdup100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup100, m: '0'}
+  Vrdp100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp100, m: '0'}
+  Vfdp100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.1000n 0 50.2000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp100, m: '0'}
+  Rrdp100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp100, M: rdp100}
+  Rfdp100:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp100, M: fdp100}
+  xdp100:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp100, FB: fdp100, UP: updp100, DN: dndp100, VSS: '0'}
+  Cudp100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp100, m: '0'}
+  Cddp100:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp100, m: '0'}
+  Vr0p150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p150, m: '0'}
+  Vf0p150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.1500n 0 50.2500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p150, m: '0'}
+  Rr0p150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p150, M: r0p150}
+  Rf0p150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p150, M: f0p150}
+  x0p150:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p150, FB: f0p150, UP: up0p150, DN: dn0p150, VSS: '0'}
+  Cu0p150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p150, m: '0'}
+  Cd0p150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p150, m: '0'}
+  Vrup150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup150, m: '0'}
+  Vfup150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.1500n 0 50.2500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup150, m: '0'}
+  Rrup150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup150, M: rup150}
+  Rfup150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup150, M: fup150}
+  xup150:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup150, FB: fup150, UP: upup150, DN: dnup150, VSS: '0'}
+  Cuup150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup150, m: '0'}
+  Cdup150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup150, m: '0'}
+  Vrdp150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp150, m: '0'}
+  Vfdp150:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.1500n 0 50.2500n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp150, m: '0'}
+  Rrdp150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp150, M: rdp150}
+  Rfdp150:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp150, M: fdp150}
+  xdp150:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp150, FB: fdp150, UP: updp150, DN: dndp150, VSS: '0'}
+  Cudp150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp150, m: '0'}
+  Cddp150:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp150, m: '0'}
+  Vr0p200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p200, m: '0'}
+  Vf0p200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.2000n 0 50.3000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p200, m: '0'}
+  Rr0p200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p200, M: r0p200}
+  Rf0p200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p200, M: f0p200}
+  x0p200:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p200, FB: f0p200, UP: up0p200, DN: dn0p200, VSS: '0'}
+  Cu0p200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p200, m: '0'}
+  Cd0p200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p200, m: '0'}
+  Vrup200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup200, m: '0'}
+  Vfup200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.2000n 0 50.3000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup200, m: '0'}
+  Rrup200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup200, M: rup200}
+  Rfup200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup200, M: fup200}
+  xup200:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup200, FB: fup200, UP: upup200, DN: dnup200, VSS: '0'}
+  Cuup200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup200, m: '0'}
+  Cdup200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup200, m: '0'}
+  Vrdp200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp200, m: '0'}
+  Vfdp200:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.2000n 0 50.3000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp200, m: '0'}
+  Rrdp200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp200, M: rdp200}
+  Rfdp200:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp200, M: fdp200}
+  xdp200:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp200, FB: fdp200, UP: updp200, DN: dndp200, VSS: '0'}
+  Cudp200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp200, m: '0'}
+  Cddp200:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp200, m: '0'}
+  Vr0p300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p300, m: '0'}
+  Vf0p300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.3000n 0 50.4000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p300, m: '0'}
+  Rr0p300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p300, M: r0p300}
+  Rf0p300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p300, M: f0p300}
+  x0p300:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p300, FB: f0p300, UP: up0p300, DN: dn0p300, VSS: '0'}
+  Cu0p300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p300, m: '0'}
+  Cd0p300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p300, m: '0'}
+  Vrup300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup300, m: '0'}
+  Vfup300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.3000n 0 50.4000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup300, m: '0'}
+  Rrup300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup300, M: rup300}
+  Rfup300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup300, M: fup300}
+  xup300:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup300, FB: fup300, UP: upup300, DN: dnup300, VSS: '0'}
+  Cuup300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup300, m: '0'}
+  Cdup300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup300, m: '0'}
+  Vrdp300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp300, m: '0'}
+  Vfdp300:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.3000n 0 50.4000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp300, m: '0'}
+  Rrdp300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp300, M: rdp300}
+  Rfdp300:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp300, M: fdp300}
+  xdp300:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp300, FB: fdp300, UP: updp300, DN: dndp300, VSS: '0'}
+  Cudp300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp300, m: '0'}
+  Cddp300:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp300, m: '0'}
+  Vr0p400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rs0p400, m: '0'}
+  Vf0p400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.4000n 0 50.5000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fs0p400, m: '0'}
+  Rr0p400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rs0p400, M: r0p400}
+  Rf0p400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fs0p400, M: f0p400}
+  x0p400:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: r0p400, FB: f0p400, UP: up0p400, DN: dn0p400, VSS: '0'}
+  Cu0p400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: up0p400, m: '0'}
+  Cd0p400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dn0p400, m: '0'}
+  Vrup400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsup400, m: '0'}
+  Vfup400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50.4000n 0 50.5000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsup400, m: '0'}
+  Rrup400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsup400, M: rup400}
+  Rfup400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsup400, M: fup400}
+  xup400:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rup400, FB: fup400, UP: upup400, DN: dnup400, VSS: '0'}
+  Cuup400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: upup400, m: '0'}
+  Cdup400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dnup400, m: '0'}
+  Vrdp400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: rsdp400, m: '0'}
+  Vfdp400:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 10.1n 1.8 15n 1.8 15.1n 0 50.4000n 0 50.5000n 1.8 70n 1.8 70.1n 0)}
+    pins: {p: fsdp400, m: '0'}
+  Rrdp400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: rsdp400, M: rdp400}
+  Rfdp400:
+    symbol: devices/res.sym
+    props: {m: '1', value: '300'}
+    pins: {P: fsdp400, M: fdp400}
+  xdp400:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: rdp400, FB: fdp400, UP: updp400, DN: dndp400, VSS: '0'}
+  Cudp400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: updp400, m: '0'}
+  Cddp400:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: dndp400, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 5p 100n
+
+      .meas tran up0m400 FIND v(up0m400) AT=99n
+
+      .meas tran dn0m400 FIND v(dn0m400) AT=99n
+
+      .meas tran upum400 FIND v(upum400) AT=99n
+
+      .meas tran dnum400 FIND v(dnum400) AT=99n
+
+      .meas tran updm400 FIND v(updm400) AT=99n
+
+      .meas tran dndm400 FIND v(dndm400) AT=99n
+
+      .meas tran worst_m400 param=''max(max(max(up0m400,dn0m400),max(upum400,dnum400)),max(updm400,dndm400))''
+
+      .meas tran up0m300 FIND v(up0m300) AT=99n
+
+      .meas tran dn0m300 FIND v(dn0m300) AT=99n
+
+      .meas tran upum300 FIND v(upum300) AT=99n
+
+      .meas tran dnum300 FIND v(dnum300) AT=99n
+
+      .meas tran updm300 FIND v(updm300) AT=99n
+
+      .meas tran dndm300 FIND v(dndm300) AT=99n
+
+      .meas tran worst_m300 param=''max(max(max(up0m300,dn0m300),max(upum300,dnum300)),max(updm300,dndm300))''
+
+      .meas tran up0m200 FIND v(up0m200) AT=99n
+
+      .meas tran dn0m200 FIND v(dn0m200) AT=99n
+
+      .meas tran upum200 FIND v(upum200) AT=99n
+
+      .meas tran dnum200 FIND v(dnum200) AT=99n
+
+      .meas tran updm200 FIND v(updm200) AT=99n
+
+      .meas tran dndm200 FIND v(dndm200) AT=99n
+
+      .meas tran worst_m200 param=''max(max(max(up0m200,dn0m200),max(upum200,dnum200)),max(updm200,dndm200))''
+
+      .meas tran up0m150 FIND v(up0m150) AT=99n
+
+      .meas tran dn0m150 FIND v(dn0m150) AT=99n
+
+      .meas tran upum150 FIND v(upum150) AT=99n
+
+      .meas tran dnum150 FIND v(dnum150) AT=99n
+
+      .meas tran updm150 FIND v(updm150) AT=99n
+
+      .meas tran dndm150 FIND v(dndm150) AT=99n
+
+      .meas tran worst_m150 param=''max(max(max(up0m150,dn0m150),max(upum150,dnum150)),max(updm150,dndm150))''
+
+      .meas tran up0m100 FIND v(up0m100) AT=99n
+
+      .meas tran dn0m100 FIND v(dn0m100) AT=99n
+
+      .meas tran upum100 FIND v(upum100) AT=99n
+
+      .meas tran dnum100 FIND v(dnum100) AT=99n
+
+      .meas tran updm100 FIND v(updm100) AT=99n
+
+      .meas tran dndm100 FIND v(dndm100) AT=99n
+
+      .meas tran worst_m100 param=''max(max(max(up0m100,dn0m100),max(upum100,dnum100)),max(updm100,dndm100))''
+
+      .meas tran up0m50 FIND v(up0m50) AT=99n
+
+      .meas tran dn0m50 FIND v(dn0m50) AT=99n
+
+      .meas tran upum50 FIND v(upum50) AT=99n
+
+      .meas tran dnum50 FIND v(dnum50) AT=99n
+
+      .meas tran updm50 FIND v(updm50) AT=99n
+
+      .meas tran dndm50 FIND v(dndm50) AT=99n
+
+      .meas tran worst_m50 param=''max(max(max(up0m50,dn0m50),max(upum50,dnum50)),max(updm50,dndm50))''
+
+      .meas tran up0p0 FIND v(up0p0) AT=99n
+
+      .meas tran dn0p0 FIND v(dn0p0) AT=99n
+
+      .meas tran upup0 FIND v(upup0) AT=99n
+
+      .meas tran dnup0 FIND v(dnup0) AT=99n
+
+      .meas tran updp0 FIND v(updp0) AT=99n
+
+      .meas tran dndp0 FIND v(dndp0) AT=99n
+
+      .meas tran worst_p0 param=''max(max(max(up0p0,dn0p0),max(upup0,dnup0)),max(updp0,dndp0))''
+
+      .meas tran up0p50 FIND v(up0p50) AT=99n
+
+      .meas tran dn0p50 FIND v(dn0p50) AT=99n
+
+      .meas tran upup50 FIND v(upup50) AT=99n
+
+      .meas tran dnup50 FIND v(dnup50) AT=99n
+
+      .meas tran updp50 FIND v(updp50) AT=99n
+
+      .meas tran dndp50 FIND v(dndp50) AT=99n
+
+      .meas tran worst_p50 param=''max(max(max(up0p50,dn0p50),max(upup50,dnup50)),max(updp50,dndp50))''
+
+      .meas tran up0p100 FIND v(up0p100) AT=99n
+
+      .meas tran dn0p100 FIND v(dn0p100) AT=99n
+
+      .meas tran upup100 FIND v(upup100) AT=99n
+
+      .meas tran dnup100 FIND v(dnup100) AT=99n
+
+      .meas tran updp100 FIND v(updp100) AT=99n
+
+      .meas tran dndp100 FIND v(dndp100) AT=99n
+
+      .meas tran worst_p100 param=''max(max(max(up0p100,dn0p100),max(upup100,dnup100)),max(updp100,dndp100))''
+
+      .meas tran up0p150 FIND v(up0p150) AT=99n
+
+      .meas tran dn0p150 FIND v(dn0p150) AT=99n
+
+      .meas tran upup150 FIND v(upup150) AT=99n
+
+      .meas tran dnup150 FIND v(dnup150) AT=99n
+
+      .meas tran updp150 FIND v(updp150) AT=99n
+
+      .meas tran dndp150 FIND v(dndp150) AT=99n
+
+      .meas tran worst_p150 param=''max(max(max(up0p150,dn0p150),max(upup150,dnup150)),max(updp150,dndp150))''
+
+      .meas tran up0p200 FIND v(up0p200) AT=99n
+
+      .meas tran dn0p200 FIND v(dn0p200) AT=99n
+
+      .meas tran upup200 FIND v(upup200) AT=99n
+
+      .meas tran dnup200 FIND v(dnup200) AT=99n
+
+      .meas tran updp200 FIND v(updp200) AT=99n
+
+      .meas tran dndp200 FIND v(dndp200) AT=99n
+
+      .meas tran worst_p200 param=''max(max(max(up0p200,dn0p200),max(upup200,dnup200)),max(updp200,dndp200))''
+
+      .meas tran up0p300 FIND v(up0p300) AT=99n
+
+      .meas tran dn0p300 FIND v(dn0p300) AT=99n
+
+      .meas tran upup300 FIND v(upup300) AT=99n
+
+      .meas tran dnup300 FIND v(dnup300) AT=99n
+
+      .meas tran updp300 FIND v(updp300) AT=99n
+
+      .meas tran dndp300 FIND v(dndp300) AT=99n
+
+      .meas tran worst_p300 param=''max(max(max(up0p300,dn0p300),max(upup300,dnup300)),max(updp300,dndp300))''
+
+      .meas tran up0p400 FIND v(up0p400) AT=99n
+
+      .meas tran dn0p400 FIND v(dn0p400) AT=99n
+
+      .meas tran upup400 FIND v(upup400) AT=99n
+
+      .meas tran dnup400 FIND v(dnup400) AT=99n
+
+      .meas tran updp400 FIND v(updp400) AT=99n
+
+      .meas tran dndp400 FIND v(dndp400) AT=99n
+
+      .meas tran worst_p400 param=''max(max(max(up0p400,dn0p400),max(upup400,dnup400)),max(updp400,dndp400))''
+
+      .meas tran upu_pre FIND v(upup0) AT=40n
+
+      .meas tran dnd_pre FIND v(dndp0) AT=40n'}

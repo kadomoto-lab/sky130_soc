@@ -1,0 +1,35 @@
+# sim-plan of soc_tt_pll/tt_pll: 24 check_specs calls. Run each pass's calls in parallel, longest first; wait as references/long-jobs.md says.
+# times: median of this project's finished runs of the testbench (per run; a call runs its corners x temps in parallel as the server allows)
+
+## pass 2: schematic, transistor level
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s10", "s51", "s52", "s53", "s54"], "corners": ["tt", "ss", "ff"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock_n32: ~10 min per run, 9 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s55", "s56", "s57"], "corners": ["ss"], "temps": [-40]}   # tb_tt_pll_lock_n32: ~10 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s20", "s49", "s50", "s58", "s59"], "corners": ["tt", "ss", "ff"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock_n24: ~10 min per run, 9 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s42", "s43", "s44", "s45"], "corners": ["tt"], "temps": [27]}   # tb_tt_pll_kvco_rst: ~10 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s60", "s61", "s62"], "corners": ["tt", "ss", "ff"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock_f95: ~9 min per run, 9 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s23", "s24", "s25", "s48"], "corners": ["tt", "ss", "ff"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock_f106: ~9 min per run, 9 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s1", "s2", "s3", "s4", "s6", "s7", "s16", "s17", "s18", "s19", "s46"], "corners": ["tt", "ss", "ff"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock: ~8 min per run, 9 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s5"], "corners": ["tt"], "temps": [27]}   # tb_tt_pll_lock: ~8 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s8", "s9"], "corners": ["tt", "ss", "ff", "sf", "fs"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock: ~8 min per run, 15 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s26", "s27", "s28", "s29", "s30", "s31", "s32", "s33"], "corners": ["ss", "ff"], "temps": [-40, 125]}   # tb_tt_pll_lock: ~8 min per run, 4 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s21", "s22", "s47"], "corners": ["tt", "ss", "ff"], "temps": [-40, 27, 125]}   # tb_tt_pll_lock_f69: ~8 min per run, 9 runs
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s11", "s12", "s13", "s14", "s15"], "corners": ["tt"], "temps": [27]}   # tb_tt_pll_kvco: ~7 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s38", "s39", "s40", "s41"], "corners": ["tt"], "temps": [27]}   # tb_tt_pll_kvco_unlocked: ~5 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s34", "s35", "s36", "s37"], "corners": ["tt"], "temps": [27]}   # tb_tt_pll_kvco_pu: ~4 min per run, 1 run
+
+## pass 3: post-layout (LVS and extract first, as listed; then these)
+# corners: tt / 27 C only, the post-layout refresh (decision 5a); `--postlayout full` gives the whole set, for a re-published layout
+# first, per extracted cell: both LVS runs (HTTP POST /api/p/<project>/lvs and /netgen-lvs, kit.env.http; wait on each job), then extract_parasitics with tile.yaml sim.postlayout.extract's settings
+lvs {"lib": "soc_tt_pll", "cell": "pll_ana"}
+netgen-lvs {"lib": "soc_tt_pll", "cell": "pll_ana"}
+extract_parasitics {"lib": "soc_tt_pll", "cell": "pll_ana", "mode": "rc", "res_nets": ["VCTRL", "VZ", "VCP", "UP", "DN", "MID"]}
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s10", "s51", "s52", "s53", "s54", "s55", "s56", "s57"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_lock_n32: ~54 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s11", "s12", "s13", "s14", "s15"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_kvco: ~51 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s60", "s61", "s62"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_lock_f95: ~48 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s23", "s24", "s25", "s48"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_lock_f106: ~47 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s21", "s22", "s47"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_lock_f69: ~45 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s1", "s2", "s3", "s4", "s6", "s7", "s16", "s17", "s18", "s19", "s46", "s5", "s8", "s9", "s26", "s27", "s28", "s29", "s30", "s31", "s32", "s33"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_lock: ~44 min per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s34", "s35", "s36", "s37"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_kvco_pu: time unknown per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s42", "s43", "s44", "s45"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_kvco_rst: time unknown per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s38", "s39", "s40", "s41"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_kvco_unlocked: time unknown per run, 1 run
+check_specs {"lib": "soc_tt_pll", "cell": "tt_pll", "ids": ["s20", "s49", "s50", "s58", "s59"], "corners": ["tt"], "temps": [27], "extracted": ["soc_tt_pll/pll_ana"], "conditions": {"pll_glue_beh/Cvco.value": ["16f"]}, "time_limit_s": 7200}   # tb_tt_pll_lock_n24: time unknown per run, 1 run

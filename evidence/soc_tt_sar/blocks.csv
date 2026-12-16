@@ -1,0 +1,7 @@
+cell,spec,measure,min,max,status,worst,worst_at,points_met,job
+tt_sar8_glue,s1,bad,,0.0,met,0.0,tt -40.0 C,9/9,20261207-200034-0001
+tt_sar8_glue,s2,tpd_max,,2e-09,met,2.78358e-10,ss -40.0 C,9/9,20261207-200034-0069
+tt_sar8_glue,s3,t_uo,,1e-08,met,5.43636e-09,ss -40.0 C,9/9,20261207-200034-0069
+sar_decap,s1,cap18,1e-11,,met,1.19208e-11,,1/1,20261205-055227-0006
+sar_decap,s2,cap09,9e-12,,met,1.14665e-11,,1/1,20261205-055227-0006
+sar_decap,s3,esr09,,20.0,met,12.6717,,1/1,20261205-055249-000d

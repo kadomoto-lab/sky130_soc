@@ -1,0 +1,43 @@
+// @PREFIX@_ram: the program / data RAM of @PREFIX@_core, hardened as a Caravel macro of its own
+// (kit/caravel/rtl/ram.sv.in, the "rename a package macro" recipe).
+//
+// What: sky130_dig_ip's dig_ram_sp (@RAM_WORDS@ x 32 flop RAM, byte enables, synchronous read, one cycle latency)
+// unchanged, under a name of this library and with the Caravel user-area supplies vccd1 / vssd1 as its power pins.
+// Why a cell of its own instead of hardening dig_ram_sp directly:
+//  - the hardened macro's GDS / LEF / netlist would carry the name dig_ram_sp, the package cell's: imported into
+//    this library it would shadow the dependency's cell, and the wrapper's GDS would contain it too;
+//  - its supply pins are vccd1 / vssd1 like the core's (caravel role macro), so the wrapper's PDN hooks both macros
+//    up the same way, without a pin-name mapping.
+// The flow (flows/@PREFIX@_ram.yaml) takes dig_ram_sp.sv from the dependency; synthesis flattens it. Keep all pins on
+// one edge (pin order: kit/caravel/pins.py) and its die as wide as the core's when the two abut (pin mirror). Its
+// input-hold repair would buffer every storage flop: put a false-path hold from the inputs in its SDC and check that
+// interface with the macros together (kit/caravel/macro_sta.sh) and at the wrapper (kit/caravel/wrapper_sta.sh).
+`default_nettype none
+
+module @PREFIX@_ram (
+`ifdef USE_POWER_PINS
+    inout  wire        vccd1,   // 1.8 V user-area supply
+    inout  wire        vssd1,   // user-area ground
+`endif
+    input  wire        clk,
+    input  wire        cs,
+    input  wire        we,
+    input  wire [3:0]  be,
+    input  wire [@RAM_AW_1@:0]  addr,
+    input  wire [31:0] wdata,
+    output wire [31:0] rdata
+);
+
+  dig_ram_sp #(.WORDS(@RAM_WORDS@), .DW(32)) u_mem (
+    .clk  (clk),
+    .cs   (cs),
+    .we   (we),
+    .be   (be),
+    .addr (addr),
+    .wdata(wdata),
+    .rdata(rdata)
+  );
+
+endmodule
+
+`default_nettype wire

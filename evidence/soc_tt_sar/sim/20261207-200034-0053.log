@@ -1,0 +1,70 @@
+# job 20261207-200034-0053, cell tb_tt_sar8_ramp, state done, 3677 s, options {"corner": "tt", "temp": 27.0}
+# (short copy: header, warnings, .meas results, tail)
+Undine: models: sky130.lib.spice section tt as a copy reduced to the 42 of its 650 cards this netlist can reach (<undine model cache>/sky130A-8afc8346a57f-sky130.lib.spice-tt-b79bf39dfcb6b066aa22.spice)
+
+Note: No compatibility mode selected!
+
+Warning: redefinition of .subckt sky130_fd_pr__diode_pw2nd_05v5, ignored
+
+Circuit: ** sch_path: libs/soc_tt_sar/tb_tt_sar8_ramp/tb_tt_sar8_ramp.sch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Warning: dpw2nd_05v5_rs0: IKR too small - model effect disabled!
+r0                  =  1.22000e+02
+r1                  =  1.22000e+02
+r2                  =  1.23000e+02
+r3                  =  1.23000e+02
+r4                  =  1.23000e+02
+r5                  =  1.23000e+02
+r6                  =  1.24000e+02
+r7                  =  1.24000e+02
+r8                  =  1.24000e+02
+r9                  =  1.24000e+02
+r10                 =  1.25000e+02
+r11                 =  1.25000e+02
+r12                 =  1.25000e+02
+r13                 =  1.25000e+02
+r14                 =  1.26000e+02
+r15                 =  1.26000e+02
+r16                 =  1.26000e+02
+r17                 =  1.26000e+02
+r18                 =  1.27000e+02
+r19                 =  1.27000e+02
+r20                 =  1.27000e+02
+r21                 =  1.27000e+02
+r22                 =  1.28000e+02
+r23                 =  1.28000e+02
+r24                 =  1.28000e+02
+r25                 =  1.28000e+02
+r26                 =  1.29000e+02
+r27                 =  1.29000e+02
+r28                 =  1.29000e+02
+r29                 =  1.29000e+02
+r30                 =  1.30000e+02
+r31                 =  1.30000e+02
+r32                 =  1.30000e+02
+r33                 =  1.30000e+02
+r34                 =  1.31000e+02
+r35                 =  1.31000e+02
+r36                 =  1.31000e+02
+r37                 =  1.31000e+02
+r38                 =  1.32000e+02
+r39                 =  1.32000e+02
+r40                 =  1.32000e+02
+r41                 =  1.32000e+02
+r42                 =  1.33000e+02
+r43                 =  1.33000e+02
+r44                 =  1.33000e+02
+w124                =  0.00000e+00
+w125                =  0.00000e+00
+w126                =  0.00000e+00
+w127                =  0.00000e+00
+w128                =  0.00000e+00
+w129                =  0.00000e+00
+w130                =  0.00000e+00
+w131                =  0.00000e+00
+w132                =  0.00000e+00
+dnlmax              =  0.00000e+00
+
+binary raw file "out.raw"
+ngspice-47 done

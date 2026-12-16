@@ -1,0 +1,215 @@
+`timescale 1ns/1ps
+// @PREFIX@_core: the logic macro of a Caravel user-area microcontroller (kit/caravel/rtl/core.sv.in, a skeleton:
+// dig_cpu_rv32i, the RAM macro port, the Wishbone slave @PREFIX@_wb for the management core, an APB bus with a UART,
+// a GPIO and the IRQ controller; add peripherals on the free APB slots). Hardened flat as one macro (caravel role
+// macro); the RAM (@PREFIX@_ram) is a separate macro in user_project_wrapper on the ram_* port.
+//
+// CPU memory map: RAM 0x0000_0000 (4 * 2^RAM_AW bytes, reset PC 0, 1 wait state); APB 0x4000_0000 + n * 0x1000
+// (0 UART, 1 GPIO, 2..6 free, 7 IRQCTL); SYS 0x4000_8000 (@PREFIX@_wb: mailbox to / from the management core).
+// IRQ lines: 0 UART, 1 GPIO, 7 mailbox.
+// Resets: wb_rst_i -> dig_reset_sync -> por_n (Wishbone slave). sys_rst_n (CPU, bridge, peripherals) is low while
+// por_n is low or CTRL.RUN = 0, released 2 clk later; while it is low the RAM belongs to the Wishbone window.
+// A second copy of the release chain (cpu_q) is read as data (separate flops: lint SYNCASYNCNET).
+// Caravel inputs (wbs_*, la_data_in) are sampled on the falling edge of wb_clk_i before any rising-edge logic sees
+// them. Caravel launches them on the rising edge, so the cycle behaviour is unchanged, but the hold check at the
+// Caravel boundary becomes a half-period check instead of one against this macro's clock insertion delay (1.5 ns ff ..
+// 3.4 ns ss against Caravel's minimum input delays of 0.18 .. 1.86 ns: hold buffers there did not route). Testbench
+// Wishbone BFMs must then drive 1 ns after the rising edge, or they race the falling-edge flops.
+// Antenna: every Caravel input the logic reads passes @PREFIX@_pin_in first (inv_16 + inv_2); IO_IN_USED lists the
+// io_in bits the iomux reads (kit/caravel/check_pads.py checks it against pads.yaml). Every other io_in bit stays
+// unconnected in the wrapper.
+module @PREFIX@_core (
+`ifdef USE_POWER_PINS
+  inout  wire          vccd1,
+  inout  wire          vssd1,
+`endif
+  input  logic         wb_clk_i,
+  input  logic         wb_rst_i,
+  // Wishbone slave (management core)
+  input  logic         wbs_stb_i,
+  input  logic         wbs_cyc_i,
+  input  logic         wbs_we_i,
+  input  logic [3:0]   wbs_sel_i,
+  input  logic [31:0]  wbs_dat_i,
+  input  logic [31:0]  wbs_adr_i,
+  output logic         wbs_ack_o,
+  output logic [31:0]  wbs_dat_o,
+  // logic analyzer
+  input  logic [31:0]  la_data_in,
+  output logic [127:0] la_data_out,
+  // pads
+  input  logic [37:0]  io_in,
+  output logic [37:0]  io_out,
+  output logic [37:0]  io_oeb,
+  output logic [2:0]   user_irq,
+  // RAM macro (@PREFIX@_ram; its clk is wb_clk_i in the wrapper)
+  output logic         ram_cs,
+  output logic         ram_we,
+  output logic [3:0]   ram_be,
+  output logic [@RAM_AW_1@:0]   ram_addr,
+  output logic [31:0]  ram_wdata,
+  input  logic [31:0]  ram_rdata
+);
+  localparam int RAM_AW = @RAM_AW@;
+  localparam int RAM_AB = RAM_AW + 2;
+  localparam int NSLV   = 8;
+
+  logic clk;
+  assign clk = wb_clk_i;
+
+  // ---------------------------------------------------------------- antenna-protected inputs
+  localparam logic [37:0] IO_IN_USED = 38'h1F_FFE0_0200;   // 9 uart_rxd, 21..36 GPIO: keep equal to pads.yaml
+  logic        wb_rst_b, wbs_stb_b, wbs_cyc_b, wbs_we_b;
+  logic [3:0]  wbs_sel_b;
+  logic [31:0] wbs_dat_b, wbs_adr_b;
+  logic [31:0] la_in_b;
+  logic [37:0] io_in_b;
+  @PREFIX@_pin_in #(.W(104)) u_pin_cv (
+    .a({wb_rst_i, wbs_stb_i, wbs_cyc_i, wbs_we_i, wbs_sel_i, wbs_dat_i, wbs_adr_i, la_data_in}),
+    .y({wb_rst_b, wbs_stb_b, wbs_cyc_b, wbs_we_b, wbs_sel_b, wbs_dat_b, wbs_adr_b, la_in_b}));
+  for (genvar i = 0; i < 38; i++) begin : g_io
+    if (IO_IN_USED[i]) begin : g_pin
+      @PREFIX@_pin_in #(.W(1)) u_pin (.a(io_in[i]), .y(io_in_b[i]));
+    end else begin : g_nc
+      assign io_in_b[i] = io_in[i];
+    end
+  end
+
+  // ---------------------------------------------------------------- resets
+  logic por_n, cpu_run, sys_meta, sys_q, sys_rst_n, cpu_meta, cpu_q, cpu_held;
+  dig_reset_sync #(.STAGES(2)) u_rst_por (.clk(clk), .rst_n(~wb_rst_b), .rst_n_out(por_n));
+  always_ff @(posedge clk or negedge por_n) begin
+    if (!por_n)        begin sys_meta <= 1'b0; sys_q <= 1'b0; end
+    else if (!cpu_run) begin sys_meta <= 1'b0; sys_q <= 1'b0; end
+    else               begin sys_meta <= 1'b1; sys_q <= sys_meta; end
+  end
+  assign sys_rst_n = sys_q;
+  always_ff @(posedge clk or negedge por_n) begin
+    if (!por_n)        begin cpu_meta <= 1'b0; cpu_q <= 1'b0; end
+    else if (!cpu_run) begin cpu_meta <= 1'b0; cpu_q <= 1'b0; end
+    else               begin cpu_meta <= 1'b1; cpu_q <= cpu_meta; end
+  end
+  assign cpu_held = ~cpu_q;
+
+  // ---------------------------------------------------------------- Caravel inputs, falling edge
+  logic        wbs_stb_q, wbs_cyc_q, wbs_we_q;
+  logic [3:0]  wbs_sel_q;
+  logic [31:0] wbs_dat_q, wbs_adr_q, la_in_q;
+  always_ff @(negedge clk or negedge por_n) begin
+    if (!por_n) begin
+      wbs_stb_q <= 1'b0;
+      wbs_cyc_q <= 1'b0;
+    end else begin
+      wbs_stb_q <= wbs_stb_b;
+      wbs_cyc_q <= wbs_cyc_b;
+    end
+  end
+  always_ff @(negedge clk) begin
+    wbs_we_q  <= wbs_we_b;
+    wbs_sel_q <= wbs_sel_b;
+    wbs_dat_q <= wbs_dat_b;
+    wbs_adr_q <= wbs_adr_b;
+    la_in_q   <= la_in_b;
+  end
+
+  // ---------------------------------------------------------------- CPU
+  logic        mem_req, mem_we, mem_ready, cpu_irq;
+  logic [31:0] mem_addr, mem_wdata, mem_rdata;
+  logic [3:0]  mem_be;
+  dig_cpu_rv32i #(.RESET_ADDR(32'h0000_0000)) u_cpu (
+    .clk(clk), .rst_n(sys_rst_n),
+    .mem_req(mem_req), .mem_we(mem_we), .mem_addr(mem_addr), .mem_wdata(mem_wdata),
+    .mem_be(mem_be), .mem_rdata(mem_rdata), .mem_ready(mem_ready), .irq(cpu_irq));
+
+  logic ram_sel, sys_sel;
+  assign ram_sel = (mem_addr[31:RAM_AB] == '0);
+  assign sys_sel = (mem_addr[31:12] == 20'h4000_8);
+
+  // ---------------------------------------------------------------- RAM port (one wait state)
+  logic              ram_ready, wb_ram_cs, wb_ram_we;
+  logic [3:0]        wb_ram_be;
+  logic [RAM_AW-1:0] wb_ram_addr;
+  logic [31:0]       wb_ram_wdata;
+  always_ff @(posedge clk or negedge sys_rst_n) begin
+    if (!sys_rst_n) ram_ready <= 1'b0;
+    else            ram_ready <= mem_req & ram_sel & ~ram_ready;
+  end
+  always_comb begin
+    if (cpu_held) begin
+      ram_cs = wb_ram_cs; ram_we = wb_ram_we; ram_be = wb_ram_be; ram_addr = wb_ram_addr; ram_wdata = wb_ram_wdata;
+    end else begin
+      ram_cs = mem_req & ram_sel; ram_we = mem_we; ram_be = mem_be; ram_addr = mem_addr[RAM_AB-1:2];
+      ram_wdata = mem_wdata;
+    end
+  end
+
+  // ---------------------------------------------------------------- Wishbone / SYS
+  logic        sys_ready, mbox_irq;
+  logic [31:0] sys_rdata;
+  @PREFIX@_wb #(.RAM_AW(RAM_AW)) u_wb (
+    .clk(clk), .rst_n(por_n),
+    .wbs_stb_i(wbs_stb_q), .wbs_cyc_i(wbs_cyc_q), .wbs_we_i(wbs_we_q), .wbs_sel_i(wbs_sel_q),
+    .wbs_adr_i(wbs_adr_q), .wbs_dat_i(wbs_dat_q), .wbs_ack_o(wbs_ack_o), .wbs_dat_o(wbs_dat_o),
+    .cpu_run(cpu_run), .cpu_rst_n(cpu_q), .wdt_rst(1'b0),
+    .wb_ram_cs(wb_ram_cs), .wb_ram_we(wb_ram_we), .wb_ram_be(wb_ram_be), .wb_ram_addr(wb_ram_addr),
+    .wb_ram_wdata(wb_ram_wdata), .ram_rdata(ram_rdata),
+    .sys_req(mem_req & sys_sel), .sys_we(mem_we), .sys_addr(mem_addr[3:0]), .sys_wdata(mem_wdata),
+    .sys_rdata(sys_rdata), .sys_ready(sys_ready),
+    .mbox_irq(mbox_irq), .user_irq(user_irq));
+
+  // ---------------------------------------------------------------- APB
+  logic               br_ready, br_err, penable, pwrite;
+  logic [NSLV-1:0]    psel, pready, pslverr;
+  logic [11:0]        paddr;
+  logic [31:0]        pwdata, br_rdata;
+  logic [3:0]         pstrb;
+  logic [NSLV*32-1:0] prdata;
+  dig_apb_bridge #(.NSLV(NSLV), .BASE(32'h4000_0000)) u_bridge (
+    .clk(clk), .rst_n(sys_rst_n),
+    .req(mem_req & ~ram_sel & ~sys_sel), .we(mem_we), .addr(mem_addr), .wdata(mem_wdata), .be(mem_be),
+    .rdata(br_rdata), .ready(br_ready), .err(br_err),
+    .psel(psel), .penable(penable), .pwrite(pwrite), .paddr(paddr), .pwdata(pwdata), .pstrb(pstrb),
+    .prdata(prdata), .pready(pready), .pslverr(pslverr));
+  assign mem_ready = ram_sel ? ram_ready : sys_sel ? sys_ready : br_ready;
+  assign mem_rdata = ram_sel ? ram_rdata : sys_sel ? sys_rdata : br_rdata;
+
+  // ---------------------------------------------------------------- peripherals
+  logic [7:0]  irq_lines;
+  logic        uart_txd, uart_rxd;
+  logic [31:0] gpio_in, gpio_out, gpio_oe;
+  dig_apb_uart u_uart (
+    .clk(clk), .rst_n(sys_rst_n),
+    .psel(psel[0]), .penable(penable), .pwrite(pwrite), .paddr(paddr), .pwdata(pwdata),
+    .prdata(prdata[0*32 +: 32]), .pready(pready[0]), .pslverr(pslverr[0]),
+    .irq(irq_lines[0]), .txd(uart_txd), .rxd(uart_rxd));
+  dig_apb_gpio u_gpio (
+    .clk(clk), .rst_n(sys_rst_n),
+    .psel(psel[1]), .penable(penable), .pwrite(pwrite), .paddr(paddr), .pwdata(pwdata),
+    .prdata(prdata[1*32 +: 32]), .pready(pready[1]), .pslverr(pslverr[1]),
+    .irq(irq_lines[1]), .gpio_in(gpio_in), .gpio_out(gpio_out), .gpio_oe(gpio_oe));
+  // free APB slots 2..6: no slave (read 0, ready at once)
+  for (genvar s = 2; s < 7; s++) begin : g_free
+    assign prdata[s*32 +: 32] = '0;
+    assign pready[s]  = 1'b1;
+    assign pslverr[s] = 1'b0;
+  end
+  assign irq_lines[6:2] = '0;
+  assign irq_lines[7]   = mbox_irq;
+  dig_soc_irqctl #(.NIRQ(8)) u_irqctl (
+    .clk(clk), .rst_n(sys_rst_n),
+    .psel(psel[7]), .penable(penable), .pwrite(pwrite), .paddr(paddr), .pwdata(pwdata),
+    .prdata(prdata[7*32 +: 32]), .pready(pready[7]), .pslverr(pslverr[7]),
+    .irq_in(irq_lines), .irq(cpu_irq));
+
+  // ---------------------------------------------------------------- pins
+  logic [15:0] gpio_pad_in;
+  @PREFIX@_iomux u_iomux (
+    .uart_txd(uart_txd), .uart_rxd(uart_rxd),
+    .gpio_out(gpio_out[15:0]), .gpio_oe(gpio_oe[15:0]), .gpio_in(gpio_pad_in),
+    .io_in(io_in_b), .io_out(io_out), .io_oeb(io_oeb));
+  assign gpio_in     = {16'h0, gpio_pad_in};
+  assign la_data_out = {64'h0, gpio_out, la_in_q};
+
+  logic unused;
+  assign unused = ^{br_err, pstrb, gpio_oe[31:16]};
+endmodule

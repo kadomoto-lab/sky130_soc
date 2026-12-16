@@ -1,0 +1,439 @@
+{
+ "status": "final record (track A3, P2c, 2026-12-14): cs-ea795a applied (3deaff9); the real library soc_tt_sar finished with the kit (real_finish: suite 8/8 fresh, export tt_um_kadomoto_sar8-20261214-190311 XOR-empty against the published 20261207-233718 on 38 layers, precheck 19/19, layout sha unchanged so no post-layout refresh). Before: final V1 record (track A2, P2b, 2026-12-09): cs-d941d0 applied (4ac5d26); the scratch library soc_tt_sar_k finished clean in tapeout/scratch/soc_tt_sar_k/ (precheck 19/19); its post-layout tt 27 C DC / VREF equal the real library's published runs; soc_tt_sar switched to the kit build (no layout change)",
+ "tile": "libs/soc_tt_sar/tile.yaml",
+ "hooks": {
+  "assemble": {
+   "file": "libs/soc_tt_sar/assemble.py",
+   "sha256": "415a6e0fb685f4b0b868d253414ac9a70871cc95af879b4377383146920c8db2"
+  },
+  "blocks": {
+   "file": "libs/soc_tt_sar/blocks.py",
+   "sha256": "fb533f9656954d04c7398e3e49012fc82e8dd7d1f762cbe8bda499af4ff71dcb"
+  },
+  "cells": {
+   "file": "libs/soc_tt_sar/cells.py",
+   "sha256": "e55dfc71fe6ad63025de08f31f100fb11ce47cdb7203a1986a2e540bab35d5cf"
+  },
+  "benches": {
+   "file": "libs/soc_tt_sar/benches.py",
+   "sha256": "e99084439a4d4ea775c2fa4addb9022266c428dfe25b75328ad2fe5e0121f3e3"
+  }
+ },
+ "derived": {
+  "library": "soc_tt_sar_k",
+  "top": "tt_sar8k",
+  "glue": "tt_sar8k_glue",
+  "route": "1. kit.derive new-tile soc_tt_sar_k --like soc_tt_sar --top tt_um_kadomoto_sar8 --cell tt_sar8k --no-changeset (tile.yaml blocks / sim.postlayout refs then moved to soc_tt_sar_k by hand; flows/tt_sar8k_glue.yaml written by hand to keep BOTTOM_MARGIN_MULT 1); 2. kit.tt prepare --create-library: opened cs-d941d0, created the library, ran blocks (cells + sar_decap) and started LibreLane job 20261208-234438-000c, then failed in env.wait_job (it polls /api/p/sky130_soc/jobs/<id>, HTTP 404: the job is the changeset project's); 3. scratchpad finish_macro.py in cs-d941d0: use_changeset, get_librelane_result, import_layout replace=[tt_sar8k_glue] (prepare's own _macro calls); 4. kit.tt prepare --create-library --changeset cs-d941d0 --skip blocks,librelane: the assemble hook and the checks. This is the route the applied layout took (recorded honestly in P2): it was not one uninterrupted prepare. Track K fixed env.wait_job (it polls the changeset's preview project <project>~<cid>) in d4919b9, but no fresh one-apply prepare of a SAR scratch tile was run since: the applied cs-d941d0 layout is the V1 evidence, and today's hooks make the same tool calls (assemble_at_build).",
+  "changeset": {
+   "id": "cs-d941d0",
+   "status": "applied",
+   "title": "kit.tt prepare soc_tt_sar_k",
+   "git_head": "d222037f48c21836a8cebdf90f1dcd7abc324b01",
+   "tip": "c86324e0a370fa1b3a0a6eea0c87d94b4945c7a3",
+   "commits": 3,
+   "applied_as": "4ac5d26 (Apply cs-d941d0: kit.tt prepare soc_tt_sar_k), netlists fcdc4e9"
+  },
+  "librelane": {
+   "job": "20261208-234438-000c",
+   "macro": "tt_sar8k_glue",
+   "violations": 0,
+   "cells": 252,
+   "diode_2": 17,
+   "note": "imported by hand (scratchpad finish_macro.py: get_librelane_result + import_layout replace) because kit env.wait_job polled the main project (HTTP 404); prepare then re-run with --skip blocks,librelane"
+  },
+  "sar_decap": {
+   "boxes": 555,
+   "pcells": 17,
+   "labels": [
+    "C 71/5",
+    "VSS 70/5"
+   ]
+  },
+  "assembly": {
+   "place_cell": 8,
+   "boxes": 689
+  },
+  "hooks": {
+   "note": "soc_tt_sar_k's four hooks are shims or stubs that run libs/soc_tt_sar's files unchanged (assemble.py and blocks.py load them by path; cells.py / benches.py are docstrings, blocks.py writes the cells through libs/soc_tt_sar/cells.py). The only inputs taken from the tile are names: ctx.lib, ctx.cell and the glue macro (the tile's one macro of kind schematic: tt_sar8_glue / tt_sar8k_glue).",
+   "libs/soc_tt_sar_k/assemble.py": "a376f75f2b4b0429b492ca69f34ff9e9e20a4e3578935a5bdad7e610a398bf28",
+   "libs/soc_tt_sar_k/blocks.py": "6ef5735554a64fdde53ab20a067d2675f64e7b4cfab9de8561376f14dff1e090",
+   "libs/soc_tt_sar_k/cells.py": "34e63b85eac00b3a5dd9c762faf533dc26d64c4f550e8c7d948f826c78643da5",
+   "libs/soc_tt_sar_k/benches.py": "a830a3cb6f8a70c06325616c3ea57a09b874651ad31b0c8483a44e735497234b"
+  },
+  "assemble_at_build": {
+   "note": "cs-d941d0 was assembled by the earlier 472-line copy of libs/soc_tt_sar/assemble.py (new-tile --like) whose only code difference was the glue name on line 118 (tt_sar8k_glue). After the review the copy became a shim and the glue name comes from the tile; the tool calls of the hooks then and now are identical (recorded with a dry ctx and compared as JSON: 20 calls, 689 boxes, for both tiles), so the XOR of cs-d941d0 covers today's files.",
+   "copy_sha256": "030808db6acb8196e005808813d9ae8dc82cf9ad4b9865454a1abbc3d5ccca19",
+   "soc_tt_sar_assemble_at_build_sha256": "d8f41a4586a93dfd264db514895da12d38ff3e7b141f1f4d9874cad638bdc17c",
+   "working_copy": "the cs-d941d0 working copy holds those two files (same sha256)",
+   "calls_equal": {
+    "soc_tt_sar (tt_sar8)": true,
+    "soc_tt_sar_k (tt_sar8k)": true
+   }
+  }
+ },
+ "published": {
+  "gds": "tapeout/tt-sky130-analog/tt_um_kadomoto_sar8-20261207-233718/gds/tt_um_kadomoto_sar8.gds",
+  "sha256": "c6f51ca2ec0eebd529f769d1a998b9ae69055978b47ca60b09e6f3d706640708",
+  "cell": "tt_um_kadomoto_sar8"
+ },
+ "xor": {
+  "command": "python -m kit.tt libs/soc_tt_sar_k/tile.yaml xor --changeset cs-d941d0 --against <published gds>",
+  "result": "PASS",
+  "exit": 0,
+  "layers": 38,
+  "empty_on_every_layer": true,
+  "labels_equal": true,
+  "listing": [
+   "xor tt_sar8k (~/undine-projects/.changesets/sky130_soc/cs-d941d0/work/libs/soc_tt_sar_k/tt_sar8k/tt_sar8k.oas)",
+   "  against tt_um_kadomoto_sar8 (tapeout/tt-sky130-analog/tt_um_kadomoto_sar8-20261207-233718/gds/tt_um_kadomoto_sar8.gds)",
+   "  working copy of cs-d941d0, tip c86324e 2026-12-08 23:46:26 +0900",
+   "  64/5: polygons 0 / 0, xor 0; labels 1307 / 1307",
+   "  64/16: polygons 1307 / 1307, xor 0",
+   "  64/20: polygons 1446 / 1446, xor 0",
+   "  64/59: polygons 0 / 0, xor 0; labels 1307 / 1307",
+   "  65/20: polygons 2745 / 2745, xor 0",
+   "  65/44: polygons 286 / 286, xor 0",
+   "  66/15: polygons 16 / 16, xor 0",
+   "  66/20: polygons 3337 / 3337, xor 0",
+   "  66/44: polygons 19095 / 19095, xor 0",
+   "  67/5: polygons 0 / 0, xor 0; labels 1779 / 1779",
+   "  67/16: polygons 1814 / 1814, xor 0",
+   "  67/20: polygons 6125 / 6125, xor 0",
+   "  67/44: polygons 15659 / 15659, xor 0",
+   "  68/5: polygons 0 / 0, xor 0; labels 2794 / 2794",
+   "  68/16: polygons 2790 / 2790, xor 0",
+   "  68/20: polygons 5038 / 5038, xor 0",
+   "  68/44: polygons 1873 / 1873, xor 0",
+   "  69/5: polygons 0 / 0, xor 0; labels 15 / 15",
+   "  69/20: polygons 1011 / 1011, xor 0",
+   "  69/44: polygons 972 / 972, xor 0",
+   "  70/5: polygons 0 / 0, xor 0; labels 27 / 27",
+   "  70/16: polygons 23 / 23, xor 0",
+   "  70/20: polygons 821 / 821, xor 0",
+   "  70/44: polygons 30369 / 30369, xor 0",
+   "  71/5: polygons 0 / 0, xor 0; labels 95 / 95",
+   "  71/16: polygons 112 / 112, xor 0",
+   "  71/20: polygons 846 / 846, xor 0",
+   "  78/44: polygons 1424 / 1424, xor 0",
+   "  81/4: polygons 1395 / 1395, xor 0",
+   "  81/23: polygons 18 / 18, xor 0",
+   "  83/44: polygons 0 / 0, xor 0; labels 1427 / 1427",
+   "  89/44: polygons 264 / 264, xor 0",
+   "  93/44: polygons 1601 / 1601, xor 0",
+   "  94/20: polygons 1593 / 1593, xor 0",
+   "  95/20: polygons 1413 / 1413, xor 0",
+   "  122/16: polygons 1307 / 1307, xor 0",
+   "  235/4: polygons 3 / 3, xor 0",
+   "  236/0: polygons 1181 / 1181, xor 0",
+   "xor: PASS (empty on every layer)"
+  ],
+  "rerun": "2026-12-09 after the review fixes: identical listing, PASS, exit 0",
+  "after_apply": {
+   "command": "python -m kit.tt libs/soc_tt_sar_k/tile.yaml xor --against tapeout/tt-sky130-analog/tt_um_kadomoto_sar8-20261207-233718/gds/tt_um_kadomoto_sar8.gds",
+   "ours": "libs/soc_tt_sar_k/tt_sar8k/tt_sar8k.oas (the project, after the apply)",
+   "result": "PASS",
+   "exit": 0,
+   "layers": 38,
+   "real_library": "the same command on libs/soc_tt_sar/tile.yaml (tt_sar8): PASS, exit 0",
+   "export_gds": "the scratch finish's export GDS tapeout/scratch/soc_tt_sar_k/tt_um_kadomoto_sar8/gds/tt_um_kadomoto_sar8.gds (sha256 5c1755a1...cc49d; the bytes differ from the published c6f51ca2...0640708 by sub-cell names) XORed flat against tapeout/tt_um_kadomoto_sar8/gds/tt_um_kadomoto_sar8.gds with kit.tt.xor.compare: 38 layers, 0 differ, labels equal"
+  }
+ },
+ "equalities": {
+  "cells.py": "all 17 sym/sch/intent files of soc_tt_sar equal the committed ones except the note line of the 11 .sch ('written by libs/soc_tt_sar/cells.py' vs scripts/gen_tt_sar8_cells.py); cells.py --check counts a note-only schematic as equal (lists it, exit 0), and a moved instance is still reported (exit 1); --out on an empty folder writes the same 17 files",
+  "assemble.py": "boxes equal a traced run of scripts/build_tt_sar8.py exactly (689 boxes, 8 placements)",
+  "blocks.py": "boxes, PCells and labels equal a traced run of scripts/build_sar_decap.py",
+  "gen (soc_tt_sar, dry run)": "superseded by switch.drift_check (real gen run twice)"
+ },
+ "hand_written": [
+  "libs/soc_tt_sar/tile.yaml (no geometry)",
+  "flows/tt_sar8k_glue.yaml (legacy flow, BOTTOM_MARGIN_MULT 1 kept)",
+  "libs/soc_tt_sar_k tile.yaml refs to soc_tt_sar_k/sar_decap and postlayout extracted were moved by hand in P2 (K2's new-tile --like now moves them)",
+  "libs/soc_tt_sar_k/tile.yaml scratch: true (P2b)"
+ ],
+ "finish": {
+  "command": "python -m kit.tt libs/soc_tt_sar_k/tile.yaml finish (2026-12-09, tile.yaml scratch: true)",
+  "exit": 0,
+  "place": "scratch: tapeout/scratch/soc_tt_sar_k/ (kit/tt/place.py)",
+  "connectivity": "ok (tied: x_dac.VREFN); warning: x_dio_tap placed but not in the schematic (the VCM diode row's tap cell, as on soc_tt_sar: a physical cell)",
+  "tt_checks": "all pass except cellnames warn, tt_metal warn (VREFN label on VGND), tt_verilog manual: the 3 accepted by signoff.allow, the same 3 as soc_tt_sar (evidence/soc_tt_sar/signoff.md)",
+  "suite": {
+   "jobs": "20261209-032428-0003, 20261209-032446-{000a,001f,0028,003f,0043,0056,0067}",
+   "entries": 8,
+   "all_passed_and_fresh": true,
+   "real_library_last_suite": "20261207-233706-* (8 entries passed and fresh; still fresh on 2026-12-09, GET l/soc_tt_sar/signoff/tt_sar8)"
+  },
+  "export": "tapeout/tt-sky130-analog/tt_um_kadomoto_sar8-20261209-032517 (1307 files), moved to tapeout/scratch/soc_tt_sar_k/tt-sky130-analog/",
+  "repo": "tapeout/scratch/soc_tt_sar_k/tt_um_kadomoto_sar8/ (info.yaml equal to the published one)",
+  "precheck": "19/19 and the docs check (tapeout/scratch/soc_tt_sar_k/tt_um_kadomoto_sar8/precheck/results.md)",
+  "published_untouched": "sha256 of every file under tapeout/tt_um_kadomoto_sar8, tapeout/tt-sky130-analog and tapeout/tt_um_kadomoto_pll (12927 files) identical before and after (cmp of the two listings)"
+ },
+ "smoke_postlayout_tt27": {
+  "benches": "tb_tt_sar8_dc (15 specs) and tb_tt_sar8_vref (s6, s7), tt 27 C, options.maxstep 0.05n, time_limit_s 43200, as tile.yaml sim.postlayout / kit.tt sim-plan (refresh, decision 5a)",
+  "extraction": {
+   "kit": "20261209-032738-0007 (C, soc_tt_sar_k/tt_sar8k)",
+   "real": "20261207-195105-0007 (C, soc_tt_sar/tt_sar8)",
+   "equal": "4992 devices, 893 nets, 6633 capacitors, ground 2336 fF, coupling 1640 fF in both; extracted.spice identical after renaming tt_sar8k -> tt_sar8; c.spice the same capacitor and device lines as multisets (18504 / 4993), in another order"
+  },
+  "netlists": "each kit run's netlist.cir equals the real run's after renaming tt_sar8k -> tt_sar8 and soc_tt_sar_k -> soc_tt_sar (diff empty)",
+  "comparison": {
+   "tb_tt_sar8_dc": {
+    "kit_job": "20261209-032742-000a",
+    "real_job": "20261207-195405-0020",
+    "kit_state": "done",
+    "kit_seconds": 7279.535502672195,
+    "real_seconds": 7467.299290180206,
+    "measures": 82,
+    "bit_identical": true,
+    "differing": [],
+    "values": {
+     "c0": 1.0,
+     "c1": 16.0,
+     "c2": 63.0,
+     "c3": 99.0,
+     "c4": 128.0,
+     "c5": 192.0,
+     "c6": 240.0,
+     "c7": 253.0,
+     "errmax": 1.0,
+     "cmax": 253.0,
+     "range_ok": 1.0,
+     "inlmax": 0.498008,
+     "td2": 2.25293e-06,
+     "td3": 3.25293e-06,
+     "tconv": 9.99996e-07,
+     "iddabs": 3.58078e-05,
+     "irefabs": 5.9314e-06,
+     "ped0": 0.0145548,
+     "pedv0": -0.00302321,
+     "ped1": 0.120803,
+     "pedv1": -0.00224401,
+     "ped2": 0.451448,
+     "pedv2": -0.0020676,
+     "ped3": 0.705288,
+     "pedv3": -0.00135311,
+     "ped4": 0.902436,
+     "pedv4": -0.0010802,
+     "ped5": 1.35319,
+     "pedv5": -0.000324219,
+     "ped6": 1.69136,
+     "pedv6": 0.000343247,
+     "ped7": 1.78288,
+     "pedv7": 0.000461036,
+     "ped_hi": 0.000461036,
+     "ped_lo": -0.00302321,
+     "ped_spread": 0.00348424,
+     "ped_abs": 0.00302321,
+     "vcm0_err": 0.000104554,
+     "vtop0": 0.902925,
+     "vcms0": 0.900002,
+     "ea0": -1.08422,
+     "vtop1": 0.897696,
+     "vcms1": 0.900002,
+     "ea1": -0.827975,
+     "vtop2": 0.906502,
+     "vcms2": 0.900002,
+     "ea2": -0.575576,
+     "vtop3": 0.907332,
+     "vcms3": 0.900002,
+     "ea3": -0.457466,
+     "vtop4": 0.895607,
+     "vcms4": 0.900002,
+     "ea4": -0.12513,
+     "vtop5": 0.897923,
+     "vcms5": 0.900002,
+     "ea5": 0.204258,
+     "vtop6": 0.900073,
+     "vcms6": 0.900002,
+     "ea6": 0.510126,
+     "vtop7": 0.907801,
+     "vcms7": 0.900002,
+     "ea7": 0.609241,
+     "gain_pct": 0.674687,
+     "eamax": 1.08422,
+     "ecal0": -0.166242,
+     "ecal1": 0.0,
+     "ecal2": -0.0296228,
+     "ecal3": -0.127529,
+     "ecal4": 0.0367948,
+     "ecal5": -0.0178466,
+     "ecal6": 0.0,
+     "ecal7": 0.0211087,
+     "calerr": 0.166242,
+     "w0": 0.415776,
+     "w1": 0.672025,
+     "w2": 0.924424,
+     "w3": 1.04253,
+     "w4": 0.37487,
+     "w5": 0.704258,
+     "w6": 1.01013,
+     "w7": 1.10924,
+     "cwin": 0.734371
+    }
+   },
+   "tb_tt_sar8_vref": {
+    "kit_job": "20261209-033105-0005",
+    "real_job": "20261207-195405-0010",
+    "kit_state": "done",
+    "kit_seconds": 4378.008217096329,
+    "real_seconds": 4555.872455596924,
+    "measures": 6,
+    "bit_identical": true,
+    "differing": [],
+    "values": {
+     "vpre": 1.8,
+     "vstb": 1.79951,
+     "vend": 1.79999,
+     "droop": 0.210743,
+     "vref_err": 0.000489197,
+     "c1": 1.0
+    }
+   }
+  },
+  "specs": "check_specs at the tt 27 C point only: tb_tt_sar8_dc 15/15 met, tb_tt_sar8_vref 2/2 met (~/kscratch-A2/smoke.result.json). Specs written over tt / ss / ff x -40 / 27 / 125 C (s3, s7, ...) are met at the tt 27 C point; the other corners were not rerun on the kit layout (decision 5a)"
+ },
+ "switch": {
+  "date": "2026-12-09 (track A2 and its review fix, uncommitted at the time of writing)",
+  "layout": "unchanged: libs/soc_tt_sar/*.oas and history/soc_tt_sar.jsonl untouched (git status), no changeset",
+  "flow": "flows/tt_sar8_glue.yaml got the kit.tt head / pins markers around the existing lines (content unchanged without the marker lines); gen: 'kit blocks unchanged'",
+  "pins_cfg": "flows/tt_sar8_glue.pins.cfg byte-equal, now kit-owned (libs/soc_tt_sar/.kit-hashes.json)",
+  "kit_benches": {
+   "files": "tb_tt_sar8_kit_{supply,ena,pins} (.sch, .intent.yaml) added by gen; their .netlist.yaml written by Undine",
+   "specs": "none: tt_sar8.intent.yaml has no s_kit_* spec. gen seeds s_kit_idd, s_kit_idd_off, s_kit_ua0..2 only into a new top intent (kit/tt/gen.py top_intent_seed), and tt_sar8's intent existed; the same holds for soc_tt_sar_k and soc_tt_pll. The seed limits are placeholders ('set the limit'), so adding them to the signed-off intent is a design decision, left open (track K / the human). Against the seed limits the schematic tt 27 C values would pass: idd 26.5 uA (max 1 mA), idd_off 10.2 uA (max 100 uA), |ua0..2 drop| 0.000 / 4.81 / 0.020 mV (max 5 mV; ua1 VREFP is the closest)",
+   "kit_bug": "tb_<cell>_kit_pins measures v(<n>_src,<n>_pin) (kit/tt/tb.py lines 219-221); ngspice cannot evaluate that under Undine's .save list, so s_kit_ua* could never be checked; par('...') fails too. Track K: measure v(<n>_src) and v(<n>_pin) separately and derive the drop, or save the difference",
+   "schematic_runs_tt27": {
+    "tb_tt_sar8_kit_supply": {
+     "job": "20261209-055456-0003",
+     "state": "done",
+     "seconds": 398,
+     "measurements": {
+      "idd_raw": -2.65424e-05,
+      "idd": 2.65424e-05,
+      "idd_peak_raw": -0.00744608,
+      "idd_peak": 0.00744608
+     }
+    },
+    "tb_tt_sar8_kit_ena": {
+     "job": "20261209-055457-000b",
+     "state": "done",
+     "seconds": 381,
+     "measurements": {
+      "idd_raw": -1.01993e-05,
+      "idd_off": 1.01993e-05
+     }
+    },
+    "tb_tt_sar8_kit_pins": {
+     "job": "20261209-055458-0000",
+     "state": "done",
+     "seconds": 389,
+     "measurements": {},
+     "measurement_errors": "all 9 .meas fail in ngspice: \"no such vector as 'v(vcm_src,vcm_pin)'\" (v(a,b) is not a saved vector under Undine's .save list)",
+     "drops_from_raw": {
+      "how": "~/kscratch-A2fix/rawdrop.py on runs/20261209-055458-0000/out.raw: v(<n>_src) - v(<n>_pin) (both saved), time-weighted average, max and min over 1150n..3150n (the bench's window)",
+      "values_V": {
+       "ua0_drop": -2e-09,
+       "ua0_drop_max": 0.000823026,
+       "ua0_drop_min": -0.000781232,
+       "ua1_drop": 0.004805078,
+       "ua1_drop_max": 0.27345721,
+       "ua1_drop_min": -0.001151343,
+       "ua2_drop": 1.9889e-05,
+       "ua2_drop_max": 0.373127354,
+       "ua2_drop_min": -0.017014662
+      },
+      "retry_par": "20261209-060238-000f with .meas ... par('v(a)-v(b)') fails as well (no such vector 'v(pa_00)'); its raw gives the same drops (rawdrop.20261209-060238-000f.json)"
+     }
+    }
+   },
+   "how": "run_simulation(lib=soc_tt_sar, cell=<bench>, corner=tt, temp=27) per bench, ~/kscratch-A2fix/kitbench.py, log kitbench.log, results kitbench.json"
+  },
+  "datasheet": "scripts/tt_sar8_docs/info.md moved to libs/soc_tt_sar/info.md (byte-equal to tapeout/tt_um_kadomoto_sar8/docs/info.md); gen appended only the tt-pins block",
+  "schematics": "cells.py --notes rewrote the note line of 11 .sch ('written by libs/soc_tt_sar/cells.py'); circuits, netlist.yaml, sign-off freshness unchanged",
+  "drift_check": {
+   "when": "2026-12-09 06:10 JST, on the final tree of the track (after the --notes rewrite, tile.yaml and README edits, and the review fix README edits)",
+   "gen": "kit.tt libs/soc_tt_sar/tile.yaml gen: every kit file 'unchanged', 'kit blocks unchanged', 'pin table unchanged' (~/kscratch-A2fix/gen3.txt); sha256 of the 163 files under libs/soc_tt_sar and flows equal before and after (~/kscratch-A2fix/lib.pre-gen3.sha, lib.post-gen3.sha: cmp equal)",
+   "cells_check": "libs/soc_tt_sar/cells.py --check: 'every file is what cells.py draws', rc 0 (~/kscratch-A2fix/cells-check3.txt)",
+   "gen_dry_run": "kit.tt gen --dry-run always prints 'would write' (it does not compare files): a kit item for track K",
+   "earlier_run": "the A2 build's run at 03:30 (gen2.txt, lib.*-gen2.sha) predates the final edits; superseded by this one"
+  },
+  "repo_rebuilt_elsewhere": {
+   "command": "kit.tt libs/soc_tt_sar/tile.yaml repo --out ~/kscratch-A2/repo-real/tt_um_kadomoto_sar8",
+   "bundle": "tapeout/tt-sky130-analog/tt_um_kadomoto_sar8-20261207-233718 (the published one)",
+   "diff_rq_vs_published": "README.md (the kit's), docs/info.md (+ the kit pin table), precheck/precheck.log and precheck/results.xml (another run), only in the kit copy: test/ (template); GDS, LEF, info.yaml, src, vendor, png, workflows equal (~/kscratch-A2fix/repo-real.diffrq.txt)",
+   "precheck": "19/19 and the docs check on that copy",
+   "readme_content": "the kit's repo README (kit/tt/repo.py readme()) is generic: it drops the phase-2 README's 'How to submit' steps, the local-vs-CI precheck tool caveat (KLayout 0.30.12 / Magic 8.3.678 locally, 0.30.4 / 8.3.568 in TT's nix shell), the bundle-vs-repository note and the detailed file table. That text is kept in libs/soc_tt_sar/README.md (section Tape-out), verbatim apart from paths; a rebuilt tapeout/tt_um_kadomoto_sar8/README.md would not carry it unless track K lets repo append a per-tile README section (superseded in P2c: the text is libs/soc_tt_sar/repo.md, which repo appends; real_finish.repo_diff_vs_previous)"
+  },
+  "deleted": [
+   "scripts/build_tt_sar8.py",
+   "scripts/build_sar_decap.py",
+   "scripts/check_mirrors_tt_sar8.py",
+   "scripts/tt_sar8_docs/README.md",
+   "scripts/gen_tt_sar8_cells.py (P2c: its importers read libs/soc_tt_sar/cells.py)"
+  ],
+  "kept": {
+   "investigations/floorplan_tt_sar8.py": "the floorplan study (moved from scripts/ in P2c), cited by assemble.py, README and the tt_sar8 intent as scripts/floorplan_tt_sar8.py (history; assemble.py's sha256 and the signed-off intent text are left as they are)"
+  },
+  "mirrors": "kit.tt mirrors: 88 package copies, 0 differing",
+  "finish_blocker_and_changeset": {
+   "found": "tt_connectivity on the real tt_sar8 fails (VREFN label on VGND, expected 0): the phase-2 build placed the 8 top instances without names, so connectivity.tied (x_dac.VREFN) and the schematic binding cannot apply; kit finish would stop there",
+   "changeset": "cs-ea795a, APPLIED by the human (3deaff9): 'soc_tt_sar: bind tt_sar8's instances to the schematic (kit finish)'; delete_instances (8, the unnamed ones) and 8 place_cell at the same places with assemble.py's names (x_dac, x_cmp, x_ctrl, x_glue, x_dcap_ref, x_dcap_cm, x_dio_tap, x_dio_cm), local cells, no package copy",
+   "xor": "kit.tt libs/soc_tt_sar/tile.yaml xor --changeset cs-ea795a --against the published GDS: PASS, 38 layers, exit 0",
+   "tt_connectivity_in_changeset": "ok, expected 98, not_in_schematic x_dio_tap (as soc_tt_sar_k)",
+   "suite_in_preview": "8 entries passed and fresh (jobs 20261209-040146-*)",
+   "after_apply": "kit.tt libs/soc_tt_sar/tile.yaml finish --changeset cs-ea795a; note that finish on the real tile rebuilds tapeout/tt_um_kadomoto_sar8/ (README.md, docs/info.md + pin table, test/ change; GDS / LEF / info.yaml / src / vendor equal: repo_rebuilt_elsewhere)"
+  }
+ },
+ "tile_sha256": {
+  "libs/soc_tt_sar/tile.yaml": "5de45143fbe832d0d760410114395c5d426df8aa7aa9edebb3967dac3460eaa1",
+  "libs/soc_tt_sar_k/tile.yaml": "3682d55415d6d90a823c3ed59effad631b89cfe3e185038da8dd7176ca385850"
+ },
+ "real_finish": {
+  "command": "~/integ/kpy.sh <project> -m kit.tt libs/soc_tt_sar/tile.yaml finish --changeset cs-ea795a (2026-12-14, build server; log ~/kscratch-A3/finish.log), exit 0",
+  "kit": "sky130_soc kit/ as in the working tree with track K3's uncommitted P2c changes (HEAD 8221bd8)",
+  "connectivity": "tt_connectivity ok (tied: x_dac.VREFN); 1 warning: x_dio_tap placed but not in the schematic (sky130_fd_sc_hd__tapvpwrvgnd_1 of the VCM diode row, assemble.py:137: a physical cell, as on soc_tt_sar_k); no unnamed / unplaced instance warnings any more",
+  "tt_checks": "all pass except cellnames warn, tt_metal warn, tt_verilog manual: the same 3 as before, accepted by tile.yaml signoff.allow",
+  "suite": {
+   "jobs": "20261207-233706-{000d,001a,0020,0039,0049,005d,0069,007b} (reused by the suite: inputs unchanged)",
+   "entries": 8,
+   "all_passed_and_fresh": true,
+   "freshness": "GET l/soc_tt_sar/signoff/tt_sar8 after the finish: every entry fresh true, changed [] (~/kscratch-A3/signoff.get.json); the DRC / LVS jobs' input layout sha is 437c9fbb10d9ba60"
+  },
+  "export": "tapeout/tt-sky130-analog/tt_um_kadomoto_sar8-20261214-190311 (1307 files + .zip); report.json layout soc_tt_sar/tt_sar8 sha 437c9fbb10d9ba60fa8639853deeae49ae5e22147b4ef91e8cc47462e5504a6b, the same as the 20261207-233718 bundle's",
+  "xor_vs_published": {
+   "flattened": "~/kscratch-A3/xor2.py (KLayout Region XOR per layer + labels, both top cells flattened) new vs tt_um_kadomoto_sar8-20261207-233718/gds/tt_um_kadomoto_sar8.gds: 38 layers, 0 differ, exit 0 (~/kscratch-A3/xor.bundles.txt)",
+   "library_vs_published": "kit.tt libs/soc_tt_sar/tile.yaml xor --against <20261207-233718 GDS>: PASS, 38 layers xor 0 (~/kscratch-A3/xor.lib-vs-published.txt)",
+   "bytes": "the GDS files differ (sha256 79e1f624... vs c6f51ca2...) only in BGNLIB / BGNSTR timestamps and record order: 100571 records each, equal as multisets (~/kscratch-A3/gdsrec.txt)"
+  },
+  "repo": "tapeout/tt_um_kadomoto_sar8/ rebuilt by the kit (bundle + ttsky-analog-template d774a89a9a5f + libs/soc_tt_sar/info.md + docs/tt_sar8_layout.png + libs/soc_tt_sar/repo.md); rebuilt once more with `repo` after repo.md's final text, then `precheck` (~/kscratch-A3/repo2.log, precheck2.log)",
+  "repo_diff_vs_previous": {
+   "listing": "diff -rq ~/kscratch-A3/sar8.before (copy of the phase-2 folder taken before finish; tapeout/ is not in git) tapeout/tt_um_kadomoto_sar8 (~/kscratch-A3/repo.diffrq.final.txt)",
+   "README.md": "the kit's generated README (file table, local precheck command and pinned versions) followed by libs/soc_tt_sar/repo.md, which carries the phase-2 README's tile notes: local precheck vs TT's CI (what it runs, TAPEOUT_DEPS, tool versions), bundle vs repository (sub-cell naming, vendor/), info.yaml's tiles / analog_pins / uses_vapwr, the 5 submission steps",
+   "docs/info.md": "the phase-2 datasheet's 90 lines unchanged, plus the kit's pin table block (## Pins, 22 pins) appended",
+   "gds": "same geometry and labels, timestamps and record order differ (xor_vs_published)",
+   "report.json": "time, design_revision (a538216c.5091 -> d32e67d6.5128), the gds and vendor.json sha256, and params.ui padded to 8 entries (the kit passes all 8 ui descriptions; info.yaml is byte-identical)",
+   "vendor/vendor.json": "time only",
+   "precheck/precheck.log, results.xml": "another run: elapsed times, memory, the workspace folder, a log hash; results.md and versions.txt identical",
+   "test/": "new: ttsky-analog-template's test/requirements.txt (the kit copies .github/, test/, LICENSE, .gitignore)",
+   "equal": "info.yaml, lef/, src/, docs/tt_sar8_layout.png, .github/, LICENSE, .gitignore, vendor/ licences"
+  },
+  "precheck": "19/19 and the docs check (tapeout/tt_um_kadomoto_sar8/precheck/results.md; evidence/soc_tt_sar/precheck.md)",
+  "postlayout_refresh": {
+   "needed": false,
+   "why": "layout sha unchanged: the published post-layout extraction 20261207-195105-0007 (mode c) took layout soc_tt_sar/tt_sar8 sha 437c9fbb10d9ba60..., the same sha as the reused sign-off jobs (fresh, changed []) and both export reports; the published tt 27 C runs tb_tt_sar8_dc 20261207-195405-0020 and tb_tt_sar8_vref 20261207-195405-0010 simulate extraction sha e0e777ddfb894660 of that job, so the extracted netlist they used is the current layout's (runs/<job>/status.json inputs; ~/kscratch-A3/sha.py)",
+   "decision": "5a (post-layout refresh tt 27 C only) needs no run for the SAR"
+  },
+  "drift_check": {
+   "gen --dry-run": "rc 0; would write only libs/soc_tt_sar/tb_tt_sar8_kit_pins/tb_tt_sar8_kit_pins.sch: track K3's uncommitted K-1 change of kit/tt/tb.py (the pins bench measures v(src) and v(pin) apart); everything else unchanged (~/kscratch-A3/gen.dryrun.txt; the full gen in a copy, ~/kscratch-A3/gen.copy.txt and kit_pins.sch.diff). Not written here; with HEAD's kit a real gen in a git-archive copy changes nothing (review RA3, ~/kscratch-RA3/x/gen.head.txt), so the lead runs kit.tt libs/soc_tt_sar/tile.yaml gen once K3's kit is committed (expect the pins bench .sch and .netlist.yaml to change)",
+   "cells.py --check": "rc 0, every file is what cells.py draws (~/kscratch-A3/cells-check.txt)",
+   "sha": "the 160 files under libs/soc_tt_sar and flows equal before and after both (~/kscratch-A3/lib.{pre,post}-drift.sha)",
+   "rerun after the cells.py comment fix": "cells.py lines 242-244 (a comment only) now name investigations/floorplan_tt_sar8.py and blocks.py build_sar_decap; cells.py --check rc 0 (~/kscratch-A3/cells-check2.txt), gen --dry-run rc 0 with the same single would-write (~/kscratch-A3/gen.dryrun2.txt), suite still 8/8 fresh, changed [] (GET signoff, ~/kscratch-A3/signoff.get2.json)"
+  },
+  "scripts": {
+   "scripts/gen_tt_sar8_cells.py": "deleted; no Python file imports it (git grep)",
+   "investigations/floorplan_tt_sar8.py": "moved from scripts/; DECAP_MOS / DECAP_MIM from libs/soc_tt_sar/cells.py; snap, Xf, cell_pins copied from scripts/ttlib.py so it no longer imports ttlib; its output equals the phase-1 run's (floorplan.json up to the output path, floorplan.png byte-equal, floorplan.gds records equal with timestamps masked)",
+   "investigations/residue_tt_sar8.py --meas": "measure lines from cells.py (benches.Adc.t_code / calibrated_meas); on job 20261207-195405-0020 calerr 0.1663, eamax 1.0843, gain_pct +0.6747, cwin 0.7343, the job's own values (~/kscratch-A3/residue.txt)",
+   "equivalence": "DECAP_MOS, DECAP_MIM, DC_CODES, CAL_CODES, e0, t_clk, the 8 FIND times and calibrated_meas lines of the old generator equal cells.py's / benches.Adc's (~/kscratch-A3/equiv.txt, before the delete)"
+  },
+  "depends_on": "track K3's kit as left uncommitted in the working tree: the finish ran on it, and libs/soc_tt_sar/repo.md is appended to the repository README only by its kit/tt/repo.py (REPO_NOTES); commit K3 before or with this record",
+  "kept_scratch": "the ~/kscratch-A3 files this record cites (finish.log, signoff.get*.json, xor*.txt, gdsrec.txt, repo.diffrq.final.txt, readme.diff, residue.txt, equiv.txt, gen.*.txt, cells-check*.txt, lib.*.sha, sar8.before/) stay on the build server; only ~/kscratch-A3/copy/ may go"
+ }
+}

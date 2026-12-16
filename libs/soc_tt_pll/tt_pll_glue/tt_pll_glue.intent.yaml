@@ -1,0 +1,130 @@
+version: 1
+notes: 'Digital glue of tt_um_kadomoto_pll, RTL (tt_pll_glue.sv) hardened as a macro by flows/tt_pll_glue.yaml (77.28 x
+  70.72 um, met4 max, DIODE_ON_PORTS in, SDC flows/tt_pll_glue.sdc). Every TT digital pin of the tile goes through it.
+
+  VCO domain: /8 synchronous prescaler (dclk = VCO / 8 through the named clkbuf u_dclk_buf), the clock of dig_clk_div (div
+  = ui_in[4:2] clamped to 2..4: N = 8 div = 16 / 24 / 32; 0 and 1 give 2, 5..7 give 4, because above N = 32 the filter designed
+  for N = 16 leaves too little phase margin).
+
+  dclk domain: /64 monitor (uo_out[2]), reset release of the divider (drst_n), its enable den (= run, synchronised), and
+  the lock detector''s FB tick counter.
+
+  REF domain (clk): run = loop_en (ui_in[0]) & ena, synchronised; the REF gate (dlclkp: REF reaches the PFD only while run);
+  fb_en = run on the falling clk edge, gating FB with a second dlclkp clocked by fb (the paired-edge stop: when run falls
+  at REF edge j, edge j passes and FB is cut half a period later, so the PFD gets the FB edge paired with edge j and ends
+  with UP = DN = 0 for any phase error |e| < T/2); the divider is held (den = 0) only after that.
+
+  PFD flush: six REF cycles after the loop opened, and six after every reset release with the loop open, one pulse of the
+  flop flush reaches both PFD inputs through one OR2 each (ref_pfd = REF gate | flush, fb_pfd = FB gate | flush): a tri-state
+  PFD that gets a REF and an FB edge together ends with UP = DN = 0 from any state. It covers what the paired stop cannot:
+  power-up with loop_en = 0, a TT rst_n pulse, opening a loop that never locked, a runt pulse of the FB gate (phase-1 review
+  finding 1).
+
+  Lock detector: windows of 256 REF cycles marked by a toggle; the dclk half counts FB ticks between marks (saturating)
+  and judges 256 +- 1; the verdict comes back synchronised; lock after 2 good windows, cleared by a bad one or while open.
+  Only single bits cross domains.
+
+  Outputs: uo_out = {0, 0, run, REF at PFD, lock, VCO/64, VCO/8, FB at PFD}; tap_en = ui_in[1] and tap_en_n = its inverse
+  (the T-switch of the VCTRL tap: series pair and shunt); div[2:0] to dig_clk_div (its div[15:3] are tied to VGND in the
+  tile).'
+ports:
+  clk:
+    kind: clock
+    side: N
+  rst_n:
+    kind: signal_in
+    side: N
+  ena:
+    kind: signal_in
+    side: N
+  ui_in:
+    kind: signal_in
+    side: N
+  uo_out:
+    kind: signal_out
+    side: N
+  vco:
+    kind: clock
+    side: E
+  fb:
+    kind: clock
+    side: W
+  fb_tick:
+    kind: signal_in
+    side: W
+  ref_pfd:
+    kind: clock
+    side: E
+  fb_pfd:
+    kind: clock
+    side: E
+  dclk:
+    kind: clock
+    side: S
+  drst_n:
+    kind: signal_out
+    side: S
+  den:
+    kind: signal_out
+    side: S
+  div:
+    kind: signal_out
+    side: S
+  tap_en:
+    kind: signal_out
+    side: E
+  tap_en_n:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground
+items:
+- id: c1
+  kind: constraint
+  text: 'Paired-edge stop: after loop_en falls no REF or FB edge reaches the PFD and UP = DN = 0, for every phase error
+    inside (-T/2 + 6 ns, T/2 - 6 ns) and any moment of the fall (tb_tt_pll_glue check 4, 24 phase errors)'
+  strength: must
+  source:
+    by: agent:tt_pll-phase2
+- id: c2
+  kind: constraint
+  text: Divider reset (den = 0) whenever the loop is open; REF gated off by ena = 0
+  strength: must
+  source:
+    by: agent:tt_pll-phase2
+- id: c5
+  kind: constraint
+  text: 'Flush: after every opening of the loop and every reset release with the loop open, exactly one REF and one FB edge
+    reach the PFD, coincident, and UP = DN = 0 afterwards from any PFD state (tb_tt_pll_glue checks 0, 4, 5, 6, 7)'
+  strength: must
+  source:
+    by: agent:tt_pll-phase2
+- id: c6
+  kind: constraint
+  text: div = ui_in[4:2] clamped to 2..4 (tb_tt_pll_glue check 1, all 8 codes); lock detected at div = 2, 3, 4 (checks 3,
+    8)
+  strength: must
+  source:
+    by: agent:tt_pll-phase2
+- id: c3
+  kind: constraint
+  text: 'Lock flag: 1 within 6 windows of 256 REF cycles when locked, stays 0 with the VCO 1 % off (tb_tt_pll_glue checks
+    3 and 5)'
+  strength: must
+  source:
+    by: agent:tt_pll-phase2
+- id: c4
+  kind: constraint
+  text: Timing closed at VCO 400 MHz (2.5 ns) and REF 50 MHz in all sign-off corners (the VCO reaches ~380 MHz at VCTRL
+    = 1.8 V, ff -40 C)
+  strength: must
+  source:
+    by: agent:tt_pll-phase2
+- id: x1
+  kind: context
+  text: 'Verified by the RTL testbench tb_tt_pll_glue (run_rtl_sim, with the package''s dig_clk_div RTL and an event model
+    of the tri-state PFD): it prints PASS tb_tt_pll_glue when all 135 checks pass. Analog-level runs use the stand-in pll_glue_beh,
+    which models the flush too.'
+  source:
+    by: agent:tt_pll-phase2

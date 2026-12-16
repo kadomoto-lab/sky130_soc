@@ -1,0 +1,213 @@
+version: 1
+notes: 'TT-facing digital glue of the tt_sar8 tile, drawn from sky130_fd_sc_hd cells and hardened as a macro from this schematic
+  (flows/tt_sar8_glue.yaml, source: schematic, DIODE_ON_PORTS in). Every TT digital input enters the tile here (antenna
+  diodes on the ports), every TT output leaves from here.
+
+  cmp_clk = ~clk (clkinv_4): the StrongARM strobes on the falling edge of clk, half a period after the controller changed
+  the DAC code; its NOR SR latch holds OUTP through the reset half, so cmp is stable at the rising edge where dig_sar_ctrl
+  samples it. ctrl_clk = clkbuf_4(clk), ctrl_rst_n = buf_2(rst_n), ctrl_start = ui_in0 & ena (and2_2; ui_in[0] held high
+  gives continuous conversion).
+
+  uo_out[7:0] = dout[7:0], uio_out[0..3] = done, busy, sample, cmp (buf_4 each, monitors); uio_oe[3:0] = 1, uio_oe[7:4]
+  = 0, uio_out[7:4] = 0 from conb_1 tie cells (one cell per uio_oe pair: HI to oe[k], LO to oe[k+4]; one per uio_out tie),
+  so no two outputs share a net.
+
+  Pins: the TT-facing ports on the N edge on met4 at the TT pin pitch (2.76 um) so they sit straight under the template
+  pins (flows/tt_sar8_glue.pins.cfg, with virtual pins for the unused uio_in / ui_in[7:1]); the core-facing ports on the
+  S edge (met4): the controller and comparator lines (cmp, cmp_clk, ctrl_clk, ctrl_rst_n, ctrl_start) at its left end, the
+  inputs from dig_sar_ctrl''s E edge (sample, dout, done, busy) at its right end, above the tile''s right column.'
+ports:
+  clk:
+    kind: clock
+    side: N
+  rst_n:
+    kind: signal_in
+    side: N
+  ena:
+    kind: signal_in
+    side: N
+  ui_in0:
+    kind: signal_in
+    side: N
+  dout0:
+    kind: signal_in
+    side: S
+  dout1:
+    kind: signal_in
+    side: S
+  dout2:
+    kind: signal_in
+    side: S
+  dout3:
+    kind: signal_in
+    side: S
+  dout4:
+    kind: signal_in
+    side: S
+  dout5:
+    kind: signal_in
+    side: S
+  dout6:
+    kind: signal_in
+    side: S
+  dout7:
+    kind: signal_in
+    side: S
+  done:
+    kind: signal_in
+    side: S
+  busy:
+    kind: signal_in
+    side: S
+  sample:
+    kind: signal_in
+    side: S
+  cmp:
+    kind: signal_in
+    side: S
+  cmp_clk:
+    kind: clock
+    side: S
+  ctrl_clk:
+    kind: clock
+    side: S
+  ctrl_rst_n:
+    kind: signal_out
+    side: S
+  ctrl_start:
+    kind: signal_out
+    side: S
+  uo_out0:
+    kind: signal_out
+    side: N
+  uo_out1:
+    kind: signal_out
+    side: N
+  uo_out2:
+    kind: signal_out
+    side: N
+  uo_out3:
+    kind: signal_out
+    side: N
+  uo_out4:
+    kind: signal_out
+    side: N
+  uo_out5:
+    kind: signal_out
+    side: N
+  uo_out6:
+    kind: signal_out
+    side: N
+  uo_out7:
+    kind: signal_out
+    side: N
+  uio_out0:
+    kind: signal_out
+    side: N
+  uio_out1:
+    kind: signal_out
+    side: N
+  uio_out2:
+    kind: signal_out
+    side: N
+  uio_out3:
+    kind: signal_out
+    side: N
+  uio_out4:
+    kind: signal_out
+    side: N
+  uio_out5:
+    kind: signal_out
+    side: N
+  uio_out6:
+    kind: signal_out
+    side: N
+  uio_out7:
+    kind: signal_out
+    side: N
+  uio_oe0:
+    kind: signal_out
+    side: N
+  uio_oe1:
+    kind: signal_out
+    side: N
+  uio_oe2:
+    kind: signal_out
+    side: N
+  uio_oe3:
+    kind: signal_out
+    side: N
+  uio_oe4:
+    kind: signal_out
+    side: N
+  uio_oe5:
+    kind: signal_out
+    side: N
+  uio_oe6:
+    kind: signal_out
+    side: N
+  uio_oe7:
+    kind: signal_out
+    side: N
+  VPWR:
+    kind: supply
+  VGND:
+    kind: ground
+supplies:
+  VPWR: supply
+  VGND: ground
+items:
+- id: s1
+  kind: spec
+  text: 'Logic: over 8 input vectors every output at its expected level (cmp_clk = ~clk, ctrl_clk = clk, ctrl_rst_n = rst_n,
+    ctrl_start = ui_in0 & ena over all four (ui_in0, ena) pairs, uo_out = dout, uio_out[3:0] = done / busy / sample / cmp,
+    uio_out[7:4] = 0, uio_oe = 0000_1111): no wrong level (tb_tt_sar8_glue, transistor level, 2 pF on every TT output),
+    over tt / ss / ff x -40 / 27 / 125 C'
+  spec:
+    measure: bad
+    max: 0
+    testbench: tb_tt_sar8_glue
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s2
+  kind: spec
+  text: 'Core-side delays (clk -> cmp_clk both edges, clk -> ctrl_clk, ena -> ctrl_start; 50 fF loads) at most 2 ns over
+    the corners: small against the 50 ns half period, so the strobe stays half a clock after the controller''s edge'
+  spec:
+    measure: tpd_max
+    max: 2.0e-09
+    testbench: tb_tt_sar8_glue
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s3
+  kind: spec
+  text: 'Output buffer delay dout0 -> uo_out[0] into 2 pF at most 10 ns over the corners: the code and done (the same buf_4,
+    the same load) change together and then hold for the rest of the 1 us conversion, so the delay only has to stay well
+    inside one 100 ns clock period. Why 10 ns and not the 5 ns first written: the buf_4 gives 5.44 ns at ss -40 C into the
+    pessimistic 2 pF TT output load; meeting 5 ns would take buf_8 / buf_16 drivers, doubling the edge current on outputs
+    that switch next to the analog pins, for no gain: the code is read after done, at least one 100 ns clock later (10 ns
+    leaves 90 % of that period)'
+  spec:
+    measure: t_uo
+    max: 1.0e-08
+    testbench: tb_tt_sar8_glue
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125

@@ -1,0 +1,52 @@
+version: 1
+ports: []
+instances:
+  XM18:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '4', W: '6.4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '44', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: d18, G: g18, S: '0', B: '0'}
+  Vg18:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: g18, m: '0'}
+  Vi18:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: d, m: d18}
+  XM09:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '4', W: '6.4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '44', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: d09, G: g09, S: '0', B: '0'}
+  Vg09:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: g09, m: '0'}
+  Vi09:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: d, m: d09}
+  Vd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.01'}
+    pins: {p: d, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* the channel of sar_decap''s nfet (same W / L / nf as the cell) at Vgs = 1.8 V
+      and 0.9 V, Vds = 10 mV:
+
+      * R_channel = Vds / Id; a gate capacitor fed from source and drain has ESR = R_channel / 12
+
+      .dc Vd 0.005 0.015 0.005
+
+      .meas dc id18 FIND i(Vi18) AT=0.01
+
+      .meas dc id09 FIND i(Vi09) AT=0.01
+
+      .meas dc esr18 param=''0.01/abs(id18)/12''
+
+      .meas dc esr09 param=''0.01/abs(id09)/12'''}

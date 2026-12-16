@@ -1,0 +1,26 @@
+version: 1
+notes: 'Digital glue of tt_um_kadomoto_bgr (RTL tt_bgr_glue.sv, hardened by flows/tt_bgr_glue.yaml): ena gating
+  of ui_in[0] (buf_off), the buffer bias enable bias_en = ena & !buf_off for bgr_aux''s switch, status on uo_out[1:0]
+  (buf_on, off_req), one conb_1 per tied uo_out[7:2], a buf_4 on each driven output. No clock.'
+ports:
+  uo_out:
+    kind: signal_out
+    side: N
+  ena:
+    kind: signal_in
+    side: E
+  buf_off:
+    kind: signal_in
+    side: E
+  bias_en:
+    kind: signal_out
+    side: W
+  VPWR:
+    kind: supply
+    side: N
+  VGND:
+    kind: ground
+    side: S
+supplies:
+  VPWR: supply
+  VGND: ground

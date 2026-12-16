@@ -1,0 +1,37 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -60 -50 60 -50 {}
+L 4 60 -50 60 50 {}
+L 4 60 50 -60 50 {}
+L 4 -60 50 -60 -50 {}
+L 4 -60 -30 -80 -30 {undine_pin=REF}
+L 4 -60 -10 -80 -10 {undine_pin=FB}
+L 4 -60 10 -80 10 {undine_pin=TAP_EN}
+L 4 -60 30 -80 30 {undine_pin=TAP_EN_N}
+L 4 60 -10 80 -10 {undine_pin=VCO}
+L 4 60 10 80 10 {undine_pin=UA}
+L 4 0 -50 0 -70 {undine_pin=VDD}
+L 4 0 50 0 70 {undine_pin=VSS}
+B 5 -82.5 -32.5 -77.5 -27.5 {name=REF dir=in}
+B 5 -82.5 -12.5 -77.5 -7.5 {name=FB dir=in}
+B 5 -82.5 7.5 -77.5 12.5 {name=TAP_EN dir=in}
+B 5 -82.5 27.5 -77.5 32.5 {name=TAP_EN_N dir=in}
+B 5 77.5 -12.5 82.5 -7.5 {name=VCO dir=out}
+B 5 77.5 7.5 82.5 12.5 {name=UA dir=inout}
+B 5 -2.5 -72.5 2.5 -67.5 {name=VDD dir=inout}
+B 5 -2.5 67.5 2.5 72.5 {name=VSS dir=inout}
+T {@symname} -60 -96 0 0 0.3 0.3 {}
+T {@name} -60 76 0 0 0.2 0.2 {}
+T {REF} -55 -36 0 0 0.2 0.2 {undine_pin=REF}
+T {FB} -55 -16 0 0 0.2 0.2 {undine_pin=FB}
+T {TAP_EN} -55 4 0 0 0.2 0.2 {undine_pin=TAP_EN}
+T {TAP_EN_N} -55 24 0 0 0.2 0.2 {undine_pin=TAP_EN_N}
+T {VCO} 55 -16 0 1 0.2 0.2 {undine_pin=VCO}
+T {UA} 55 4 0 1 0.2 0.2 {undine_pin=UA}
+T {VDD} 6 -45 1 0 0.2 0.2 {undine_pin=VDD}
+T {VSS} -6 45 3 0 0.2 0.2 {undine_pin=VSS}

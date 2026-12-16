@@ -1,0 +1,73 @@
+version: 1
+ports: []
+instances:
+  x_tile:
+    symbol: soc_tt_bgr/tt_bgr/tt_bgr.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, 'ui_in[0]': ui0, 'uo_out[0]': uo0, 'uo_out[1]': uo1, 'uo_out[2]': nc_uo2, 'uo_out[3]': nc_uo3,
+      'uo_out[4]': nc_uo4, 'uo_out[5]': nc_uo5, 'uo_out[6]': nc_uo6, 'uo_out[7]': nc_uo7, 'uio_out[0]': nc_uio0, 'uio_out[1]': nc_uio1,
+      'uio_out[2]': nc_uio2, 'uio_out[3]': nc_uio3, 'uio_out[4]': nc_uio4, 'uio_out[5]': nc_uio5, 'uio_out[6]': nc_uio6, 'uio_out[7]': nc_uio7,
+      'uio_oe[0]': nc_oe0, 'uio_oe[1]': nc_oe1, 'uio_oe[2]': nc_oe2, 'uio_oe[3]': nc_oe3, 'uio_oe[4]': nc_oe4, 'uio_oe[5]': nc_oe5,
+      'uio_oe[6]': nc_oe6, 'uio_oe[7]': nc_oe7, 'ua[0]': vout_pin, VDPWR: VDPWR, VGND: '0'}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDPWR, m: '0'}
+  Vvout:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: vout_src, m: '0'}
+  Rsvout:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1Meg}
+    pins: {P: vout_src, M: vout_pad}
+  Cpvout:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 4.5p}
+    pins: {p: vout_pad, m: '0'}
+  Rmvout:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: vout_pad, M: vout_pin}
+  Ctvout:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: vout_pin, m: '0'}
+  Vclk:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: clk, m: '0'}
+  Vrst:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 150n 0 150.2n 1.8)}
+    pins: {p: rst_n, m: '0'}
+  Vena:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ena, m: '0'}
+  Vui0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ui0, m: '0'}
+  Cuo0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo0, m: '0'}
+  Cuo1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: uo1, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.dc temp -40 125 5
+
+      .meas dc v27 FIND v(vout_pad) AT=27
+
+      .meas dc vmax MAX v(vout_pad)
+
+      .meas dc vmin MIN v(vout_pad)
+
+      .meas dc vm40 FIND v(vout_pad) AT=-40
+
+      .meas dc v125 FIND v(vout_pad) AT=125'}

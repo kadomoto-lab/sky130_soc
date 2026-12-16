@@ -1,0 +1,58 @@
+version: 1
+ports: []
+instances:
+  x_c18:
+    symbol: soc_tt_sar/sar_decap/sar_decap.sym
+    props: {}
+    pins: {C: c18, VSS: '0'}
+  Vc18:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: bc18, m: '0'}
+  Rc18:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: bc18, M: c18}
+  Ic18:
+    symbol: devices/isource.sym
+    props: {value: 0 AC 1}
+    pins: {p: '0', m: c18}
+  x_c09:
+    symbol: soc_tt_sar/sar_decap/sar_decap.sym
+    props: {}
+    pins: {C: c09, VSS: '0'}
+  Vc09:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: bc09, m: '0'}
+  Rc09:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: bc09, M: c09}
+  Ic09:
+    symbol: devices/isource.sym
+    props: {value: 0 AC 1}
+    pins: {p: '0', m: c09}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* sar_decap biased at 1.8 V and 0.9 V through 1 GOhm, driven by a 1 A AC current:
+      v(node) = Z(f)
+
+      * C = -1 / (2 pi f Im Z) at 1 MHz, ESR = Re Z at 10 MHz
+
+      .ac dec 20 100k 100Meg
+
+      .meas ac zi18 FIND vi(c18) AT=1Meg
+
+      .meas ac zi09 FIND vi(c09) AT=1Meg
+
+      .meas ac cap18 param=''-1/(2*3.14159265*1e6*zi18)''
+
+      .meas ac cap09 param=''-1/(2*3.14159265*1e6*zi09)''
+
+      * (Re Z at 10 MHz: the quasi-static model shows only the junction / contact part, not the channel)
+
+      .meas ac esr_ac18 FIND vr(c18) AT=10Meg
+
+      .meas ac esr_ac09 FIND vr(c09) AT=10Meg'}

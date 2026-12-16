@@ -1,0 +1,2 @@
+dry run: nothing would change
+offer: the top intent has no spec on the kit benches for s_kit_idd, s_kit_idd_off, s_kit_ua0 (gen seeds them only into a new intent and never edits one): `gen --kit-specs` prints the add_intent calls to run in a changeset, with real limits

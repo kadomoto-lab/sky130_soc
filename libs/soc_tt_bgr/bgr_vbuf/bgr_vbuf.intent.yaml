@@ -1,0 +1,40 @@
+version: 1
+notes: 'sky130_ana_ip/ana_vbuf (0.3.0) with its schematic and symbol unchanged. The layout (blocks.py) is ana_vbuf''s
+  flattened, XOR-equal but for its two (overlapping) psdm boxes over its output pfets'' gate contacts, both moved
+  up 0.34 um off them: TT''s precheck (sky130A 0536d02d) has MR_licon.SP.6 (poly licon and psdm must not overlap),
+  which ana_vbuf breaks on 40 contacts. The circuit is ana_vbuf''s, characterised in sky130_ip as ana_vbuf; its
+  specs are not repeated here (no items, as soc_tt_pll''s pll_cp): the tile''s specs (tt_bgr) cover the buffer in
+  circuit. The fix belongs in sky130_ip; once it is there, place ana_vbuf again and delete bgr_vbuf. Unity-gain
+  voltage buffer: two-stage Miller op-amp (LVT nMOS input pair, pMOS common-source output stage that sources the
+  load current, 100 uA class-A nMOS sink) wired as a follower inside the cell.
+
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, quiescent ~160 uA.
+
+  Load: designed for 10 kOhm || 10 pF to VSS (the pMOS stage sources up to ~0.5 mA). Input / output range 0.6 ..
+  1.5 V (all corners, -40..125 C, 10 k || 10 pF): the loop gain stays >= 40 dB, i.e. incremental gain within 1 %
+  of unity, and the output device M6 stays saturated (s9..s12). At 0.5 V the tail is in triode: loop gain ~35 dB
+  (gain ~2 % low) and ~3 MHz loop bandwidth at ss -40 C; below that the error grows quickly.
+
+  Rev. 3 (after the vrf-amps review): LVT pair W24 L1 (was W8), LVT mirror W24 L2 (was W12 L1), output pMOS W240
+  (was W120), bias devices W8 / W16 / W80 (was W2 / W4 / W20). Offset: systematic < 1.5 mV; random (Monte Carlo,
+  tt, 40 runs) sigma 1.9 mV (was 3.9 mV).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VIN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

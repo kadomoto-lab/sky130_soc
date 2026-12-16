@@ -1,0 +1,29 @@
+# RTL simulations of libs/soc_cf_mcu after the template migration (moves, kit-generated testbenches), Undine
+# run_rtl_sim, 2026-12-07 20:37, Undine main ae4d681. Lines are the testbenches' own $display output.
+== tb_cf_mcu_wb (job 20261207-203731-000f)
+PASS: tb_cf_mcu_wb, 37 Wishbone and 8 SYS accesses
+== tb_cf_mcu_iomux (job 20261207-203734-000b)
+PASS: tb_cf_mcu_iomux, 162 vectors
+== tb_cf_mcu_soc (job 20261207-203737-0004)
+[1668] image loaded and verified (204 words)
+hello
+[63725] uart line done
+mb=1234abcd
+[188537] uart line done
+ok
+[219740] uart line done
+PASS: tb_cf_mcu_soc, 221838 cycles
+== tb_cf_mcu_periph (job 20261207-203742-0003)
+[1506] image loaded and verified (186 words)
+[6031] SPI cs0 a5 (8 bits), cs1 3c (8 bits); I2C reg 0x05 = c3, 76 SCL falls
+ok
+[36751] uart line done
+[39323] watchdog reset seen (user_irq[1])
+wdt
+[80594] uart line done
+PASS: tb_cf_mcu_periph, 85595 cycles
+== lint_rtl
+cf_mcu_core: ok, 1 warning SYNCASYNCNET in the dependency dig_reset_sync.sv (waived by the package intent)
+cf_mcu_wb, cf_mcu_iomux, cf_mcu_pin_in: ok, no message
+cf_mcu_ram: ok, no message
+user_project_wrapper: ok; UNDRIVEN on the nc_io_in_* wires (the io_in bits the core does not use, left unconnected on purpose) and the dependency's SYNCASYNCNET

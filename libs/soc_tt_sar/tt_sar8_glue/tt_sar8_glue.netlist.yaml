@@ -1,0 +1,145 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: ena, type: ipin}
+- {name: ui_in0, type: ipin}
+- {name: dout0, type: ipin}
+- {name: dout1, type: ipin}
+- {name: dout2, type: ipin}
+- {name: dout3, type: ipin}
+- {name: dout4, type: ipin}
+- {name: dout5, type: ipin}
+- {name: dout6, type: ipin}
+- {name: dout7, type: ipin}
+- {name: done, type: ipin}
+- {name: busy, type: ipin}
+- {name: sample, type: ipin}
+- {name: cmp, type: ipin}
+- {name: cmp_clk, type: opin}
+- {name: ctrl_clk, type: opin}
+- {name: ctrl_rst_n, type: opin}
+- {name: ctrl_start, type: opin}
+- {name: uo_out0, type: opin}
+- {name: uo_out1, type: opin}
+- {name: uo_out2, type: opin}
+- {name: uo_out3, type: opin}
+- {name: uo_out4, type: opin}
+- {name: uo_out5, type: opin}
+- {name: uo_out6, type: opin}
+- {name: uo_out7, type: opin}
+- {name: uio_out0, type: opin}
+- {name: uio_out1, type: opin}
+- {name: uio_out2, type: opin}
+- {name: uio_out3, type: opin}
+- {name: uio_out4, type: opin}
+- {name: uio_out5, type: opin}
+- {name: uio_out6, type: opin}
+- {name: uio_out7, type: opin}
+- {name: uio_oe0, type: opin}
+- {name: uio_oe1, type: opin}
+- {name: uio_oe2, type: opin}
+- {name: uio_oe3, type: opin}
+- {name: uio_oe4, type: opin}
+- {name: uio_oe5, type: opin}
+- {name: uio_oe6, type: opin}
+- {name: uio_oe7, type: opin}
+- {name: VPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  x_cmpclk:
+    symbol: sky130_stdcells/clkinv_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clk, Y: cmp_clk}
+  x_ctrlclk:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clk, X: ctrl_clk}
+  x_rst:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rst_n, X: ctrl_rst_n}
+  x_start:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: ui_in0, B: ena, X: ctrl_start}
+  x_uo0:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout0, X: uo_out0}
+  x_uo1:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout1, X: uo_out1}
+  x_uo2:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout2, X: uo_out2}
+  x_uo3:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout3, X: uo_out3}
+  x_uo4:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout4, X: uo_out4}
+  x_uo5:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout5, X: uo_out5}
+  x_uo6:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout6, X: uo_out6}
+  x_uo7:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: dout7, X: uo_out7}
+  x_mon0:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: done, X: uio_out0}
+  x_mon1:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: busy, X: uio_out1}
+  x_mon2:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: sample, X: uio_out2}
+  x_mon3:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: cmp, X: uio_out3}
+  x_tie_oe0:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: uio_oe0, LO: uio_oe4}
+  x_tie_oe1:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: uio_oe1, LO: uio_oe5}
+  x_tie_oe2:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: uio_oe2, LO: uio_oe6}
+  x_tie_oe3:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: uio_oe3, LO: uio_oe7}
+  x_tie_out4:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_x_tie_out4_HI, LO: uio_out4}
+  x_tie_out5:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_x_tie_out5_HI, LO: uio_out5}
+  x_tie_out6:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_x_tie_out6_HI, LO: uio_out6}
+  x_tie_out7:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_x_tie_out7_HI, LO: uio_out7}

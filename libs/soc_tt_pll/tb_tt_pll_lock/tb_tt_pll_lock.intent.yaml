@@ -1,0 +1,24 @@
+version: 1
+notes: 'Closed-loop lock of tt_um_kadomoto_pll from VCTRL = 0 (supply ramp 10..110 ns), REF 8.75 MHz from 205 ns, reset
+  released at 300 ns with loop_en = 1, div = 2 (N = 16, 140 MHz), 20 us. Analog chain at transistor level (pll_ana); glue
+  and divider as stand-ins (c1). ua[0] through 500 Ohm + 2 pF to Vua (0 V by default; with the T-switch off, the outer tgate''s
+  leakage goes to ua[0] and the middle node is held at VGND, so VZ only sees the inner tgate''s leakage at ~0 V across it).
+  Measures over the last 1 us: fout / ferr, VCTRL and VCP ripple, the static phase offset tpe (avg(UP - DN) / VDD x T at
+  the PFD outputs), the supply current; lock time via the spec''s settle() (VCTRL within 5 mV) and, frequency-based, ferr_tl:
+  the frequency error over 9.5..10 us.'
+items:
+- id: c1
+  kind: constraint
+  strength: must
+  text: 'The glue and the divider run as event-driven stand-ins (pll_glue_beh, pll_clkdiv_beh): a 20 us transistor-level
+    transient of the whole tile with ~300 standard cells is out of reach; the glue''s logic is verified in tb_tt_pll_glue
+    (RTL) and the stand-ins model its clock gates, prescaler, synchronisers, the paired-edge stop, the flush and the div
+    clamp cycle for cycle. The ua[0] antenna diode (sky130_fd_sc_hd__diode_2) runs as itself: Undine simulates the standard
+    cell with its junction at the real size (0.4347 um2, 2.64 um).'
+  rule:
+    type: substitute
+    cells:
+      soc_tt_pll/tt_pll_glue: soc_tt_pll/pll_glue_beh
+      sky130_dig_ip/dig_clk_div: soc_tt_pll/pll_clkdiv_beh
+  source:
+    by: agent:tt_pll-phase2

@@ -1,0 +1,20 @@
+== gen (copy)
+unchanged: flows/tt_pll_glue.pins.cfg
+kit blocks unchanged: flows/tt_pll_glue.yaml
+macro tt_pll_glue: place it at x = 74.52 um under the TT pin row (first N pin uo_out[7]; 27 of 28 slots used): assemble.py
+unchanged: libs/soc_tt_pll/tb_tt_pll_kit_supply/tb_tt_pll_kit_supply.sch
+unchanged: libs/soc_tt_pll/tb_tt_pll_kit_supply/tb_tt_pll_kit_supply.intent.yaml
+unchanged: libs/soc_tt_pll/tb_tt_pll_kit_ena/tb_tt_pll_kit_ena.sch
+unchanged: libs/soc_tt_pll/tb_tt_pll_kit_ena/tb_tt_pll_kit_ena.intent.yaml
+unchanged: libs/soc_tt_pll/tb_tt_pll_kit_pins/tb_tt_pll_kit_pins.sch
+unchanged: libs/soc_tt_pll/tb_tt_pll_kit_pins/tb_tt_pll_kit_pins.intent.yaml
+offer: the top intent has no spec on the kit benches for s_kit_idd, s_kit_idd_off, s_kit_ua0 (gen seeds them only into a new intent and never edits one): `gen --kit-specs` prints the add_intent calls to run in a changeset, with real limits
+pin table unchanged: libs/soc_tt_pll/info.md
+gen rc=0
+== cells.py --project copy
+cells rc=0
+== diff real vs copy (libs/soc_tt_pll, flows, kit)
+diff lib rc=0
+diff flows rc=0
+== whole-tree diff (except runs tapeout .git llm)
+diff all rc=0

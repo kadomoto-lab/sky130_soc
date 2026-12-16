@@ -1,0 +1,36 @@
+# Undine and tool outputs: not shipped (a clone has none of them; results the READMEs cite are in evidence/)
+/runs/
+/tapeout/
+/llm/
+/.undine/
+*.pre-split
+# Undine changeset records (Undine leaves them out of its commits too)
+/changesets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# MCU firmware build products (the .hex files are committed: RTL simulation needs them;
+# **/ so the rules still hold after fw/ moves into libs/soc_cf_mcu/)
+**/fw/cpu/*.elf
+**/fw/cpu/*.dis
+**/fw/cpu/*.bin
+
+# Simulator scratch next to investigations (raw waveforms and logs of hand runs)
+/investigations/**/*.raw
+/investigations/**/log.txt
+/investigations/**/netlist.cir
+/investigations/**/.spiceinit
+
+# Editors and OS
+*~
+*.swp
+.DS_Store
+# Undine's changeset evidence and request records (the lines `undine git-setup` checks for)
+/changesets/*/evidence/
+/changesets/requests.jsonl
+/changesets/requests/

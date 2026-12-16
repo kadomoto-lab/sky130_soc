@@ -1,0 +1,29 @@
+// @PREFIX@_pin_in: the first stage of every Caravel input of a macro that arrives over a long wrapper wire, an
+// antenna-protection input stage (per bit: sky130_fd_sc_hd__inv_16, then sky130_fd_sc_hd__inv_2; y = a).
+// (kit/caravel/rtl/pin_in.sv.in)
+//
+// Why: the template's wrapper is only elaborated (no rows), so nothing at the wrapper level can protect a gate from the
+// charge its pad wire collects during manufacture (antenna rule). The only protection is inside the macro, at the
+// pin: LibreLane's port diode (DIODE_ON_PORTS in, one diode_2: 0.43 um2 of diffusion) and the gate area of the first
+// cell. With an input buffer (buf_4, 0.25 um2 of gate) as the first cell, pad wires of 2-3 mm were up to 2.1x over
+// the limit (cf_rv32_mcu); inv_16 has 3.96 um2 of gate, so with the diode the pin's gate area goes from 0.68 to
+// 4.39 um2 (0.33x of the limit there). The inv_2 restores the polarity.
+// The macro's flow must keep these cells (RSZ_DONT_TOUCH_RX matching u_ant_big) and not buffer the input ports
+// (DESIGN_REPAIR_BUFFER_INPUT_PORTS false), so the inv_16 stays the pin's first and only gate. It adds about
+// 0.035 pF on the pad wire.
+`default_nettype none
+
+module @PREFIX@_pin_in #(
+  parameter int W = 1
+) (
+  input  wire [W-1:0] a,     // from the macro pin (the wrapper wire)
+  output wire [W-1:0] y      // = a, to the logic
+);
+  wire [W-1:0] n;
+  for (genvar i = 0; i < W; i++) begin : g_bit
+    (* keep *) sky130_fd_sc_hd__inv_16 u_ant_big (.A(a[i]), .Y(n[i]));
+    (* keep *) sky130_fd_sc_hd__inv_2  u_ant_inv (.A(n[i]), .Y(y[i]));
+  end
+endmodule
+
+`default_nettype wire

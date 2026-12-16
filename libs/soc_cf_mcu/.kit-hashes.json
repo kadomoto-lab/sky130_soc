@@ -1,0 +1,4 @@
+{
+ "libs/soc_cf_mcu/fw/cpu/fw.hex": "387f16b037c92e02b5ab647711a183485dffce598b5e4ee8166a25eb698c0fee",
+ "libs/soc_cf_mcu/fw/cpu/periph.hex": "57986b9ea68a438edb6c3a5e3193751fcd35385a420d48d5954e55e395424c2e"
+}

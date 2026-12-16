@@ -1,0 +1,51 @@
+# Magic + Netgen LVS of soc_tt_sar/tt_sar8: the end of lvs.out
+# job 20261207-233706-007b (Undine main ae4d681, layout sha 437c9fbb10d9, 2026-12-07); device / net counts from its line 135-136
+Number of devices: 2055                    |Number of devices: 2055                    
+Number of nets: 1039                       |Number of nets: 1039                       
+# ...
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match with 9 symmetries.
+
+Subcircuit pins:
+Circuit 1: tt_sar8                         |Circuit 2: tt_sar8                         
+-------------------------------------------|-------------------------------------------
+uio_out[4]                                 |uio_out[4]                                 
+uio_out[5]                                 |uio_out[5]                                 
+uio_out[6]                                 |uio_out[6]                                 
+uio_out[7]                                 |uio_out[7]                                 
+uio_oe[4]                                  |uio_oe[4]                                  
+uio_oe[5]                                  |uio_oe[5]                                  
+uio_oe[6]                                  |uio_oe[6]                                  
+uio_oe[7]                                  |uio_oe[7]                                  
+uio_oe[0]                                  |uio_oe[0]                                  
+uio_oe[1]                                  |uio_oe[1]                                  
+uio_oe[2]                                  |uio_oe[2]                                  
+uio_oe[3]                                  |uio_oe[3]                                  
+rst_n                                      |rst_n                                      
+ena                                        |ena                                        
+ui_in[0]                                   |ui_in[0]                                   
+ua[2]                                      |ua[2]                                      
+uio_out[3]                                 |uio_out[3]                                 
+uio_out[2]                                 |uio_out[2]                                 
+uio_out[1]                                 |uio_out[1]                                 
+uio_out[0]                                 |uio_out[0]                                 
+uo_out[4]                                  |uo_out[4]                                  
+uo_out[5]                                  |uo_out[5]                                  
+uo_out[1]                                  |uo_out[1]                                  
+uo_out[6]                                  |uo_out[6]                                  
+uo_out[7]                                  |uo_out[7]                                  
+uo_out[2]                                  |uo_out[2]                                  
+uo_out[3]                                  |uo_out[3]                                  
+uo_out[0]                                  |uo_out[0]                                  
+VGND                                       |VGND                                       
+clk                                        |clk                                        
+VDPWR                                      |VDPWR                                      
+ua[0]                                      |ua[0]                                      
+ua[1]                                      |ua[1]                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tt_sar8 and tt_sar8 are equivalent.
+
+Final result: Circuits match uniquely.
+.

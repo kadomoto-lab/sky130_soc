@@ -1,0 +1,169 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+T {tb_tt_sar8_ctl: tt_sar8 ena gating, reset and recovery (written by libs/soc_tt_sar/cells.py)} -400 -200 0 0 0.5 0.5 {}
+C {soc_tt_sar/tt_sar8/tt_sar8.sym} 0 0 0 0 {name=x_tile}
+C {devices/vsource.sym} 600 0 0 0 {name=Vdd value=1.8 savecurrent=false}
+C {devices/vsource.sym} 600 300 0 0 {name=Vrp value=1.8 savecurrent=false}
+C {devices/res.sym} 750 300 0 0 {name=Rsrp value=50 m=1}
+C {devices/capa.sym} 850 300 0 0 {name=Cprp value=4.5p m=1}
+C {devices/res.sym} 900 300 0 0 {name=Rrp value=500 m=1}
+C {devices/capa.sym} 1000 300 0 0 {name=Ctrp value=0.5p m=1}
+C {devices/vsource.sym} 600 600 0 0 {name=Vcm value=0.9 savecurrent=false}
+C {devices/res.sym} 750 600 0 0 {name=Rscm value=50 m=1}
+C {devices/capa.sym} 850 600 0 0 {name=Cpcm value=4.5p m=1}
+C {devices/res.sym} 900 600 0 0 {name=Rcm value=500 m=1}
+C {devices/capa.sym} 1000 600 0 0 {name=Ctcm value=0.5p m=1}
+C {devices/vsource.sym} 600 900 0 0 {name=Vin value=0.706641 savecurrent=false}
+C {devices/res.sym} 750 900 0 0 {name=Rsin value=50 m=1}
+C {devices/capa.sym} 850 900 0 0 {name=Cpin value=4.5p m=1}
+C {devices/res.sym} 900 900 0 0 {name=Rin value=500 m=1}
+C {devices/capa.sym} 1000 900 0 0 {name=Ctin value=0.5p m=1}
+C {devices/vsource.sym} 1200 0 0 0 {name=Vclk value="PULSE(0 1.8 50n 0.2n 0.2n 49.8n 100n)" savecurrent=false}
+C {devices/vsource.sym} 1200 300 0 0 {name=Vrst value="PWL(0 0 150n 0 150.2n 1.8 2620n 1.8 2620.2n 0 2800n 0 2800.2n 1.8)" savecurrent=false}
+C {devices/vsource.sym} 1200 600 0 0 {name=Vena value="PWL(0 0 1200n 0 1200.2n 1.8)" savecurrent=false}
+C {devices/vsource.sym} 1200 900 0 0 {name=Vui0 value=1.8 savecurrent=false}
+C {devices/capa.sym} 1500 0 0 0 {name=Cuo0 value=1p m=1}
+C {devices/capa.sym} 1650 0 0 0 {name=Cuo1 value=1p m=1}
+C {devices/capa.sym} 1800 0 0 0 {name=Cuo2 value=1p m=1}
+C {devices/capa.sym} 1950 0 0 0 {name=Cuo3 value=1p m=1}
+C {devices/capa.sym} 2100 0 0 0 {name=Cuo4 value=1p m=1}
+C {devices/capa.sym} 2250 0 0 0 {name=Cuo5 value=1p m=1}
+C {devices/capa.sym} 2400 0 0 0 {name=Cuo6 value=1p m=1}
+C {devices/capa.sym} 2550 0 0 0 {name=Cuo7 value=1p m=1}
+C {devices/capa.sym} 1500 300 0 0 {name=Cuio0 value=1p m=1}
+C {devices/capa.sym} 1650 300 0 0 {name=Cuio1 value=1p m=1}
+C {devices/capa.sym} 1800 300 0 0 {name=Cuio2 value=1p m=1}
+C {devices/capa.sym} 1950 300 0 0 {name=Cuio3 value=1p m=1}
+C {devices/bsource.sym} 1500 600 0 0 {name=Bcode VAR=V FUNC=1*u(v(uo0)-0.9)+2*u(v(uo1)-0.9)+4*u(v(uo2)-0.9)+8*u(v(uo3)-0.9)+16*u(v(uo4)-0.9)+32*u(v(uo5)-0.9)+64*u(v(uo6)-0.9)+128*u(v(uo7)-0.9)}
+C {devices/capa.sym} 1800 600 0 0 {name=Ccode value=1f m=1}
+C {devices/code_shown.sym} -400 1600 0 0 {name=s0
+only_toplevel=false
+place=header
+value="* sky130_fd_pr__diode_pw2nd_05v5 as a real junction diode with rs = 0 (scripts/gen_tt_sar8_cells.py, DIODE_HDR)
+.subckt sky130_fd_pr__diode_pw2nd_05v5 N P area=0.4347 perim=2.64
+D0 N P dpw2nd_05v5_rs0 area=\{area\} pj=\{perim\}
+.ends
+.lib $::UNDINE_MODEL_LIB tt
+* the PDK's sky130_fd_pr__diode_pw2nd_05v5 model (libs.ref/sky130_fd_pr/spice) with rs = 0
+.model dpw2nd_05v5_rs0 d level=3 tlevc=1 area=1e12
++ cj='0.0013459*1e-12*sky130_fd_pr__nfet_01v8__ajunction_mult' mj=0.44 pb=0.729
++ cjsw='3.6001e-011*1e-6*sky130_fd_pr__nfet_01v8__pjunction_mult' mjsw=0.0009 php=0.2
++ cta=0.000792 ctp=1e-005 tpb=0.0012287 tphp=0 js=2.75e-015 jsw=6e-016 n=1.2928 rs=0
++ ik='1.3e-009/1e-12' ikr='0/1e-12' bv=11.7 ibv=0.00106 trs=0 eg=1.05 xti=2.0 tref=30 tcv=0
++ gap1=0.000473 gap2=1110.0"}
+C {devices/code_shown.sym} 0 1600 0 0 {name=s1
+only_toplevel=false
+value="* ena gating, first conversion, reset in mid-conversion and recovery; VIN = 100.5 LSB
+.tran 0.1n 4000n
+.options method=gear reltol=1e-3
+.include $::SKYWATER_STDCELLS/sky130_fd_sc_hd.spice
+.save v(code) v(uio0) v(uio1) v(uio2) v(clk) v(vcm_pin) v(vin_pin) v(vrefp_pin)
+.meas tran busy_dis MAX v(uio1) FROM=200n TO=1240n
+.meas tran samp_dis MAX v(uio2) FROM=200n TO=1240n
+.meas tran c_en FIND v(code) AT=2300n
+.meas tran busy_rst FIND v(uio1) AT=2760n
+.meas tran c_rst FIND v(code) AT=2760n
+.meas tran c_rec FIND v(code) AT=3900n
+.meas tran ctl_ok param='(busy_dis<0.2)*(samp_dis<0.2)*(abs(c_en-100)<=1)*(busy_rst<0.2)*(c_rst<0.5)*(abs(c_rec-100)<=1)'"}
+C {devices/lab_pin.sym} -90 -60 0 0 {name=l1 lab=clk}
+C {devices/lab_pin.sym} -90 -40 0 0 {name=l2 lab=rst_n}
+C {devices/lab_pin.sym} -90 -20 0 0 {name=l3 lab=ena}
+C {devices/lab_pin.sym} -90 0 0 0 {name=l4 lab=ui0}
+C {devices/lab_pin.sym} -90 20 0 0 {name=l5 lab=vcm_pin}
+C {devices/lab_pin.sym} -90 40 0 0 {name=l6 lab=vrefp_pin}
+C {devices/lab_pin.sym} -90 60 0 0 {name=l7 lab=vin_pin}
+C {devices/lab_pin.sym} 90 -230 3 0 {name=l8 lab=uo0}
+C {devices/lab_pin.sym} 90 -210 3 0 {name=l9 lab=uo1}
+C {devices/lab_pin.sym} 90 -190 3 0 {name=l10 lab=uo2}
+C {devices/lab_pin.sym} 90 -170 3 0 {name=l11 lab=uo3}
+C {devices/lab_pin.sym} 90 -150 3 0 {name=l12 lab=uo4}
+C {devices/lab_pin.sym} 90 -130 3 0 {name=l13 lab=uo5}
+C {devices/lab_pin.sym} 90 -110 3 0 {name=l14 lab=uo6}
+C {devices/lab_pin.sym} 90 -90 0 1 {name=l15 lab=uo7}
+C {devices/lab_pin.sym} 90 -70 0 1 {name=l16 lab=uio0}
+C {devices/lab_pin.sym} 90 -50 0 1 {name=l17 lab=uio1}
+C {devices/lab_pin.sym} 90 -30 0 1 {name=l18 lab=uio2}
+C {devices/lab_pin.sym} 90 -10 0 1 {name=l19 lab=uio3}
+C {devices/lab_pin.sym} 90 10 0 1 {name=l20 lab=nc_uio4}
+C {devices/lab_pin.sym} 90 30 0 1 {name=l21 lab=nc_uio5}
+C {devices/lab_pin.sym} 90 50 0 1 {name=l22 lab=nc_uio6}
+C {devices/lab_pin.sym} 90 70 0 1 {name=l23 lab=nc_uio7}
+C {devices/lab_pin.sym} 90 90 0 1 {name=l24 lab=nc_oe0}
+C {devices/lab_pin.sym} 90 110 1 0 {name=l25 lab=nc_oe1}
+C {devices/lab_pin.sym} 90 130 1 0 {name=l26 lab=nc_oe2}
+C {devices/lab_pin.sym} 90 150 1 0 {name=l27 lab=nc_oe3}
+C {devices/lab_pin.sym} 90 170 1 0 {name=l28 lab=nc_oe4}
+C {devices/lab_pin.sym} 90 190 1 0 {name=l29 lab=nc_oe5}
+C {devices/lab_pin.sym} 90 210 1 0 {name=l30 lab=nc_oe6}
+C {devices/lab_pin.sym} 90 230 1 0 {name=l31 lab=nc_oe7}
+C {devices/lab_pin.sym} 0 -280 3 0 {name=l32 lab=VDPWR}
+C {devices/lab_pin.sym} 0 280 1 0 {name=l33 lab=0}
+C {devices/lab_pin.sym} 600 -30 3 0 {name=l34 lab=VDPWR}
+C {devices/lab_pin.sym} 600 30 1 0 {name=l35 lab=0}
+C {devices/lab_pin.sym} 600 270 3 0 {name=l36 lab=vrefp_src}
+C {devices/lab_pin.sym} 600 330 1 0 {name=l37 lab=0}
+C {devices/lab_pin.sym} 750 270 3 0 {name=l38 lab=vrefp_src}
+C {devices/lab_pin.sym} 750 330 1 0 {name=l39 lab=vrefp_pad}
+C {devices/lab_pin.sym} 850 270 3 0 {name=l40 lab=vrefp_pad}
+C {devices/lab_pin.sym} 850 330 1 0 {name=l41 lab=0}
+C {devices/lab_pin.sym} 900 270 3 0 {name=l42 lab=vrefp_pad}
+C {devices/lab_pin.sym} 900 330 1 0 {name=l43 lab=vrefp_pin}
+C {devices/lab_pin.sym} 1000 270 3 0 {name=l44 lab=vrefp_pin}
+C {devices/lab_pin.sym} 1000 330 1 0 {name=l45 lab=0}
+C {devices/lab_pin.sym} 600 570 3 0 {name=l46 lab=vcm_src}
+C {devices/lab_pin.sym} 600 630 1 0 {name=l47 lab=0}
+C {devices/lab_pin.sym} 750 570 3 0 {name=l48 lab=vcm_src}
+C {devices/lab_pin.sym} 750 630 1 0 {name=l49 lab=vcm_pad}
+C {devices/lab_pin.sym} 850 570 3 0 {name=l50 lab=vcm_pad}
+C {devices/lab_pin.sym} 850 630 1 0 {name=l51 lab=0}
+C {devices/lab_pin.sym} 900 570 3 0 {name=l52 lab=vcm_pad}
+C {devices/lab_pin.sym} 900 630 1 0 {name=l53 lab=vcm_pin}
+C {devices/lab_pin.sym} 1000 570 3 0 {name=l54 lab=vcm_pin}
+C {devices/lab_pin.sym} 1000 630 1 0 {name=l55 lab=0}
+C {devices/lab_pin.sym} 600 870 3 0 {name=l56 lab=vin_src}
+C {devices/lab_pin.sym} 600 930 1 0 {name=l57 lab=0}
+C {devices/lab_pin.sym} 750 870 3 0 {name=l58 lab=vin_src}
+C {devices/lab_pin.sym} 750 930 1 0 {name=l59 lab=vin_pad}
+C {devices/lab_pin.sym} 850 870 3 0 {name=l60 lab=vin_pad}
+C {devices/lab_pin.sym} 850 930 1 0 {name=l61 lab=0}
+C {devices/lab_pin.sym} 900 870 3 0 {name=l62 lab=vin_pad}
+C {devices/lab_pin.sym} 900 930 1 0 {name=l63 lab=vin_pin}
+C {devices/lab_pin.sym} 1000 870 3 0 {name=l64 lab=vin_pin}
+C {devices/lab_pin.sym} 1000 930 1 0 {name=l65 lab=0}
+C {devices/lab_pin.sym} 1200 -30 3 0 {name=l66 lab=clk}
+C {devices/lab_pin.sym} 1200 30 1 0 {name=l67 lab=0}
+C {devices/lab_pin.sym} 1200 270 3 0 {name=l68 lab=rst_n}
+C {devices/lab_pin.sym} 1200 330 1 0 {name=l69 lab=0}
+C {devices/lab_pin.sym} 1200 570 3 0 {name=l70 lab=ena}
+C {devices/lab_pin.sym} 1200 630 1 0 {name=l71 lab=0}
+C {devices/lab_pin.sym} 1200 870 3 0 {name=l72 lab=ui0}
+C {devices/lab_pin.sym} 1200 930 1 0 {name=l73 lab=0}
+C {devices/lab_pin.sym} 1500 -30 3 0 {name=l74 lab=uo0}
+C {devices/lab_pin.sym} 1500 30 1 0 {name=l75 lab=0}
+C {devices/lab_pin.sym} 1650 -30 3 0 {name=l76 lab=uo1}
+C {devices/lab_pin.sym} 1650 30 1 0 {name=l77 lab=0}
+C {devices/lab_pin.sym} 1800 -30 3 0 {name=l78 lab=uo2}
+C {devices/lab_pin.sym} 1800 30 1 0 {name=l79 lab=0}
+C {devices/lab_pin.sym} 1950 -30 3 0 {name=l80 lab=uo3}
+C {devices/lab_pin.sym} 1950 30 1 0 {name=l81 lab=0}
+C {devices/lab_pin.sym} 2100 -30 3 0 {name=l82 lab=uo4}
+C {devices/lab_pin.sym} 2100 30 1 0 {name=l83 lab=0}
+C {devices/lab_pin.sym} 2250 -30 3 0 {name=l84 lab=uo5}
+C {devices/lab_pin.sym} 2250 30 1 0 {name=l85 lab=0}
+C {devices/lab_pin.sym} 2400 -30 3 0 {name=l86 lab=uo6}
+C {devices/lab_pin.sym} 2400 30 1 0 {name=l87 lab=0}
+C {devices/lab_pin.sym} 2550 -30 3 0 {name=l88 lab=uo7}
+C {devices/lab_pin.sym} 2550 30 1 0 {name=l89 lab=0}
+C {devices/lab_pin.sym} 1500 270 3 0 {name=l90 lab=uio0}
+C {devices/lab_pin.sym} 1500 330 1 0 {name=l91 lab=0}
+C {devices/lab_pin.sym} 1650 270 3 0 {name=l92 lab=uio1}
+C {devices/lab_pin.sym} 1650 330 1 0 {name=l93 lab=0}
+C {devices/lab_pin.sym} 1800 270 3 0 {name=l94 lab=uio2}
+C {devices/lab_pin.sym} 1800 330 1 0 {name=l95 lab=0}
+C {devices/lab_pin.sym} 1950 270 3 0 {name=l96 lab=uio3}
+C {devices/lab_pin.sym} 1950 330 1 0 {name=l97 lab=0}
+C {devices/lab_pin.sym} 1500 570 3 0 {name=l98 lab=code}
+C {devices/lab_pin.sym} 1500 630 1 0 {name=l99 lab=0}
+C {devices/lab_pin.sym} 1800 570 3 0 {name=l100 lab=code}
+C {devices/lab_pin.sym} 1800 630 1 0 {name=l101 lab=0}

@@ -1,0 +1,45 @@
+xor tt_pll (libs/soc_tt_pll/tt_pll/tt_pll.oas)
+  against tt_um_kadomoto_pll (tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261207-202710/gds/tt_um_kadomoto_pll.gds)
+  64/5: polygons 0 / 0, xor 0; labels 1056 / 1056
+  64/16: polygons 1056 / 1056, xor 0
+  64/20: polygons 1298 / 1298, xor 0
+  64/59: polygons 0 / 0, xor 0; labels 1056 / 1056
+  65/20: polygons 2576 / 2576, xor 0
+  65/44: polygons 365 / 365, xor 0
+  66/13: polygons 4 / 4, xor 0
+  66/15: polygons 42 / 42, xor 0
+  66/20: polygons 4148 / 4148, xor 0
+  66/44: polygons 39023 / 39023, xor 0
+  67/5: polygons 0 / 0, xor 0; labels 3812 / 3812
+  67/16: polygons 4033 / 4033, xor 0
+  67/20: polygons 10209 / 10209, xor 0
+  67/44: polygons 35002 / 35002, xor 0
+  68/5: polygons 0 / 0, xor 0; labels 2398 / 2398
+  68/16: polygons 2380 / 2380, xor 0
+  68/20: polygons 7149 / 7149, xor 0
+  68/44: polygons 3306 / 3306, xor 0
+  69/5: polygons 0 / 0, xor 0; labels 26 / 26
+  69/20: polygons 1821 / 1821, xor 0
+  69/44: polygons 958 / 958, xor 0
+  70/5: polygons 0 / 0, xor 0; labels 35 / 35
+  70/16: polygons 28 / 28, xor 0
+  70/20: polygons 520 / 520, xor 0
+  70/44: polygons 45108 / 45108, xor 0
+  71/5: polygons 0 / 0, xor 0; labels 71 / 71
+  71/16: polygons 87 / 87, xor 0
+  71/20: polygons 232 / 232, xor 0
+  78/44: polygons 1271 / 1271, xor 0
+  79/20: polygons 3 / 3, xor 0
+  81/4: polygons 1190 / 1190, xor 0
+  81/23: polygons 17 / 17, xor 0
+  83/44: polygons 0 / 0, xor 0; labels 1274 / 1274
+  86/20: polygons 1 / 1, xor 0
+  89/44: polygons 9 / 9, xor 0
+  93/44: polygons 1472 / 1472, xor 0
+  94/20: polygons 1486 / 1486, xor 0
+  95/20: polygons 1390 / 1390, xor 0
+  122/16: polygons 1056 / 1056, xor 0
+  125/44: polygons 11 / 11, xor 0
+  235/4: polygons 3 / 3, xor 0
+  236/0: polygons 846 / 846, xor 0
+xor: PASS (empty on every layer)

@@ -1,0 +1,66 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vout:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: vo, m: '0'}
+  xbmr:
+    symbol: sky130_ana_ip/ana_ibias_bmr/ana_ibias_bmr.sym
+    props: {}
+    pins: {VDD: VDD, VSS: '0', VBN: nc_xbmr_VBN, VBP: nc_xbmr_VBP, IOUT_N0: nc_xbmr_IOUT_N0, IOUT_N1: nc_xbmr_IOUT_N1, IOUT_P0: ib0,
+      IOUT_P1: ib1}
+  xcpu:
+    symbol: soc_tt_pll/pll_cp/pll_cp.sym
+    props: {}
+    pins: {VDD: VDD, UP: VDD, DN: '0', IBIAS: ib0, OUT: o1, VSS: '0'}
+  xcpd:
+    symbol: soc_tt_pll/pll_cp/pll_cp.sym
+    props: {}
+    pins: {VDD: VDD, UP: '0', DN: VDD, IBIAS: ib1, OUT: o2, VSS: '0'}
+  Vo1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: vo, m: o1}
+  Vo2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: vo, m: o2}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* UP: the cp sources into OUT, i(Vo1) < 0; DN: the cp sinks, i(Vo2) > 0
+
+      .dc Vout 0.2 1.6 0.01
+
+      .meas dc iup FIND i(Vo1) AT=0.9
+
+      .meas dc idn FIND i(Vo2) AT=0.9
+
+      .meas dc iup05 FIND i(Vo1) AT=0.5
+
+      .meas dc idn05 FIND i(Vo2) AT=0.5
+
+      .meas dc iup13 FIND i(Vo1) AT=1.3
+
+      .meas dc idn13 FIND i(Vo2) AT=1.3
+
+      * UP headroom (the high end of VCTRL): the UP current at 1.2 / 1.3 / 1.4 V relative to 0.9 V
+
+      .meas dc iup12 FIND i(Vo1) AT=1.2
+
+      .meas dc iup14 FIND i(Vo1) AT=1.4
+
+      .meas dc rup12 param=''iup12/iup''
+
+      .meas dc rup13 param=''iup13/iup''
+
+      .meas dc rup14 param=''iup14/iup''
+
+      .meas dc icp param=''(idn-iup)/2''
+
+      .meas dc imis param=''(idn+iup)/icp'''}

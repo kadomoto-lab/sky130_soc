@@ -1,0 +1,52 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -100 -60 100 -60 {}
+L 4 100 -60 100 60 {}
+L 4 100 60 -100 60 {}
+L 4 -100 60 -100 -60 {}
+L 4 -80 -60 -80 -80 {undine_pin=uo_out[7]}
+L 4 -60 -60 -60 -80 {undine_pin=uo_out[6]}
+L 4 -40 -60 -40 -80 {undine_pin=uo_out[5]}
+L 4 -20 -60 -20 -80 {undine_pin=uo_out[4]}
+L 4 0 -60 0 -80 {undine_pin=uo_out[3]}
+L 4 20 -60 20 -80 {undine_pin=uo_out[2]}
+L 4 40 -60 40 -80 {undine_pin=uo_out[1]}
+L 4 60 -60 60 -80 {undine_pin=uo_out[0]}
+L 4 100 -10 120 -10 {undine_pin=ena}
+L 4 100 10 120 10 {undine_pin=buf_off}
+L 4 -100 0 -120 0 {undine_pin=bias_en}
+L 4 80 -60 80 -80 {undine_pin=VPWR}
+L 4 0 60 0 80 {undine_pin=VGND}
+B 5 -82.5 -82.5 -77.5 -77.5 {name=uo_out[7] dir=out}
+B 5 -62.5 -82.5 -57.5 -77.5 {name=uo_out[6] dir=out}
+B 5 -42.5 -82.5 -37.5 -77.5 {name=uo_out[5] dir=out}
+B 5 -22.5 -82.5 -17.5 -77.5 {name=uo_out[4] dir=out}
+B 5 -2.5 -82.5 2.5 -77.5 {name=uo_out[3] dir=out}
+B 5 17.5 -82.5 22.5 -77.5 {name=uo_out[2] dir=out}
+B 5 37.5 -82.5 42.5 -77.5 {name=uo_out[1] dir=out}
+B 5 57.5 -82.5 62.5 -77.5 {name=uo_out[0] dir=out}
+B 5 117.5 -12.5 122.5 -7.5 {name=ena dir=in}
+B 5 117.5 7.5 122.5 12.5 {name=buf_off dir=in}
+B 5 -122.5 -2.5 -117.5 2.5 {name=bias_en dir=out}
+B 5 77.5 -82.5 82.5 -77.5 {name=VPWR dir=inout}
+B 5 -2.5 77.5 2.5 82.5 {name=VGND dir=inout}
+T {@symname} -100 -106 0 0 0.3 0.3 {}
+T {@name} -100 86 0 0 0.2 0.2 {}
+T {uo_out[7]} -74 -55 1 0 0.2 0.2 {undine_pin=uo_out[7]}
+T {uo_out[6]} -54 -55 1 0 0.2 0.2 {undine_pin=uo_out[6]}
+T {uo_out[5]} -34 -55 1 0 0.2 0.2 {undine_pin=uo_out[5]}
+T {uo_out[4]} -14 -55 1 0 0.2 0.2 {undine_pin=uo_out[4]}
+T {uo_out[3]} 6 -55 1 0 0.2 0.2 {undine_pin=uo_out[3]}
+T {uo_out[2]} 26 -55 1 0 0.2 0.2 {undine_pin=uo_out[2]}
+T {uo_out[1]} 46 -55 1 0 0.2 0.2 {undine_pin=uo_out[1]}
+T {uo_out[0]} 66 -55 1 0 0.2 0.2 {undine_pin=uo_out[0]}
+T {ena} 95 -16 0 1 0.2 0.2 {undine_pin=ena}
+T {buf_off} 95 4 0 1 0.2 0.2 {undine_pin=buf_off}
+T {bias_en} -95 -6 0 0 0.2 0.2 {undine_pin=bias_en}
+T {VPWR} 86 -55 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 55 3 0 0.2 0.2 {undine_pin=VGND}

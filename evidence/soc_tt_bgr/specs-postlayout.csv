@@ -1,0 +1,23 @@
+# check_specs soc_tt_bgr/tt_bgr, post-layout tt 27 C (kit.tt sim-plan pass 3, decision 5a): the whole tile extracted mode c
+# (tile.yaml sim.postlayout.extract; mode rc crashes on ana_bgr's pnp nets), no stand-ins, no maxstep needed (no run stalled).
+# Layout: the applied design (cs-f8b892 applied, commit b3b724f; the layout signed off and exported by finish 2026-12-16 19:38),
+# extraction job 20261216-194020-000d, 2026-12-16 19:40; every run fresh (reused 0).
+# schematic_tt27: specs-schematic.csv at tt 27 C (tt_bgr s2: the tt sweep). before_apply_cs-f8b892: the same benches on cs-f8b892's
+# working copy before the apply (extraction 20261216-170734-000a): equal to the applied layout's to the last digit, as is the
+# layout before the fix (ed35ab3 = cs-2a2147, extraction 20261216-170852-0007; sims 20261216-170856-0014, -002c, -0008: s1, s8, s_kit_idd).
+# s_kit_idd 148.0 uA against the schematic's 181.4 uA: ana_vbuf's schematic draws wide devices where its layout has
+# fingers (sky130 models are binned by W); the schematic with the layout's fingers gives 148.044 uA (summary.md).
+cell,testbench,spec,corner,temp,value,min,max,status,job,schematic_tt27,schematic_job,before_apply_cs-f8b892,before_apply_job
+tt_bgr,tb_tt_bgr_en,s5,tt,27.0,1.8,1.6,,met,20261216-194030-001a,1.8,20261215-013027-001e,1.8,20261216-170743-000a
+tt_bgr,tb_tt_bgr_en,s6,tt,27.0,-1.7179e-07,,0.2,met,20261216-194030-001a,-4.87841e-08,20261215-013027-001e,-1.7179e-07,20261216-170743-000a
+tt_bgr,tb_tt_bgr_en,s7,tt,27.0,3.02478e-07,,0.2,met,20261216-194030-001a,-1.35142e-08,20261215-013027-001e,3.02478e-07,20261216-170743-000a
+tt_bgr,tb_tt_bgr_en,s8,tt,27.0,3.53627e-05,,9.5e-05,met,20261216-194030-001a,3.53784e-05,20261215-013027-001e,3.53627e-05,20261216-170743-000a
+tt_bgr,tb_tt_bgr_en,s10,tt,27.0,1.14981,1.12,1.18,met,20261216-194030-001a,1.1497,20261215-013027-001e,1.14981,20261216-170743-000a
+tt_bgr,tb_tt_bgr_kit_ena,s_kit_idd_off,tt,27.0,3.40532e-05,,9.5e-05,met,20261216-194031-0003,3.4052e-05,20261215-013047-0019,3.40532e-05,20261216-170744-000c
+tt_bgr,tb_tt_bgr_kit_pins,s_kit_ua0,tt,27.0,1.15038,1.12,1.18,met,20261216-194027-000c,1.15028,20261215-013043-0057,1.15038,20261216-170746-0007
+tt_bgr,tb_tt_bgr_kit_supply,s_kit_idd,tt,27.0,0.000148044,,0.0003,met,20261216-194032-001d,0.000181383,20261215-013034-0015,0.000148044,20261216-170744-001f
+tt_bgr,tb_tt_bgr_line,s3,tt,27.0,1.35,,5.0,met,20261216-194030-0021,1.375,20261215-013042-0017,1.35,20261216-170742-0007
+tt_bgr,tb_tt_bgr_start,s4,tt,27.0,1.14981,1.12,1.18,met,20261216-194029-000d,1.1497,20261215-013050-0012,1.14981,20261216-170746-002c
+tt_bgr,tb_tt_bgr_tc,s2,tt,27.0,13.1774,,60.0,met,20261216-194032-0009,12.8097,20261215-013054-000f,13.1774,20261216-170746-001e
+tt_bgr,tb_tt_bgr_vout,s1,tt,27.0,1.14981,1.12,1.18,met,20261216-194030-000d,1.1497,20261215-013108-0016,1.14981,20261216-170745-0006
+tt_bgr,tb_tt_bgr_vout,s11,tt,27.0,0.00057,,0.002,met,20261216-194030-000d,0.00058,20261215-013108-0016,0.00057,20261216-170745-0006

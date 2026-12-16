@@ -1,0 +1,4 @@
+version: 1
+notes: 'Stand-in of sky130_dig_ip/dig_clk_div for div < 8 (div[15:3] = 0, as the tile ties them): XSPICE d_lut / d_dff model
+  of its counter, clk_out (50 % duty for even div) and tick (one clk cycle at the clk_out rise); en = 0 clears it and holds
+  clk_out low. div is read every cycle (the RTL latches it once per period: the same for a static div).'

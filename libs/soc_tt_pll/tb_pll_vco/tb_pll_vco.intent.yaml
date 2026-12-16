@@ -1,0 +1,5 @@
+version: 1
+notes: 'ana_vco_cs tuning with a VDD ramp from 0 (a DC start pins the ring at its equilibrium): frequency at VCTRL 0..1.8
+  V, Kvco over 0.7..1.1 V, and the lowest frequency at VCTRL <= 0.5 V (start-up must be below the 140 MHz target). Steps
+  of 1 us, 20 periods counted from 400 ns into each step, so that every window ends inside its own step (phase 1''s 400
+  ns steps let the 0.7 V window run into the 0.9 V step: Kvco read 310 instead of 327.5 MHz/V at tt 27 C).'

@@ -1,0 +1,874 @@
+{
+ "lvs": {
+  "lvs": {
+   "job": "20261214-190302-000e",
+   "state": "done",
+   "summary": {
+    "match": true,
+    "circuits": [
+     {
+      "layout": "ana_ibias_bmr",
+      "schematic": "ANA_IBIAS_BMR",
+      "status": "Match",
+      "nets_ok": 10,
+      "nets_bad": 0
+     },
+     {
+      "layout": "ana_pfd",
+      "schematic": "ANA_PFD",
+      "status": "Match",
+      "nets_ok": 42,
+      "nets_bad": 0
+     },
+     {
+      "layout": "ana_tgate",
+      "schematic": "ANA_TGATE",
+      "status": "Match",
+      "nets_ok": 6,
+      "nets_bad": 0
+     },
+     {
+      "layout": "ana_vco_cs",
+      "schematic": "ANA_VCO_CS",
+      "status": "Match",
+      "nets_ok": 23,
+      "nets_bad": 0
+     },
+     {
+      "layout": "pll_ana",
+      "schematic": "PLL_ANA",
+      "status": "Match",
+      "nets_ok": 15,
+      "nets_bad": 0
+     },
+     {
+      "layout": "pll_cp",
+      "schematic": "PLL_CP",
+      "status": "Match",
+      "nets_ok": 21,
+      "nets_bad": 0
+     },
+     {
+      "layout": "pll_decap",
+      "schematic": "PLL_DECAP",
+      "status": "Match",
+      "nets_ok": 2,
+      "nets_bad": 0
+     },
+     {
+      "layout": "pll_lf",
+      "schematic": "PLL_LF",
+      "status": "Match",
+      "nets_ok": 4,
+      "nets_bad": 0
+     }
+    ]
+   }
+  },
+  "netgen-lvs": {
+   "job": "20261214-190313-000b",
+   "state": "done",
+   "summary": {
+    "match": true,
+    "verdict": "Circuits match uniquely",
+    "warnings": false,
+    "devices": null,
+    "nets": null,
+    "circuits": [
+     {
+      "layout": "pll_ana",
+      "schematic": "pll_ana",
+      "status": "Match",
+      "nets_ok": 0,
+      "nets_bad": 0
+     }
+    ]
+   }
+  }
+ },
+ "extract": {
+  "job": "20261214-190323-0003",
+  "state": "done",
+  "call": {
+   "job": "20261214-190323-0003",
+   "cell": "soc_tt_pll/pll_ana",
+   "mode": "rc",
+   "contents": "devices; resistor network of each net extresist resolves (others: one node, single_node says why); capacitance to the substrate and between nets with the c mode's totals, spread over the resistor nodes, each piece of a coupling capacitor to the nearest node of the other net",
+   "cthresh_ff": 0.01,
+   "devices": {
+    "total": 410,
+    "by_model": {
+     "sky130_fd_pr__nfet_01v8": 287,
+     "sky130_fd_pr__pfet_01v8": 97,
+     "sky130_fd_pr__pfet_01v8_lvt": 10,
+     "sky130_fd_pr__cap_mim_m3_1": 9,
+     "sky130_fd_pr__nfet_01v8_lvt": 3,
+     "sky130_fd_pr__res_xhigh_po_1p41": 2,
+     "sky130_fd_pr__res_xhigh_po_0p35": 1,
+     "sky130_fd_pr__res_high_po_0p35": 1
+    }
+   },
+   "nets": 100,
+   "capacitors": 2077,
+   "resistors": 3862,
+   "c_total_ff": {
+    "ground": 1904.0,
+    "coupling": 351.8
+   },
+   "ports": {
+    "match": true,
+    "order": [
+     "REF",
+     "FB",
+     "TAP_EN",
+     "TAP_EN_N",
+     "VCO",
+     "UA",
+     "VDD",
+     "VSS"
+    ],
+    "missing": [],
+    "extra_labels": [],
+    "from": "schematic"
+   },
+   "substrate": "VSS",
+   "dropped_below_threshold": {
+    "count": 269,
+    "total_ff": 0.5634
+   },
+   "mim_shielding": {
+    "removed_ff": 602.4,
+    "overlap_ff": 590.5,
+    "fringe_ff": 11.92,
+    "moved_to_plates_ff": -5e-05,
+    "pairs": [
+     {
+      "nets": [
+       "VSS",
+       "VZ"
+      ],
+      "magic_ff": 1410.0,
+      "kept_ff": 958.0,
+      "removed_ff": 452.2,
+      "overlap_ff": 443.8,
+      "capacitors": 6
+     },
+     {
+      "nets": [
+       "VCP",
+       "VSS"
+      ],
+      "magic_ff": 162.9,
+      "kept_ff": 66.17,
+      "removed_ff": 96.77,
+      "overlap_ff": 95.02,
+      "capacitors": 1
+     },
+     {
+      "nets": [
+       "VSS",
+       "a_15915_33340#"
+      ],
+      "magic_ff": 46.32,
+      "kept_ff": 12.89,
+      "removed_ff": 33.42,
+      "overlap_ff": 32.33,
+      "capacitors": 1
+     },
+     {
+      "nets": [
+       "VCTRL",
+       "VSS"
+      ],
+      "magic_ff": 87.91,
+      "kept_ff": 67.9,
+      "removed_ff": 20.01,
+      "overlap_ff": 19.28,
+      "capacitors": 1
+     }
+    ],
+    "moved": [
+     {
+      "nets": [
+       "VSS",
+       "a_12647_33190#"
+      ],
+      "magic_ff": 3.438,
+      "kept_ff": 3.426
+     },
+     {
+      "nets": [
+       "a_12647_33190#",
+       "a_15915_33340#"
+      ],
+      "magic_ff": 0.4118,
+      "kept_ff": 0.4242
+     },
+     {
+      "nets": [
+       "a_12683_38206#",
+       "a_15915_33340#"
+      ],
+      "magic_ff": 0.8161,
+      "kept_ff": 0.8272
+     },
+     {
+      "nets": [
+       "VSS",
+       "a_12683_38206#"
+      ],
+      "magic_ff": 19.16,
+      "kept_ff": 19.15
+     }
+    ],
+    "substrate_from_shielded": [
+     "VCP",
+     "VCTRL",
+     "VZ",
+     "a_12647_33190#",
+     "a_12683_38206#",
+     "a_15915_33340#"
+    ],
+    "why": "Magic's tech file orders the MIM capacitor's plane above every metal, so its top plate shields nothing: the metal above a capacitor reaches the bottom plate through it, by area and by the fringe of its edges inside the capacitor, and Magic counts that as coupling between the plates' nets (the device's model has the plates' own capacitance, its edge fringe in the perimeter term). Extracted a second time with the capacitor's plane between its plates' and the rules from the metal above to the bottom plate also to the capacitor (shielded/): its coupling between nets is the extraction's, the capacitance to the substrate the first extraction's, except where a MIM's plate is the substrate node (a bottom plate on VSS): there Magic's coupling between the plates is a capacitance to the substrate, the second's for the nets in substrate_from_shielded. removed_ff: the coupling taken out in all (overlap_ff by area of the metal tied to the top plate by a via inside the capacitor, fringe_ff the rest: the fringe, and metal of the top plate's net over it without a via there). pairs: between a MIM's own plates, coupling outside the capacitors kept; a pair's removed_ff is its change, net of what moved onto it (moved_to_plates_ff in all: another bottom plate's metal over a capacitor of the same top net). moved: other nets' metal over a capacitor, coupled to its top plate now (its total stays)"
+   },
+   "names": {
+    "from_lvs": "20261214-190302-000e",
+    "labelled": [
+     "mid",
+     "VZ",
+     "VCP",
+     "VCTRL",
+     "DN",
+     "UP",
+     "IBIAS"
+    ],
+    "devices_kept": "all: the LVS run matched no device to an instance of the schematic (one compared with a file, or made before Undine kept its instances: run it again)"
+   },
+   "res_threshold_ohm": 0.1,
+   "res_nets": [
+    "VCTRL",
+    "VZ",
+    "VCP",
+    "UP",
+    "DN",
+    "MID"
+   ],
+   "runtime_s": 3.15,
+   "c_per_net": [
+    {
+     "net": "VZ",
+     "ground_ff": 958.0,
+     "coupling_ff": 6.468,
+     "total_ff": 964.4
+    },
+    {
+     "net": "VDD",
+     "ground_ff": 562.4,
+     "coupling_ff": 161.7,
+     "total_ff": 724.0
+    },
+    {
+     "net": "VCP",
+     "ground_ff": 66.17,
+     "coupling_ff": 18.95,
+     "total_ff": 85.11
+    },
+    {
+     "net": "VCTRL",
+     "ground_ff": 67.9,
+     "coupling_ff": 1.576,
+     "total_ff": 69.48
+    },
+    {
+     "net": "a_2681_33216#",
+     "ground_ff": 8.438,
+     "coupling_ff": 44.28,
+     "total_ff": 52.72
+    },
+    {
+     "net": "a_15915_33340#",
+     "ground_ff": 12.89,
+     "coupling_ff": 37.01,
+     "total_ff": 49.9
+    },
+    {
+     "net": "a_17705_35300#",
+     "ground_ff": 11.81,
+     "coupling_ff": 35.4,
+     "total_ff": 47.22
+    },
+    {
+     "net": "a_2645_29582#",
+     "ground_ff": 18.79,
+     "coupling_ff": 27.28,
+     "total_ff": 46.07
+    },
+    {
+     "net": "a_18065_35300#",
+     "ground_ff": 3.068,
+     "coupling_ff": 31.1,
+     "total_ff": 34.17
+    },
+    {
+     "net": "a_12683_38206#",
+     "ground_ff": 19.15,
+     "coupling_ff": 13.32,
+     "total_ff": 32.47
+    },
+    {
+     "net": "a_12283_38166#",
+     "ground_ff": 7.268,
+     "coupling_ff": 21.4,
+     "total_ff": 28.67
+    },
+    {
+     "net": "TAP_EN",
+     "ground_ff": 16.33,
+     "coupling_ff": 10.41,
+     "total_ff": 26.74
+    }
+   ],
+   "c_per_net_more": 88,
+   "coupling": [
+    {
+     "nets": [
+      "VDD",
+      "a_2681_33216#"
+     ],
+     "c_ff": 24.0
+    },
+    {
+     "nets": [
+      "a_15915_33340#",
+      "a_17705_35300#"
+     ],
+     "c_ff": 15.81
+    },
+    {
+     "nets": [
+      "VDD",
+      "a_12283_38166#"
+     ],
+     "c_ff": 14.91
+    },
+    {
+     "nets": [
+      "a_2645_29582#",
+      "a_2681_33216#"
+     ],
+     "c_ff": 11.49
+    },
+    {
+     "nets": [
+      "VDD",
+      "a_24139_30976#"
+     ],
+     "c_ff": 11.07
+    },
+    {
+     "nets": [
+      "VDD",
+      "a_18065_35300#"
+     ],
+     "c_ff": 10.4
+    },
+    {
+     "nets": [
+      "a_17705_35300#",
+      "a_18065_35300#"
+     ],
+     "c_ff": 8.404
+    },
+    {
+     "nets": [
+      "VDD",
+      "a_15915_33340#"
+     ],
+     "c_ff": 6.999
+    },
+    {
+     "nets": [
+      "VDD",
+      "a_13263_38206#"
+     ],
+     "c_ff": 6.997
+    },
+    {
+     "nets": [
+      "a_15915_33340#",
+      "a_18065_35300#"
+     ],
+     "c_ff": 6.971
+    },
+    {
+     "nets": [
+      "TAP_EN",
+      "TAP_EN_N"
+     ],
+     "c_ff": 6.965
+    },
+    {
+     "nets": [
+      "VCP",
+      "a_17705_35300#"
+     ],
+     "c_ff": 6.2
+    }
+   ],
+   "coupling_more": 430,
+   "r_per_net": [
+    {
+     "net": "VZ",
+     "r_total_ohm": 151300.0,
+     "r_max_path_ohm": 300.5,
+     "resistors": 3499,
+     "nodes": 2288
+    },
+    {
+     "net": "mid",
+     "r_total_ohm": 16830.0,
+     "r_max_path_ohm": 305.3,
+     "resistors": 306,
+     "nodes": 195
+    },
+    {
+     "net": "VCP",
+     "r_total_ohm": 2057.0,
+     "r_max_path_ohm": 269.7,
+     "resistors": 22,
+     "nodes": 21
+    },
+    {
+     "net": "DN",
+     "r_total_ohm": 1337.0,
+     "r_max_path_ohm": 943.7,
+     "resistors": 8,
+     "nodes": 8
+    },
+    {
+     "net": "UP",
+     "r_total_ohm": 1243.0,
+     "r_max_path_ohm": 849.6,
+     "resistors": 8,
+     "nodes": 8
+    },
+    {
+     "net": "VCTRL",
+     "r_total_ohm": 828.6,
+     "r_max_path_ohm": 181.8,
+     "resistors": 19,
+     "nodes": 17
+    }
+   ],
+   "single_node": [
+    {
+     "net": "a_2515_851#",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "TAP_EN_N",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "a_2515_2651#",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "UA",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "a_2515_4451#",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "TAP_EN",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "a_26339_27119#",
+     "why": "no port or source / drain for extresist to start a network from (a well, a net reached only through gates): extresist stops on such a net, so it is left out"
+    },
+    {
+     "net": "a_20057_27119#",
+     "why": "no port or source / drain for extresist to start a network from (a well, a net reached only through gates): extresist stops on such a net, so it is left out"
+    },
+    {
+     "net": "a_31038_30566#",
+     "why": "no port or source / drain for extresist to start a network from (a well, a net reached only through gates): extresist stops on such a net, so it is left out"
+    },
+    {
+     "net": "a_29555_30048#",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "a_27885_30048#",
+     "why": "not in res_nets"
+    },
+    {
+     "net": "a_26825_30048#",
+     "why": "not in res_nets"
+    }
+   ],
+   "single_node_more": 87,
+   "floating_nets": [
+    "a_17285_35259#",
+    "a_17365_32983#",
+    "a_17945_38495#",
+    "a_20845_38495#",
+    "a_21425_32983#",
+    "a_21605_35259#"
+   ],
+   "outdated": false,
+   "made_from": {
+    "layout_sha": "e137011fdc1d4638",
+    "time": "2026-12-14 19:03:26"
+   },
+   "use": "simulate on it: run_simulation / check_specs / sweep with extracted: ['soc_tt_pll/pll_ana'] (or {'soc_tt_pll/pll_ana': '20261214-190323-0003'})"
+  }
+ },
+ "start": {
+  "specs": [
+   {
+    "id": "s1",
+    "text": "Locks from VCTRL = 0 to 140 MHz (|f / (16 fref) - 1| <= 1e-4) at tt / ss / ff, -40 / 27 / 125 C",
+    "measure": "ferr",
+    "min": -0.0001,
+    "max": 0.0001,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "not measured",
+    "running": 1
+   },
+   {
+    "id": "s2",
+    "text": "Lock time (VCTRL within 5 mV of its final value, from reset release) at most 10 us",
+    "measure": "settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)",
+    "min": null,
+    "max": 1e-05,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "not measured",
+    "running": 1
+   },
+   {
+    "id": "s3",
+    "text": "VCTRL ripple when locked at most 5 mV peak-peak",
+    "measure": "vcpp",
+    "min": null,
+    "max": 0.005,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "not measured",
+    "running": 1
+   },
+   {
+    "id": "s4",
+    "text": "Static phase offset (FB - REF at the PFD) at most 500 ps",
+    "measure": "tpe_ps",
+    "min": null,
+    "max": 500.0,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "not measured",
+    "running": 1
+   },
+   {
+    "id": "s5",
+    "text": "VCTRL starts at 0 (supply ramp; the loop must pull up from the bottom of the range)",
+    "measure": "vc_start",
+    "min": null,
+    "max": 0.05,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "not measured",
+    "running": 1
+   },
+   {
+    "id": "s46",
+    "text": "Frequency within 0.1 % 10 us after power-up (frequency error over 9.5..10 us, N = 16, 8.75 MHz)",
+    "measure": "ferr_tl",
+    "min": -0.001,
+    "max": 0.001,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "not measured",
+    "running": 1
+   }
+  ],
+  "met": "0/6",
+  "extracted": [
+   {
+    "cell": "soc_tt_pll/pll_ana",
+    "job": "20261214-190323-0003"
+   }
+  ],
+  "runs": {
+   "new": 1,
+   "reused": 0
+  },
+  "pending": 1,
+  "note": "some simulations are still running: call the same tool again with the same arguments but without fresh to collect them (the newest runs on the same inputs, which this call started, are taken)",
+  "pending_jobs": [
+   "20261214-190327-0000"
+  ],
+  "stand_ins": {
+   "available": [
+    {
+     "cell": "sky130_ana_ip/ana_ibias_bmr",
+     "stand_in": "sky130_ana_ip/ana_ibias_bmr_beh",
+     "accuracy": "9/9 both. IOUT_N0 8.53 vs 8.47 uA (+0.7 %), -40/125 C 6.87/10.78 vs 6.82/10.71 uA; VDD 1.6->2.0 V change 3.24/3.64 % vs 3.25/3.33 % (N/P); start-up within 5.4 %; Idd 33.9 vs 34.2 uA. Real diode-connected output devices, so VBN/VBP DC levels match.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xbmr"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_pfd",
+     "stand_in": "sky130_ana_ip/ana_pfd_beh",
+     "accuracy": "6/6 both. UP-DN width at 1 ns / 50 ps / 8 ns errors: 1.000 vs 1.009 ns, 50 vs 56.8 ps, 8.00 vs 7.98 ns; reset pulse 231 vs 229 ps. Ideal edges, tt only. Always powers up with UP = DN = 0 (flip-flops ic=0); the real cell can power up latched, so check the flush (ci1) with the real ana_pfd. Static phase offset and VCTRL ripple are not reproduced in a loop (PLL top 4 vs 50 ps): judge them with the real cells.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xpfd"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_vco_cs",
+     "stand_in": "sky130_ana_ip/ana_vco_cs_beh",
+     "accuracy": "7/7 both. f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs 347.1 MHz/V; Idd 100.6 vs 99.9 uA. No supply pushing (0 vs 5.2 %/100 mV); start-up 114-126 vs 139-140 ns.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xvco"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_tgate",
+     "stand_in": "sky130_ana_ip/ana_tgate_beh",
+     "accuracy": "tt check_specs 2/2 real and stand-in. Ron 590 vs 584 Ohm (+1 %); off leakage fitted at -40/27/125 C (3.4 pA / 1.0 nA / 0.24 uA at 1.8 V). No charge injection, no corner or VDD dependence.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xtap1",
+      "x1.xana.xtap2",
+      "x1.xana.xtap3"
+     ]
+    }
+   ],
+   "why": "some runs are still going",
+   "note": "behavioural models of the same pins their cells' intents declare; none was used. Pass substitute {cell: stand_in} to run with one where its accuracy is enough for what you measure (and say so)"
+  }
+ },
+ "jobs": {
+  "20261214-190327-0000": "done"
+ },
+ "result": {
+  "specs": [
+   {
+    "id": "s1",
+    "text": "Locks from VCTRL = 0 to 140 MHz (|f / (16 fref) - 1| <= 1e-4) at tt / ss / ff, -40 / 27 / 125 C",
+    "measure": "ferr",
+    "min": -0.0001,
+    "max": 0.0001,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 1.56176e-05,
+    "margin": 8.438e-05,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261214-190327-0000"
+   },
+   {
+    "id": "s2",
+    "text": "Lock time (VCTRL within 5 mV of its final value, from reset release) at most 10 us",
+    "measure": "settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)",
+    "min": null,
+    "max": 1e-05,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 7.4702072075463655e-06,
+    "margin": 2.53e-06,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261214-190327-0000"
+   },
+   {
+    "id": "s3",
+    "text": "VCTRL ripple when locked at most 5 mV peak-peak",
+    "measure": "vcpp",
+    "min": null,
+    "max": 0.005,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 0.000245454,
+    "margin": 0.004755,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261214-190327-0000"
+   },
+   {
+    "id": "s4",
+    "text": "Static phase offset (FB - REF at the PFD) at most 500 ps",
+    "measure": "tpe_ps",
+    "min": null,
+    "max": 500.0,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 126.898,
+    "margin": 373.1,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261214-190327-0000"
+   },
+   {
+    "id": "s5",
+    "text": "VCTRL starts at 0 (supply ramp; the loop must pull up from the bottom of the range)",
+    "measure": "vc_start",
+    "min": null,
+    "max": 0.05,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 0.0012431,
+    "margin": 0.04876,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261214-190327-0000"
+   },
+   {
+    "id": "s46",
+    "text": "Frequency within 0.1 % 10 us after power-up (frequency error over 9.5..10 us, N = 16, 8.75 MHz)",
+    "measure": "ferr_tl",
+    "min": -0.001,
+    "max": 0.001,
+    "testbench": "soc_tt_pll/tb_tt_pll_lock",
+    "substitute": {
+     "sky130_dig_ip/dig_clk_div": "soc_tt_pll/pll_clkdiv_beh",
+     "soc_tt_pll/tt_pll_glue": "soc_tt_pll/pll_glue_beh"
+    },
+    "status": "met",
+    "worst": 1.55488e-06,
+    "margin": 0.0009984,
+    "worst_at": {
+     "pll_glue_beh/Cvco.value": "16f",
+     "corner": "tt",
+     "temp": 27.0
+    },
+    "points_met": "1/1",
+    "job": "20261214-190327-0000"
+   }
+  ],
+  "met": "6/6",
+  "extracted": [
+   {
+    "cell": "soc_tt_pll/pll_ana",
+    "job": "20261214-190323-0003"
+   }
+  ],
+  "runs": {
+   "new": 0,
+   "reused": 1,
+   "reused_ran": "2026-12-14 19:16:18",
+   "note": "reused: runs on exactly the same inputs (netlist, models, options) that had already run, when they ran; fresh: true runs them all anew"
+  },
+  "stand_ins": {
+   "available": [
+    {
+     "cell": "sky130_ana_ip/ana_ibias_bmr",
+     "stand_in": "sky130_ana_ip/ana_ibias_bmr_beh",
+     "accuracy": "9/9 both. IOUT_N0 8.53 vs 8.47 uA (+0.7 %), -40/125 C 6.87/10.78 vs 6.82/10.71 uA; VDD 1.6->2.0 V change 3.24/3.64 % vs 3.25/3.33 % (N/P); start-up within 5.4 %; Idd 33.9 vs 34.2 uA. Real diode-connected output devices, so VBN/VBP DC levels match.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xbmr"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_pfd",
+     "stand_in": "sky130_ana_ip/ana_pfd_beh",
+     "accuracy": "6/6 both. UP-DN width at 1 ns / 50 ps / 8 ns errors: 1.000 vs 1.009 ns, 50 vs 56.8 ps, 8.00 vs 7.98 ns; reset pulse 231 vs 229 ps. Ideal edges, tt only. Always powers up with UP = DN = 0 (flip-flops ic=0); the real cell can power up latched, so check the flush (ci1) with the real ana_pfd. Static phase offset and VCTRL ripple are not reproduced in a loop (PLL top 4 vs 50 ps): judge them with the real cells.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xpfd"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_vco_cs",
+     "stand_in": "sky130_ana_ip/ana_vco_cs_beh",
+     "accuracy": "7/7 both. f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs 347.1 MHz/V; Idd 100.6 vs 99.9 uA. No supply pushing (0 vs 5.2 %/100 mV); start-up 114-126 vs 139-140 ns.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xvco"
+     ]
+    },
+    {
+     "cell": "sky130_ana_ip/ana_tgate",
+     "stand_in": "sky130_ana_ip/ana_tgate_beh",
+     "accuracy": "tt check_specs 2/2 real and stand-in. Ron 590 vs 584 Ohm (+1 %); off leakage fitted at -40/27/125 C (3.4 pA / 1.0 nA / 0.24 uA at 1.8 V). No charge injection, no corner or VDD dependence.",
+     "testbench": "soc_tt_pll/tb_tt_pll_lock",
+     "instances": [
+      "x1.xana.xtap1",
+      "x1.xana.xtap2",
+      "x1.xana.xtap3"
+     ]
+    }
+   ],
+   "why": "a run took 771 s",
+   "note": "behavioural models of the same pins their cells' intents declare; none was used. Pass substitute {cell: stand_in} to run with one where its accuracy is enough for what you measure (and say so)"
+  }
+ }
+}

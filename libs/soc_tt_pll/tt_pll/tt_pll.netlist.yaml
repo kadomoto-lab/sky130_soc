@@ -1,0 +1,124 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: ena, type: ipin}
+- {name: 'ui_in[0]', type: ipin}
+- {name: 'ui_in[1]', type: ipin}
+- {name: 'ui_in[2]', type: ipin}
+- {name: 'ui_in[3]', type: ipin}
+- {name: 'ui_in[4]', type: ipin}
+- {name: 'uo_out[0]', type: opin}
+- {name: 'uo_out[1]', type: opin}
+- {name: 'uo_out[2]', type: opin}
+- {name: 'uo_out[3]', type: opin}
+- {name: 'uo_out[4]', type: opin}
+- {name: 'uo_out[5]', type: opin}
+- {name: 'uo_out[6]', type: opin}
+- {name: 'uo_out[7]', type: opin}
+- {name: 'uio_out[0]', type: opin}
+- {name: 'uio_out[1]', type: opin}
+- {name: 'uio_out[2]', type: opin}
+- {name: 'uio_out[3]', type: opin}
+- {name: 'uio_out[4]', type: opin}
+- {name: 'uio_out[5]', type: opin}
+- {name: 'uio_out[6]', type: opin}
+- {name: 'uio_out[7]', type: opin}
+- {name: 'uio_oe[0]', type: opin}
+- {name: 'uio_oe[1]', type: opin}
+- {name: 'uio_oe[2]', type: opin}
+- {name: 'uio_oe[3]', type: opin}
+- {name: 'uio_oe[4]', type: opin}
+- {name: 'uio_oe[5]', type: opin}
+- {name: 'uio_oe[6]', type: opin}
+- {name: 'uio_oe[7]', type: opin}
+- {name: 'ua[0]', type: iopin}
+- {name: VDPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  xana:
+    symbol: soc_tt_pll/pll_ana/pll_ana.sym
+    props: {}
+    pins: {REF: ref_pfd, FB: fb_pfd, TAP_EN: tap_en, TAP_EN_N: tap_en_n, VCO: vco, UA: 'ua[0]', VDD: VDPWR, VSS: VGND}
+  xdia:
+    symbol: sky130_stdcells/diode_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {DIODE: 'ua[0]'}
+  xglue:
+    symbol: soc_tt_pll/tt_pll_glue/tt_pll_glue.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, 'ui_in[4]': 'ui_in[4]', 'ui_in[3]': 'ui_in[3]', 'ui_in[2]': 'ui_in[2]', 'ui_in[1]': 'ui_in[1]',
+      'ui_in[0]': 'ui_in[0]', 'uo_out[7]': 'uo_out[7]', 'uo_out[6]': 'uo_out[6]', 'uo_out[5]': 'uo_out[5]', 'uo_out[4]': 'uo_out[4]',
+      'uo_out[3]': 'uo_out[3]', 'uo_out[2]': 'uo_out[2]', 'uo_out[1]': 'uo_out[1]', 'uo_out[0]': 'uo_out[0]', vco: vco, fb: fb,
+      fb_tick: fb_tick, ref_pfd: ref_pfd, fb_pfd: fb_pfd, dclk: dclk, drst_n: drst_n, den: den, 'div[2]': 'div[2]', 'div[1]': 'div[1]',
+      'div[0]': 'div[0]', tap_en: tap_en, tap_en_n: tap_en_n, VPWR: VDPWR, VGND: VGND}
+  xdiv:
+    symbol: sky130_dig_ip/dig_clk_div/dig_clk_div.sym
+    props: {}
+    pins: {clk: dclk, rst_n: drst_n, en: den, 'div[15]': VGND, 'div[14]': VGND, 'div[13]': VGND, 'div[12]': VGND, 'div[11]': VGND,
+      'div[10]': VGND, 'div[9]': VGND, 'div[8]': VGND, 'div[7]': VGND, 'div[6]': VGND, 'div[5]': VGND, 'div[4]': VGND, 'div[3]': VGND,
+      'div[2]': 'div[2]', 'div[1]': 'div[1]', 'div[0]': 'div[0]', clk_out: fb, tick: fb_tick, VPWR: VDPWR, VGND: VGND}
+  xtie0:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie0_HI, LO: 'uio_out[0]'}
+  xtie1:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie1_HI, LO: 'uio_out[1]'}
+  xtie2:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie2_HI, LO: 'uio_out[2]'}
+  xtie3:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie3_HI, LO: 'uio_out[3]'}
+  xtie4:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie4_HI, LO: 'uio_out[4]'}
+  xtie5:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie5_HI, LO: 'uio_out[5]'}
+  xtie6:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie6_HI, LO: 'uio_out[6]'}
+  xtie7:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie7_HI, LO: 'uio_out[7]'}
+  xtie8:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie8_HI, LO: 'uio_oe[0]'}
+  xtie9:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie9_HI, LO: 'uio_oe[1]'}
+  xtie10:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie10_HI, LO: 'uio_oe[2]'}
+  xtie11:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie11_HI, LO: 'uio_oe[3]'}
+  xtie12:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie12_HI, LO: 'uio_oe[4]'}
+  xtie13:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie13_HI, LO: 'uio_oe[5]'}
+  xtie14:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie14_HI, LO: 'uio_oe[6]'}
+  xtie15:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tie15_HI, LO: 'uio_oe[7]'}

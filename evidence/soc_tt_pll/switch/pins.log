@@ -1,0 +1,3 @@
+job 20261214-192242-000f
+state done 2689.6719377040863
+{"measurements": {"ua0_src": 0.0, "ua0_pin": 9.9108e-10, "ua0_drop": -9.9108e-10, "ua0_drop_max": -9.45645e-10, "ua0_drop_min": -1.00051e-09}}

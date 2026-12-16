@@ -1,0 +1,19 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  xdc:
+    symbol: soc_tt_pll/pll_decap/pll_decap.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 1n 200n
+
+      .meas tran ileak AVG i(Vdd) FROM=100n TO=200n
+
+      .meas tran ileak_na param=''abs(ileak)*1e9'''}

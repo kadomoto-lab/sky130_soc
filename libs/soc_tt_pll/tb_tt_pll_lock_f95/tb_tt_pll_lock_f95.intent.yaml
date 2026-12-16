@@ -1,0 +1,20 @@
+version: 1
+notes: 'As tb_tt_pll_lock at REF 9.5 MHz, N = 16 -> 152 MHz: the highest reference the post-layout runs support at every
+  corner and temperature within the lock-time spec (at 10.6 MHz the extracted VCO needs VCTRL ~1.27 V at ss -40 C, where
+  the charge pump''s UP source runs out of headroom).'
+items:
+- id: c1
+  kind: constraint
+  strength: must
+  text: 'The glue and the divider run as event-driven stand-ins (pll_glue_beh, pll_clkdiv_beh): a 20 us transistor-level
+    transient of the whole tile with ~300 standard cells is out of reach; the glue''s logic is verified in tb_tt_pll_glue
+    (RTL) and the stand-ins model its clock gates, prescaler, synchronisers, the paired-edge stop, the flush and the div
+    clamp cycle for cycle. The ua[0] antenna diode (sky130_fd_sc_hd__diode_2) runs as itself: Undine simulates the standard
+    cell with its junction at the real size (0.4347 um2, 2.64 um).'
+  rule:
+    type: substitute
+    cells:
+      soc_tt_pll/tt_pll_glue: soc_tt_pll/pll_glue_beh
+      sky130_dig_ip/dig_clk_div: soc_tt_pll/pll_clkdiv_beh
+  source:
+    by: agent:tt_pll-phase2

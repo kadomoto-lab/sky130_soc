@@ -1,0 +1,5 @@
+version: 1
+notes: 'ana_pfd alone (tt): does the glue''s flush (one REF and one FB edge together) clear the PFD from every state, for
+  an FB - REF skew of -400..+400 ps? Three PFDs per skew: from UP = DN = 0, from UP (a lone REF edge first) and from DN
+  (a lone FB edge first); inputs through 300 Ohm with 100 ps edges. worst_<skew> is the highest UP / DN level 49 ns after
+  the flush (0 V: cleared). upu_pre / dnd_pre confirm the UP / DN pre-states.'

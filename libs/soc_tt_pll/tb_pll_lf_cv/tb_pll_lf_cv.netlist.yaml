@@ -1,0 +1,73 @@
+version: 1
+ports: []
+instances:
+  Vb00:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: vb00, m: '0'}
+  Rb00:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: vb00, M: vcp00}
+  Iac00:
+    symbol: devices/isource.sym
+    props: {value: dc 0 ac 1}
+    pins: {p: '0', m: vcp00}
+  xlf00:
+    symbol: soc_tt_pll/pll_lf/pll_lf.sym
+    props: {}
+    pins: {VCP: vcp00, VCTRL: vctrl00, VZ: vz00, VSS: '0'}
+  Vb03:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.3'}
+    pins: {p: vb03, m: '0'}
+  Rb03:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: vb03, M: vcp03}
+  Iac03:
+    symbol: devices/isource.sym
+    props: {value: dc 0 ac 1}
+    pins: {p: '0', m: vcp03}
+  xlf03:
+    symbol: soc_tt_pll/pll_lf/pll_lf.sym
+    props: {}
+    pins: {VCP: vcp03, VCTRL: vctrl03, VZ: vz03, VSS: '0'}
+  Vb09:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: vb09, m: '0'}
+  Rb09:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: vb09, M: vcp09}
+  Iac09:
+    symbol: devices/isource.sym
+    props: {value: dc 0 ac 1}
+    pins: {p: '0', m: vcp09}
+  xlf09:
+    symbol: soc_tt_pll/pll_lf/pll_lf.sym
+    props: {}
+    pins: {VCP: vcp09, VCTRL: vctrl09, VZ: vz09, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* Z(VCP) = 1 / (j w Ctot) far below the loop-filter zero (fz ~ 245 kHz)
+
+      .ac dec 10 1k 100meg
+
+      .meas ac zim00 FIND vi(vcp00) AT=10k
+
+      .meas ac ctot00 param=''-1/(2*3.14159265*10k*zim00)''
+
+      .meas ac zim03 FIND vi(vcp03) AT=10k
+
+      .meas ac ctot03 param=''-1/(2*3.14159265*10k*zim03)''
+
+      .meas ac zim09 FIND vi(vcp09) AT=10k
+
+      .meas ac ctot09 param=''-1/(2*3.14159265*10k*zim09)''
+
+      .meas ac zre1m FIND vr(vcp09) AT=1meg
+
+      .meas ac c_ratio param=''ctot00/ctot09'''}

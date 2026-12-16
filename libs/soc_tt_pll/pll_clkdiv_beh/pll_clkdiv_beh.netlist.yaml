@@ -1,0 +1,150 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: en, type: ipin}
+- {name: 'div[15]', type: ipin}
+- {name: 'div[14]', type: ipin}
+- {name: 'div[13]', type: ipin}
+- {name: 'div[12]', type: ipin}
+- {name: 'div[11]', type: ipin}
+- {name: 'div[10]', type: ipin}
+- {name: 'div[9]', type: ipin}
+- {name: 'div[8]', type: ipin}
+- {name: 'div[7]', type: ipin}
+- {name: 'div[6]', type: ipin}
+- {name: 'div[5]', type: ipin}
+- {name: 'div[4]', type: ipin}
+- {name: 'div[3]', type: ipin}
+- {name: 'div[2]', type: ipin}
+- {name: 'div[1]', type: ipin}
+- {name: 'div[0]', type: ipin}
+- {name: clk_out, type: opin}
+- {name: tick, type: opin}
+- {name: VPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  Va0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: 'div[0]', m: dv0}
+  Va1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: 'div[1]', m: dv1}
+  Va2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: 'div[2]', m: dv2}
+  Rdv3:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[3]', M: VGND}
+  Rdv4:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[4]', M: VGND}
+  Rdv5:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[5]', M: VGND}
+  Rdv6:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[6]', M: VGND}
+  Rdv7:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[7]', M: VGND}
+  Rdv8:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[8]', M: VGND}
+  Rdv9:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[9]', M: VGND}
+  Rdv10:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[10]', M: VGND}
+  Rdv11:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[11]', M: VGND}
+  Rdv12:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[12]', M: VGND}
+  Rdv13:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[13]', M: VGND}
+  Rdv14:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[14]', M: VGND}
+  Rdv15:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: 'div[15]', M: VGND}
+code:
+- name: beh
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* dig_clk_div behavioural stand-in (div < 8)
+
+      aadc [clk rst_n en dv0 dv1 dv2] [clk_d rstn_d en_d d0 d1 d2] adcb
+
+      ainr rstn_d nrst_d dinv
+
+      al0 [en_d c0 c1 c2 d0 d1 d2] n0 lut0
+
+      al1 [en_d c0 c1 c2 d0 d1 d2] n1 lut1
+
+      al2 [en_d c0 c1 c2 d0 d1 d2] n2 lut2
+
+      alq [en_d c0 c1 c2 d0 d1 d2 q] nq lutq
+
+      alt [en_d c0 c1 c2] nt lutt
+
+      af0 n0 clk_d NULL nrst_d c0 nc0 dff
+
+      af1 n1 clk_d NULL nrst_d c1 nc1 dff
+
+      af2 n2 clk_d NULL nrst_d c2 nc2 dff
+
+      afq nq clk_d NULL nrst_d q nq_b dff
+
+      aft nt clk_d NULL nrst_d t nt_b dff
+
+      adac [q t] [clk_out tick] dacb
+
+      .model lut0 d_lut(table_values="01000000000000000100000000000000010000000000000001000000000000000100010000000000010001000000000001000100010000000100010001000000")
+
+      .model lut1 d_lut(table_values="00000000000000000000000000000000000000000000000000010000000000000001010000000000000101000000000000010100000000000001010000010000")
+
+      .model lut2 d_lut(table_values="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001010000000000000101010000")
+
+      .model lutq d_lut(table_values="0100000000000000010000000000000001000000000000000100000000000000010000000000000001000000000000000100000000000000010000000000000001000101010101010100010101010101010001010101010101000101010101010101000101010101010100010101010101010100010101010101010001010101")
+
+      .model lutt d_lut(table_values="0100000000000000")
+
+      .model adcb adc_bridge(in_low=0.7 in_high=1.1)
+
+      .model dacb dac_bridge(out_low=0 out_high=1.8 t_rise=100p t_fall=100p)
+
+      .model dinv d_inverter(rise_delay=20p fall_delay=20p)
+
+      .model dand d_and(rise_delay=30p fall_delay=30p)
+
+      .model dbuf d_buffer(rise_delay=20p fall_delay=20p)
+
+      .model dpu d_pullup
+
+      .model dpd d_pulldown
+
+      .model dff d_dff(clk_delay=150p set_delay=150p reset_delay=150p rise_delay=10p fall_delay=10p)
+
+      .model dtff d_tff(clk_delay=150p set_delay=150p reset_delay=150p rise_delay=10p fall_delay=10p)
+
+      .model dlat d_dlatch(data_delay=100p enable_delay=100p set_delay=100p reset_delay=100p rise_delay=10p fall_delay=10p)'}

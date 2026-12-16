@@ -1,0 +1,27 @@
+# Undine's layout diff and merge drivers (installed by `undine git-setup`; kit/derive.py doctor checks them)
+*.oas diff=undine-layout
+*.gds diff=undine-layout
+*.sch merge=undine
+*.sym merge=undine
+*.oas merge=undine
+*.netlist.yaml merge=undine
+*.intent.yaml merge=undine
+history/*.jsonl merge=undine
+project.json merge=undine
+undine.lock merge=undine
+
+# Binary files
+*.png binary
+*.oas -text
+*.gds -text
+
+# Line endings of scripts that run in containers
+*.sh text eol=lf
+*.py text eol=lf
+*.tcl text eol=lf
+
+# GitHub language statistics: logs and notes are not code
+history/*.jsonl linguist-generated
+docs/history/** linguist-documentation
+investigations/** linguist-documentation
+evidence/** linguist-documentation

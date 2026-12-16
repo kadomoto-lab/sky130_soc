@@ -1,0 +1,25 @@
+version: 1
+ports: []
+instances:
+  x1:
+    symbol: soc_tt_bgr/bgr_core/bgr_core.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VREF: vref}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {value: PWL(0 0 10u 1.8)}
+    pins: {p: vdd, m: '0'}
+  Cl:
+    symbol: devices/capa.sym
+    props: {value: 1p}
+    pins: {p: vref, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 0.1u 60u
+
+      .meas tran vref AVG v(vref) FROM=50u TO=60u
+
+      .meas tran idd_raw AVG i(Vdd) FROM=50u TO=60u
+
+      .meas tran idd param=''-idd_raw'''}

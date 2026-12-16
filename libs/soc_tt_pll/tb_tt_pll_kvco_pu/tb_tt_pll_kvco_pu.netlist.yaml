@@ -1,0 +1,172 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 110n 1.8)}
+    pins: {p: VDPWR, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 205n 200p 200p 56.9429n 114.2857n)}
+    pins: {p: clk, m: '0'}
+  Vrst:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 300n 0 301n 1.8)}
+    pins: {p: rst_n, m: '0'}
+  Vena:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ena, m: '0'}
+  Vlen:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ui0, m: '0'}
+  Vtap:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 1.8u 0 1.801u 1.8)}
+    pins: {p: ui1, m: '0'}
+  Vdiv0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ui2, m: '0'}
+  Vdiv1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ui3, m: '0'}
+  Vdiv2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ui4, m: '0'}
+  Rpin:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: ua0, M: uapad}
+  Cpin:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uapad, m: '0'}
+  Rsrc:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: uasrc, M: uapad}
+  Vua:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.7 4.3u 0.7 4.301u 0.9 6.8u 0.9 6.801u 1.1)}
+    pins: {p: uasrc, m: '0'}
+  x1:
+    symbol: soc_tt_pll/tt_pll/tt_pll.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, 'ui_in[0]': ui0, 'ui_in[1]': ui1, 'ui_in[2]': ui2, 'ui_in[3]': ui3, 'ui_in[4]': ui4,
+      'uo_out[0]': uo0, 'uo_out[1]': uo1, 'uo_out[2]': uo2, 'uo_out[3]': uo3, 'uo_out[4]': uo4, 'uo_out[5]': uo5, 'uo_out[6]': uo6,
+      'uo_out[7]': uo7, 'uio_out[0]': nc_x1_uio_out_0_, 'uio_out[1]': nc_x1_uio_out_1_, 'uio_out[2]': nc_x1_uio_out_2_, 'uio_out[3]': nc_x1_uio_out_3_,
+      'uio_out[4]': nc_x1_uio_out_4_, 'uio_out[5]': nc_x1_uio_out_5_, 'uio_out[6]': nc_x1_uio_out_6_, 'uio_out[7]': nc_x1_uio_out_7_,
+      'uio_oe[0]': nc_x1_uio_oe_0_, 'uio_oe[1]': nc_x1_uio_oe_1_, 'uio_oe[2]': nc_x1_uio_oe_2_, 'uio_oe[3]': nc_x1_uio_oe_3_,
+      'uio_oe[4]': nc_x1_uio_oe_4_, 'uio_oe[5]': nc_x1_uio_oe_5_, 'uio_oe[6]': nc_x1_uio_oe_6_, 'uio_oe[7]': nc_x1_uio_oe_7_,
+      'ua[0]': ua0, VDPWR: VDPWR, VGND: '0'}
+  Cuo0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo0, m: '0'}
+  Cuo1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo1, m: '0'}
+  Cuo2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo2, m: '0'}
+  Cuo3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo3, m: '0'}
+  Cuo4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo4, m: '0'}
+  Cuo5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo5, m: '0'}
+  Cuo6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo6, m: '0'}
+  Cuo7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo7, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* mode pu: open loop at 0.3 us, tap at 1.8 us with ua[0] = 0.7 V, 0.9 V at 4.3 us,
+      1.1 V at 6.8 us
+
+      .tran 50p 9.300u
+
+      .option rshunt=1e12
+
+      .meas tran ta07 WHEN v(x1.vco)=0.9 TD=2.300u RISE=1
+
+      .meas tran tb07 WHEN v(x1.vco)=0.9 TD=2.300u RISE=61
+
+      .meas tran f07 param=''60/(tb07-ta07)''
+
+      .meas tran m07a WHEN v(uo2)=0.9 TD=2.300u RISE=1
+
+      .meas tran m07b WHEN v(uo2)=0.9 TD=2.300u RISE=2
+
+      .meas tran f6407 param=''64/(m07b-m07a)''
+
+      .meas tran vc07 AVG v(x1.xana.vctrl) FROM=2.300u TO=4.200u
+
+      .meas tran vu07 AVG v(ua0) FROM=2.300u TO=4.200u
+
+      .meas tran err07 param=''vc07-vu07''
+
+      .meas tran ta09 WHEN v(x1.vco)=0.9 TD=4.800u RISE=1
+
+      .meas tran tb09 WHEN v(x1.vco)=0.9 TD=4.800u RISE=61
+
+      .meas tran f09 param=''60/(tb09-ta09)''
+
+      .meas tran m09a WHEN v(uo2)=0.9 TD=4.800u RISE=1
+
+      .meas tran m09b WHEN v(uo2)=0.9 TD=4.800u RISE=2
+
+      .meas tran f6409 param=''64/(m09b-m09a)''
+
+      .meas tran vc09 AVG v(x1.xana.vctrl) FROM=4.800u TO=6.700u
+
+      .meas tran vu09 AVG v(ua0) FROM=4.800u TO=6.700u
+
+      .meas tran err09 param=''vc09-vu09''
+
+      .meas tran ta11 WHEN v(x1.vco)=0.9 TD=7.300u RISE=1
+
+      .meas tran tb11 WHEN v(x1.vco)=0.9 TD=7.300u RISE=61
+
+      .meas tran f11 param=''60/(tb11-ta11)''
+
+      .meas tran m11a WHEN v(uo2)=0.9 TD=7.300u RISE=1
+
+      .meas tran m11b WHEN v(uo2)=0.9 TD=7.300u RISE=2
+
+      .meas tran f6411 param=''64/(m11b-m11a)''
+
+      .meas tran vc11 AVG v(x1.xana.vctrl) FROM=7.300u TO=9.200u
+
+      .meas tran vu11 AVG v(ua0) FROM=7.300u TO=9.200u
+
+      .meas tran err11 param=''vc11-vu11''
+
+      .meas tran kvco param=''(f11-f07)/0.4''
+
+      .meas tran kvco64 param=''(f6411-f6407)/0.4''
+
+      .meas tran upmax MAX v(x1.xana.up) FROM=1.500u TO=9.300u
+
+      .meas tran dnmax MAX v(x1.xana.dn) FROM=1.500u TO=9.300u
+
+      .meas tran vlock AVG v(x1.xana.vctrl) FROM=0.100u TO=0.3u
+
+      .meas tran vz_pre AVG v(x1.xana.vz) FROM=1.500u TO=1.800u'}

@@ -1,0 +1,12 @@
+[18:07:14 +0.2m] lvs 20261209-180704-0000 done {"result": null, "passed": null, "match": null, "summary": {"match": true, "circuits": [{"layout": "ana_ibias_bmr", "schematic": "ANA_IBIAS_BMR", "status": "Match", "nets_ok": 10, "nets_bad": 0}, {"layout": "ana_pfd", "schematic": "ANA_PFD", "status": "Match", "nets_ok": 42, "nets_bad": 0}, {"layout
+[18:07:24 +0.3m] netgen-lvs 20261209-180714-000d done {"result": null, "passed": null, "match": null, "summary": {"match": true, "verdict": "Circuits match uniquely", "warnings": false, "devices": null, "nets": null, "circuits": [{"layout": "pll_ana", "schematic": "pll_ana", "status": "Match", "nets_ok": 0, "nets_bad": 0}]}}
+[18:07:28 +0.4m] extract rc res_nets: 20261209-180724-000e done
+[18:11:29 +4.4m] start 0/6 {'new': 1, 'reused': 0} ['20261209-180728-0003']
+[18:20:29 +13.4m] 20261209-180728-0003 done 753.9717221260071 None [{"cell": "soc_tt_pll_k/pll_ana", "mode": "rc", "job": "20261209-180724-000e"}]
+[18:20:30 +13.4m] collect 6/6 {'new': 0, 'reused': 1, 'reused_ran': '2026-12-09 18:20:02', 'note': 'reused: runs on exactly the same inputs (netlist, models, options) that had already run, when they ran; fresh: true runs them all anew'} None
+s1 ferr met {"value": null, "worst": 8.97491e-07, "results": null, "why": null}
+s2 settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg) met {"value": null, "worst": 7.469876922662035e-06, "results": null, "why": null}
+s3 vcpp met {"value": null, "worst": 0.000300975, "results": null, "why": null}
+s4 tpe_ps met {"value": null, "worst": 126.831, "results": null, "why": null}
+s5 vc_start met {"value": null, "worst": 0.0012431, "results": null, "why": null}
+s46 ferr_tl met {"value": null, "worst": -2.00437e-05, "results": null, "why": null}

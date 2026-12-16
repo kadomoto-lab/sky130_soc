@@ -1,0 +1,103 @@
+# job 20261207-200034-001e, cell tb_tt_sar8_dc, state done, 874 s, options {"corner": "tt", "temp": 27.0}
+# (short copy: header, warnings, .meas results, tail)
+Undine: models: sky130.lib.spice section tt as a copy reduced to the 42 of its 650 cards this netlist can reach (<undine model cache>/sky130A-8afc8346a57f-sky130.lib.spice-tt-b79bf39dfcb6b066aa22.spice)
+
+Note: No compatibility mode selected!
+
+Warning: redefinition of .subckt sky130_fd_pr__diode_pw2nd_05v5, ignored
+
+Circuit: ** sch_path: libs/soc_tt_sar/tb_tt_sar8_dc/tb_tt_sar8_dc.sch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Warning: dpw2nd_05v5_rs0: IKR too small - model effect disabled!
+c0                  =  1.00000e+00
+c1                  =  1.60000e+01
+c2                  =  6.30000e+01
+c3                  =  1.00000e+02
+c4                  =  1.28000e+02
+c5                  =  1.92000e+02
+c6                  =  2.40000e+02
+c7                  =  2.53000e+02
+errmax              =  1.00000e+00
+cmax                =  2.53000e+02
+range_ok            =  1.00000e+00
+inlmax              =  6.09562e-01
+td2                 =   2.25244e-06
+td3                 =   3.25244e-06
+tconv               =  1.00000e-06
+idd                 =  -2.34296e-05 from=  1.25000e-06 to=  8.25001e-06
+iddabs              =  2.34296e-05
+irp                 =  -5.05608e-06 from=  1.25000e-06 to=  8.25001e-06
+irefabs             =  5.05608e-06
+ped0                =  1.54379e-02
+pedv0               =  -2.14010e-03
+ped1                =  1.21349e-01
+pedv1               =  -1.69832e-03
+ped2                =  4.52234e-01
+pedv2               =  -1.28155e-03
+ped3                =  7.06000e-01
+pedv3               =  -6.40738e-04
+ped4                =  9.03194e-01
+pedv4               =  -3.22268e-04
+ped5                =  1.35418e+00
+pedv5               =  6.67075e-04
+ped6                =  1.69251e+00
+pedv6               =  1.49391e-03
+ped7                =  1.78412e+00
+pedv7               =  1.70264e-03
+ped_hi              =  1.70264e-03
+ped_lo              =  -2.14010e-03
+ped_spread          =  3.84275e-03
+ped_abs             =  2.14010e-03
+vin_min             =  -1.09516e-01 at=  1.25115e-06
+vin_max             =  1.78625e+00 at=  7.26481e-06
+vin_min0            =  -7.03435e-01 at=  2.51238e-07
+vcm0                =  8.99901e-01 from=  1.00000e-07 to=  1.50010e-07
+vcm0_err            =  9.90486e-05
+vtop0               =  9.09731e-01
+vcms0               =  9.00002e-01
+ea0                 =  -1.16411e-01
+vtop1               =  9.02992e-01
+vcms1               =  9.00002e-01
+ea1                 =  -7.48230e-02
+vtop2               =  9.10010e-01
+vcms2               =  9.00002e-01
+ea2                 =  -7.66403e-02
+vtop3               =  8.96188e-01
+vcms3               =  9.00002e-01
+ea3                 =  -4.24466e-02
+vtop4               =  8.96249e-01
+vcms4               =  9.00002e-01
+ea4                 =  -3.38431e-02
+vtop5               =  8.96315e-01
+vcms5               =  9.00002e-01
+ea5                 =  -2.43825e-02
+vtop6               =  8.96392e-01
+vcms6               =  9.00002e-01
+ea6                 =  -1.34850e-02
+vtop7               =  9.03436e-01
+vcms7               =  9.00002e-01
+ea7                 =  -1.17227e-02
+gain_pct            =  4.17084e-02
+eamax               =  1.16411e-01
+ecal0               =  -3.74618e-02
+ecal1               =  0.00000e+00
+ecal2               =  -1.47450e-02
+ecal3               =  9.54662e-03
+ecal4               =  1.04485e-02
+ecal5               =  2.30530e-03
+ecal6               =  -1.73472e-18
+ecal7               =  -1.81343e-03
+calerr              =  3.74618e-02
+w0                  =  1.38359e+00
+w1                  =  1.42518e+00
+w2                  =  1.42336e+00
+w3                  =  4.57553e-01
+w4                  =  4.66157e-01
+w5                  =  4.75617e-01
+w6                  =  4.86515e-01
+w7                  =  4.88277e-01
+cwin                =  9.67624e-01
+
+binary raw file "out.raw"
+ngspice-47 done

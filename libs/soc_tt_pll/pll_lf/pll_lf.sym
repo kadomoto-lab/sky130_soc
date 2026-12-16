@@ -1,0 +1,25 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -50 -30 50 -30 {}
+L 4 50 -30 50 30 {}
+L 4 50 30 -50 30 {}
+L 4 -50 30 -50 -30 {}
+L 4 -50 0 -70 0 {undine_pin=VCP}
+L 4 50 0 70 0 {undine_pin=VCTRL}
+L 4 -10 30 -10 50 {undine_pin=VZ}
+L 4 10 30 10 50 {undine_pin=VSS}
+B 5 -72.5 -2.5 -67.5 2.5 {name=VCP dir=inout}
+B 5 67.5 -2.5 72.5 2.5 {name=VCTRL dir=out}
+B 5 -12.5 47.5 -7.5 52.5 {name=VZ dir=inout}
+B 5 7.5 47.5 12.5 52.5 {name=VSS dir=inout}
+T {@symname} -50 -54 0 0 0.3 0.3 {}
+T {@name} -50 56 0 0 0.2 0.2 {}
+T {VCP} -45 -6 0 0 0.2 0.2 {undine_pin=VCP}
+T {VCTRL} 45 -6 0 1 0.2 0.2 {undine_pin=VCTRL}
+T {VZ} -16 25 3 0 0.2 0.2 {undine_pin=VZ}
+T {VSS} 4 25 3 0 0.2 0.2 {undine_pin=VSS}

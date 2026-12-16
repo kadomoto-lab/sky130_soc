@@ -1,0 +1,154 @@
+version: 1
+notes: 'cf_mcu_core: the logic macro of cf_rv32_mcu (RV32I microcontroller in the ChipFoundry Caravel user area).
+
+  Flat synthesis of this fabric plus the sky130_dig_ip RTL of dig_cpu_rv32i, dig_apb_bridge, dig_apb_uart,
+
+  dig_apb_gpio, dig_apb_spi_master, dig_apb_i2c_master, dig_apb_timer, dig_apb_wdt, dig_apb_regbank,
+
+  dig_soc_irqctl, dig_reset_sync and dig_sync2 (flow cf_mcu_core, caravel role macro: vccd1 / vssd1, met4).
+
+  The RAM (cf_mcu_ram: sky130_dig_ip dig_ram_sp, 256 x 32) is a separate macro on the ram_* port;
+
+  user_project_wrapper wires the two. Every used Caravel input (wb_rst_i, wbs_*_i, la_data_in, the used io_in
+
+  bits) enters through cf_mcu_pin_in (inv_16 + inv_2: 4.39 um2 antenna gate per pin) for the long wrapper wires.
+
+  CPU memory map: RAM 0x0000_0000-0x0000_03FF (1 wait state); APB 0x4000_0000 + n * 0x1000: 0 UART, 1 GPIO,
+
+  2 SPI, 3 I2C, 4 TIMER/PWM, 5 WDT, 6 CFG (12 CFG bytes -> la_data_out[95:0], 4 STAT bytes <- la_data_in[31:0]),
+
+  7 IRQCTL; 0x4000_8000 SYS (mailbox, cf_mcu_wb). IRQ lines: 0 UART 1 GPIO 2 SPI 3 I2C 4 TIMER 5 WDT warning
+
+  6 ext_irq (io[37]) 7 mailbox.
+
+  Management side (cf_mcu_wb): Wishbone slave at 0x3000_0000: RAM window 0x3000_0000-0x3000_03FF (while the CPU
+
+  is held), CTRL 0x3000_1000 (RUN), STATUS 0x3000_1004, MBOX_OUT 0x3000_1008, MBOX_IN 0x3000_100C, ID
+
+  0x3000_1010 (0xCF3C_0100); user_irq[0] mailbox, user_irq[1] watchdog reset seen, user_irq[2] 0.
+
+  Pins (cf_mcu_iomux): io[8] uart_txd, io[9] uart_rxd, io[10..14] spi sclk/mosi/miso/cs0/cs1, io[15..16] i2c
+
+  scl/sda (open drain), io[17..20] pwm[0..3], io[21..36] gpio[0..15], io[37] ext_irq; io[0..7] management.
+
+  gpio_in[31:16] = la_data_in[47:32]; la_data_out = {gpio_out[31:0], cfg[95:0]}.
+
+  Resets: wb_rst_i -> dig_reset_sync -> por_n (Wishbone slave, watchdog); sys_rst_n (CPU and the rest) low while
+
+  por_n is low, CTRL.RUN = 0 or the watchdog pulses, released 2 clk later. One clock, wb_clk_i.
+
+  Firmware: fw/cpu (kit/fw/build.py: main.c, periph.c); loader and its Caravel test: caravel_dv/cf_mcu_boot. Tests: tb_cf_mcu_soc
+  and tb_cf_mcu_periph
+
+  (system, through user_project_wrapper), tb_cf_mcu_wb (the Wishbone slave), tb_cf_mcu_iomux (the pin map).
+
+  Timing constraints: flows/cf_mcu_core_signoff.sdc (the Caravel template''s boundary delays); pin order within
+
+  the sides: flows/cf_mcu_core.pin_order.cfg (kit/caravel/pins.py).
+
+  '
+ports:
+  wb_clk_i:
+    kind: clock
+    side: S
+  wb_rst_i:
+    kind: signal_in
+    side: S
+  wbs_stb_i:
+    kind: signal_in
+    side: S
+  wbs_cyc_i:
+    kind: signal_in
+    side: S
+  wbs_we_i:
+    kind: signal_in
+    side: S
+  wbs_sel_i:
+    kind: signal_in
+    side: S
+  wbs_dat_i:
+    kind: signal_in
+    side: S
+  wbs_adr_i:
+    kind: signal_in
+    side: S
+  wbs_ack_o:
+    kind: signal_out
+    side: S
+  wbs_dat_o:
+    kind: signal_out
+    side: S
+  la_data_in:
+    kind: signal_in
+    side: S
+  la_data_out:
+    kind: signal_out
+    side: S
+  user_irq:
+    kind: signal_out
+    side: S
+  io_in:
+    kind: signal_in
+    side: E
+  io_out:
+    kind: signal_out
+    side: E
+  io_oeb:
+    kind: signal_out
+    side: E
+  ram_cs:
+    kind: signal_out
+    side: N
+  ram_we:
+    kind: signal_out
+    side: N
+  ram_be:
+    kind: signal_out
+    side: N
+  ram_addr:
+    kind: signal_out
+    side: N
+  ram_wdata:
+    kind: signal_out
+    side: N
+  ram_rdata:
+    kind: signal_in
+    side: N
+supplies:
+  vccd1: supply
+  vssd1: ground
+items:
+- id: g1
+  kind: goal
+  text: Runs the fw/cpu firmware loaded by the management core over Wishbone; verified by tb_cf_mcu_soc (UART transcript,
+    GPIO and LA loopback, CFG / STAT, timer interrupts, PWM duty, mailbox both ways, RAM window) and tb_cf_mcu_periph (SPI
+    on both chip selects with MISO = ~MOSI, I2C write / read-back on a dig_i2c_slave and a NACK, watchdog expiry -> CPU restart,
+    user_irq[1], STATUS.WDT_SEEN)
+  source:
+    by: agent:soc_cf_mcu
+- id: c1
+  kind: constraint
+  text: Closes setup and hold at all 9 corners at a 40 ns clock (wb_clk_i; Caravel's clock is 10-40 MHz) against the Caravel
+    boundary, i.e. the min / max input and output delays of caravel_user_project's user_project_wrapper signoff.sdc on wbs_*
+    / la_* / user_irq, and with cf_mcu_ram on the ram_* port (checked per corner by kit/caravel/macro_sta.sh with both macros'
+    corner views)
+  strength: must
+  reason: the wrapper has no clock tree and no standard-cell rows (it cannot fix a hold violation), and the CPU path closes
+    at ss only above 24 ns (sky130_ip notes)
+  source:
+    by: agent:soc_cf_mcu
+- id: c2
+  kind: constraint
+  text: Every output port is driven by logic of this macro (no wrapper output left to a constant in the wrapper)
+  strength: must
+  reason: user_project_wrapper is only elaborated (no standard-cell rows), so it cannot hold tie cells
+  source:
+    by: agent:soc_cf_mcu
+- id: c3
+  kind: constraint
+  text: The ram_* pins on the N edge, each at the x of the cf_mcu_ram S-edge pin it connects to (the same die width, the RAM's
+    pin order with a virtual pin for its clk), so the 78 nets cross the 15 um gap straight
+  strength: must
+  reason: the RAM macro sits right above the N edge in user_project_wrapper at the same x
+  source:
+    by: agent:soc_cf_mcu

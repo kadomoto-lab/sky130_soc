@@ -1,0 +1,23 @@
+version: 1
+notes: 'Open-loop Kvco mode after a TT reset mid-operation: lock until 14 us, then rst_n low for 0.2 us together with loop_en
+  = 0. The reset clears run / fb_en asynchronously (no paired-edge stop); the flush after the release must clear the PFD.
+  Then the VCTRL tap (T-switch: ui_in[1] = 1) closes 1.5 us after the opening with ua[0] at 0.7 V, then 0.9 V (+4 us) and
+  1.1 V (+6.5 us). Per step: the VCO frequency, VCO/64 on uo_out[2], VCTRL - ua[0] (err: residual charge-pump drive plus
+  the T-switch / pin drop); UP / DN maxima from 1.2 us after the opening (after the glue''s flush); vz_pre: VZ before the
+  tap closes.'
+items:
+- id: c1
+  kind: constraint
+  strength: must
+  text: 'The glue and the divider run as event-driven stand-ins (pll_glue_beh, pll_clkdiv_beh): a 20 us transistor-level
+    transient of the whole tile with ~300 standard cells is out of reach; the glue''s logic is verified in tb_tt_pll_glue
+    (RTL) and the stand-ins model its clock gates, prescaler, synchronisers, the paired-edge stop, the flush and the div
+    clamp cycle for cycle. The ua[0] antenna diode (sky130_fd_sc_hd__diode_2) runs as itself: Undine simulates the standard
+    cell with its junction at the real size (0.4347 um2, 2.64 um).'
+  rule:
+    type: substitute
+    cells:
+      soc_tt_pll/tt_pll_glue: soc_tt_pll/pll_glue_beh
+      sky130_dig_ip/dig_clk_div: soc_tt_pll/pll_clkdiv_beh
+  source:
+    by: agent:tt_pll-phase2

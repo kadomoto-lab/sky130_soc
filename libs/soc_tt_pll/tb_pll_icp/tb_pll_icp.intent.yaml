@@ -1,0 +1,3 @@
+version: 1
+notes: 'Charge-pump current from ana_ibias_bmr IOUT_P0 / IOUT_P1 into two ana_cp (one sourcing, one sinking) over VOUT 0.2..1.6
+  V: Icp and the UP / DN mismatch at 0.9 V (loop analysis input).'

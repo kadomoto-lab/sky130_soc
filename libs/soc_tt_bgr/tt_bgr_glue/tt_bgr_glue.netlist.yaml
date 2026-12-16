@@ -1,0 +1,88 @@
+version: 1
+ports:
+- {name: 'uo_out[7]', type: opin}
+- {name: 'uo_out[6]', type: opin}
+- {name: 'uo_out[5]', type: opin}
+- {name: 'uo_out[4]', type: opin}
+- {name: 'uo_out[3]', type: opin}
+- {name: 'uo_out[2]', type: opin}
+- {name: 'uo_out[1]', type: opin}
+- {name: 'uo_out[0]', type: opin}
+- {name: ena, type: ipin}
+- {name: buf_off, type: ipin}
+- {name: bias_en, type: opin}
+- {name: VPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  xtt_bgr_glue:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tt_bgr_glue_HI, LO: 'uo_out[2]'}
+  xtt_bgr_glue_6:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tt_bgr_glue_6_HI, LO: 'uo_out[3]'}
+  xtt_bgr_glue_7:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tt_bgr_glue_7_HI, LO: 'uo_out[4]'}
+  xtt_bgr_glue_8:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tt_bgr_glue_8_HI, LO: 'uo_out[5]'}
+  xtt_bgr_glue_9:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tt_bgr_glue_9_HI, LO: 'uo_out[6]'}
+  xtt_bgr_glue_10:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_tt_bgr_glue_10_HI, LO: 'uo_out[7]'}
+  xbbuf:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'on', X: net3}
+  xobuf_uo_out_0:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'on', X: net4}
+  xobuf_uo_out_1:
+    symbol: sky130_stdcells/buf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: off_g, X: net5}
+  xinput1:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: buf_off, X: net1}
+  xinput2:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: ena, X: net2}
+  xoutput3:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net3, X: bias_en}
+  xoutput4:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net4, X: 'uo_out[0]'}
+  xoutput5:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net5, X: 'uo_out[1]'}
+  x_0_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net2, B: net1, X: off_g}
+  x_1_:
+    symbol: sky130_stdcells/and2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: net1, B: net2, X: 'on'}
+  xANTENNA_input1_A:
+    symbol: sky130_stdcells/diode_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {DIODE: buf_off}
+  xANTENNA_input2_A:
+    symbol: sky130_stdcells/diode_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {DIODE: ena}

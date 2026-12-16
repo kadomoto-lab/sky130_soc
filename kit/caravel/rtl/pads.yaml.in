@@ -1,0 +1,14 @@
+# pads.yaml: the Caravel user-pad map of @DESIGN@ (seeded from kit/caravel/rtl/pads.yaml.in; edit it, then run
+# python -m kit.caravel.pads and python -m kit.caravel.check_pads). Format: kit/caravel/pads.py.
+design: @DESIGN@
+prefix: @PREFIX@
+pads:
+  "0..4": caravel                                         # JTAG, housekeeping SPI: fixed by Caravel
+  5: {mode: MGMT_STD_INPUT_NOPULL, note: management UART rx}
+  6: {mode: MGMT_STD_OUTPUT, note: management UART tx}
+  7: {mode: MGMT_STD_INPUT_NOPULL, note: management IRQ}
+  8: {sig: uart_txd, mode: USER_STD_OUTPUT}
+  9: {sig: uart_rxd, mode: USER_STD_INPUT_NOPULL, board: pull-up}           # the UART idles high
+  "10..20": {mode: MGMT_STD_INPUT_NOPULL, note: unused}
+  "21..36": {sig: "gpio[{i-21}]", mode: USER_STD_BIDIRECTIONAL}
+  37: {mode: MGMT_STD_INPUT_NOPULL, note: unused}

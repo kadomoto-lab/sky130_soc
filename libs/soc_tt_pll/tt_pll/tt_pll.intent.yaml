@@ -1,0 +1,1051 @@
+version: 1
+notes: 'tt_um_kadomoto_pll: integer-N charge-pump PLL as a Tiny Tapeout 2x2 analog tile (1.8 V template, one analog pin).
+  REF = the TT clock (clk), 8.75 MHz nominal; supported 6.9..9.5 MHz at N = 16 (post-layout: frequency within 1e-4 by 15.4
+  us at every corner and -40..125 C; 10.6 MHz locks except at ss -40 C, where it takes 20..25 us); VCO 110..250 MHz usable
+  (ana_vco_cs), N = 8 x div with div = ui_in[4:2] clamped to 2..4 in the glue (0, 1 -> 2; 5..7 -> 4), so N = 16 / 24 / 32;
+  N = 16 -> 140 MHz is the design point.
+
+  Chain: ana_ibias_bmr IOUT_P0 -> ana_cp (Icp 13..22 uA over corners and -40..125 C) <- ana_pfd (UP / DN) <- tt_pll_glue
+  (gated REF / FB, PFD flush) ; ana_cp OUT -> pll_lf (VCP; VCTRL -> ana_vco_cs) ; VCO -> glue (/8 prescaler) -> dig_clk_div
+  (/div) -> FB. A T-switch of three ana_tgate (two in series VZ -> ua[0], the middle node shunted to VGND by the third while
+  the tap is off; EN = ui_in[1], its complement from the glue) taps the filter''s C1 node VZ; sky130_fd_sc_hd__diode_2 on
+  ua[0]; pll_decap on the supply; conb_1 ties for uio_out / uio_oe.
+
+  Pins: ui_in[0] loop_en (0: REF / FB stopped on paired edges, divider held, then one flush edge pair clears the PFD), ui_in[1]
+  VZ tap enable, ui_in[4:2] div; uo_out[0] FB at the PFD, [1] VCO/8, [2] VCO/64, [3] lock, [4] REF at the PFD, [5] run,
+  [7:6] 0; uio_* outputs 0 / disabled; ua[0] VZ tap (open-loop Kvco: loop_en = 0, tap on, force ua[0], from any prior state;
+  closed loop: tap on to watch VZ through ~2 kOhm plus the TT mux).
+
+  Testbenches: the analog chain at transistor level; glue and divider as stand-ins (pll_glue_beh, pll_clkdiv_beh; the testbenches''
+  intents substitute them) because a 20 us transient of the tile with the hardened glue''s ~600 standard cells is out of
+  reach. ua[0] is modelled as 500 Ohm + 2 pF to the source Vua (TT analog mux path).'
+ports:
+  clk:
+    kind: clock
+    side: N
+  rst_n:
+    kind: signal_in
+    side: N
+  ena:
+    kind: signal_in
+    side: N
+  ui_in[0]:
+    kind: signal_in
+    side: N
+  ui_in[1]:
+    kind: signal_in
+    side: N
+  ui_in[2]:
+    kind: signal_in
+    side: N
+  ui_in[3]:
+    kind: signal_in
+    side: N
+  ui_in[4]:
+    kind: signal_in
+    side: N
+  uo_out[0]:
+    kind: signal_out
+    side: N
+  uo_out[1]:
+    kind: signal_out
+    side: N
+  uo_out[2]:
+    kind: signal_out
+    side: N
+  uo_out[3]:
+    kind: signal_out
+    side: N
+  uo_out[4]:
+    kind: signal_out
+    side: N
+  uo_out[5]:
+    kind: signal_out
+    side: N
+  uo_out[6]:
+    kind: signal_out
+    side: N
+  uo_out[7]:
+    kind: signal_out
+    side: N
+  uio_out[0]:
+    kind: signal_out
+    side: N
+  uio_out[1]:
+    kind: signal_out
+    side: N
+  uio_out[2]:
+    kind: signal_out
+    side: N
+  uio_out[3]:
+    kind: signal_out
+    side: N
+  uio_out[4]:
+    kind: signal_out
+    side: N
+  uio_out[5]:
+    kind: signal_out
+    side: N
+  uio_out[6]:
+    kind: signal_out
+    side: N
+  uio_out[7]:
+    kind: signal_out
+    side: N
+  uio_oe[0]:
+    kind: signal_out
+    side: N
+  uio_oe[1]:
+    kind: signal_out
+    side: N
+  uio_oe[2]:
+    kind: signal_out
+    side: N
+  uio_oe[3]:
+    kind: signal_out
+    side: N
+  uio_oe[4]:
+    kind: signal_out
+    side: N
+  uio_oe[5]:
+    kind: signal_out
+    side: N
+  uio_oe[6]:
+    kind: signal_out
+    side: N
+  uio_oe[7]:
+    kind: signal_out
+    side: N
+  ua[0]:
+    kind: inout
+    side: S
+  VDPWR:
+    kind: supply
+    side: E
+  VGND:
+    kind: ground
+    side: E
+supplies:
+  VDPWR: supply
+  VGND: ground
+items:
+- id: g1
+  kind: goal
+  text: 'Ready for submission as a TT 2x2 analog tile: an integer-N charge-pump PLL whose lock, VCO tuning and loop behaviour
+    can be measured from the TT pins'
+  source:
+    by: agent:tt_pll-phase2
+- id: x1
+  kind: context
+  text: 'Handle kadomoto, top cell tt_um_kadomoto_pll (phase-1 decision, 02-design B). The corrections of 03-critique C.3
+    apply: VCTRL tap at the C1 node, paired-edge stop, divider reset while open, REF gating with an ICG, prescaler before
+    the divider, decap, antenna diode on ua[0]. Phase 2 adds the review''s fixes: PFD flush, T-switch tap, div clamp 2..4,
+    a filter that holds its margin over R / C spread, a 2x2 floorplan.'
+  source:
+    by: agent:tt_pll-phase2
+- id: d1
+  kind: context
+  text: '2x2 tile (phase 2): the filter that keeps the phase margin over the R +-20 % / C +-10 % spread needs C1 ~91 pF
+    (~10,600 um2 of nMOS gate with the MIMs over it), > 25 % over the phase-1 7,500 um2 estimate, the rule that sends the
+    tile to 2x2.'
+  source:
+    by: agent:tt_pll-phase2
+- id: x2
+  kind: context
+  text: 'Post-layout (pll_ana extracted, VCTRL / VZ / VCP / UP / DN / mid as RC networks, the tile''s vco wiring as 16 fF):
+    every lock spec holds at 5 corners x -40 / 27 / 125 C for clk 6.9..9.5 MHz, but the lock is slower in the cold than
+    these schematic specs: frequency within 1e-4 after 14.4 us (8.75 MHz) / 15.4 us (9.5 MHz) at ss / sf -40 C, so the 10
+    us targets (s2, s46..s48, s61, s62) are schematic-only. The acquisition charges C1 (91 pF) to VCTRL ~1.1..1.26 V with
+    Icp ~13.7 uA at -40 C (Icp is flat to 1.4 V: no CP headroom limit); at 10.6 MHz and ss -40 C it takes 20..25 us. The
+    datasheet states these numbers (README, Post-layout; measures.py measures the frequency lock times).'
+  source:
+    by: agent:tt_pll-phase2
+- id: s1
+  kind: spec
+  text: Locks from VCTRL = 0 to 140 MHz (|f / (16 fref) - 1| <= 1e-4) at tt / ss / ff, -40 / 27 / 125 C
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners: &id001
+    - tt
+    - ss
+    - ff
+    temps: &id002
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s2
+  kind: spec
+  text: Lock time (VCTRL within 5 mV of its final value, from reset release) at most 10 us
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s3
+  kind: spec
+  text: VCTRL ripple when locked at most 5 mV peak-peak
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock
+    max: 0.005
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s4
+  kind: spec
+  text: Static phase offset (FB - REF at the PFD) at most 500 ps
+  spec:
+    measure: tpe_ps
+    testbench: tb_tt_pll_lock
+    max: 500.0
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s5
+  kind: spec
+  text: VCTRL starts at 0 (supply ramp; the loop must pull up from the bottom of the range)
+  spec:
+    measure: vc_start
+    testbench: tb_tt_pll_lock
+    max: 0.05
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s6
+  kind: spec
+  text: Locks with the bias current 20 % low (slow loop, K down to 2362 at ss -40 C)
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    substitute: &id005
+      sky130_ana_ip/ana_ibias_bmr: soc_tt_pll/pll_bmr_m20
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s7
+  kind: spec
+  text: 'Bias current 20 % high (fast loop, K up to 8352 at ff 125 C): ripple at most 5 mV'
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock
+    max: 0.005
+    corners: *id001
+    temps: *id002
+    substitute: &id006
+      sky130_ana_ip/ana_ibias_bmr: soc_tt_pll/pll_bmr_p20
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s8
+  kind: spec
+  text: 'Tap leakage (T-switch off, ua[0] at 0 or 1.8 V): static phase offset at most 1 ns at every corner and temperature'
+  spec:
+    measure: tpe_ps
+    testbench: tb_tt_pll_lock
+    max: 1000.0
+    corners: &id003
+    - tt
+    - ss
+    - ff
+    - sf
+    - fs
+    temps: *id002
+    conditions: &id004
+      tb_tt_pll_lock/Vua.value:
+      - '0'
+      - '1.8'
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s9
+  kind: spec
+  text: 'Tap leakage: still locked (|ferr| <= 1e-4) at every corner and temperature'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners: *id003
+    temps: *id002
+    conditions: *id004
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s10
+  kind: spec
+  text: Locks at div = 4 (N = 32, fref 4.375 MHz -> 140 MHz) at tt / ss / ff, -40 / 27 / 125 C
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock_n32
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s11
+  kind: spec
+  text: Open-loop Kvco (ua[0] forcing VZ, 0.7 -> 1.1 V) 200..450 MHz/V
+  spec:
+    measure: kvco
+    testbench: tb_tt_pll_kvco
+    min: 200000000.0
+    max: 450000000.0
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s12
+  kind: spec
+  text: 'Open loop: VCTRL follows ua[0] within 20 mV at 0.9 V (no residual charge-pump drive)'
+  spec:
+    measure: err09
+    testbench: tb_tt_pll_kvco
+    min: -0.02
+    max: 0.02
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s13
+  kind: spec
+  text: 'Open loop: UP stays low after the stop and the flush'
+  spec:
+    measure: upmax
+    testbench: tb_tt_pll_kvco
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s14
+  kind: spec
+  text: 'Open loop: DN stays low after the stop and the flush'
+  spec:
+    measure: dnmax
+    testbench: tb_tt_pll_kvco
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s15
+  kind: spec
+  text: VCO / 64 on uo_out[2] tracks the VCO (Kvco from uo_out[2] within 200..450 MHz/V)
+  spec:
+    measure: kvco64
+    testbench: tb_tt_pll_kvco
+    min: 200000000.0
+    max: 450000000.0
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s16
+  kind: spec
+  text: 'Bias -20 %: lock time at most 10 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners: *id001
+    temps: *id002
+    substitute: *id005
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s17
+  kind: spec
+  text: 'Bias -20 %: ripple at most 5 mV'
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock
+    max: 0.005
+    corners: *id001
+    temps: *id002
+    substitute: *id005
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s18
+  kind: spec
+  text: 'Bias +20 %: locks (|ferr| <= 1e-4)'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    substitute: *id006
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s19
+  kind: spec
+  text: 'Bias +20 %: lock time at most 10 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners: *id001
+    temps: *id002
+    substitute: *id006
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s20
+  kind: spec
+  text: Locks at div = 3 (N = 24, fref 5.83 MHz -> 140 MHz) at tt / ss / ff, -40 / 27 / 125 C
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock_n24
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s21
+  kind: spec
+  text: Locks at the low end of the reference range (6.9 MHz, N = 16 -> 110.4 MHz)
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock_f69
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s22
+  kind: spec
+  text: Lock time at most 10 us at fref = 6.9 MHz
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock_f69
+    max: 1.0e-05
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s23
+  kind: spec
+  text: Locks at the high end of the reference range (10.6 MHz, N = 16 -> 169.6 MHz)
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock_f106
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s24
+  kind: spec
+  text: Lock time at most 10 us at fref = 10.6 MHz
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock_f106
+    max: 1.0e-05
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s25
+  kind: spec
+  text: Ripple at most 5 mV at fref = 10.6 MHz
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock_f106
+    max: 0.005
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s26
+  kind: spec
+  text: 'Filter spread R x 0.8, C x 0.9 (pll_lf_r08c09): locks'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: &id007
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s27
+  kind: spec
+  text: 'Filter spread R x 0.8, C x 0.9: lock time at most 10 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: *id007
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s28
+  kind: spec
+  text: 'Filter spread R x 0.8, C x 1.1 (pll_lf_r08c11): locks'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: &id008
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c11
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s29
+  kind: spec
+  text: 'Filter spread R x 0.8, C x 1.1: lock time at most 10 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: *id008
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s30
+  kind: spec
+  text: 'Filter spread R x 1.2, C x 0.9 (pll_lf_r12c09): locks'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: &id009
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r12c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s31
+  kind: spec
+  text: 'Filter spread R x 1.2, C x 0.9: lock time at most 10 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: *id009
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s32
+  kind: spec
+  text: 'Filter spread R x 1.2, C x 1.1 (pll_lf_r12c11): locks'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock
+    min: -0.0001
+    max: 0.0001
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: &id010
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r12c11
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s33
+  kind: spec
+  text: 'Filter spread R x 1.2, C x 1.1: lock time at most 10 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock
+    max: 1.0e-05
+    corners:
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    substitute: *id010
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s34
+  kind: spec
+  text: 'Open loop from power-up with loop_en = 0: Kvco 200..450 MHz/V'
+  spec:
+    measure: kvco
+    testbench: tb_tt_pll_kvco_pu
+    min: 200000000.0
+    max: 450000000.0
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s35
+  kind: spec
+  text: 'Open loop from power-up with loop_en = 0: VCTRL follows ua[0] within 20 mV at 0.9 V'
+  spec:
+    measure: err09
+    testbench: tb_tt_pll_kvco_pu
+    min: -0.02
+    max: 0.02
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s36
+  kind: spec
+  text: 'Open loop from power-up with loop_en = 0: UP stays low after the flush'
+  spec:
+    measure: upmax
+    testbench: tb_tt_pll_kvco_pu
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s37
+  kind: spec
+  text: 'Open loop from power-up with loop_en = 0: DN stays low after the flush'
+  spec:
+    measure: dnmax
+    testbench: tb_tt_pll_kvco_pu
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s38
+  kind: spec
+  text: 'Open loop after opening an unlocked loop: Kvco 200..450 MHz/V'
+  spec:
+    measure: kvco
+    testbench: tb_tt_pll_kvco_unlocked
+    min: 200000000.0
+    max: 450000000.0
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s39
+  kind: spec
+  text: 'Open loop after opening an unlocked loop: VCTRL follows ua[0] within 20 mV at 0.9 V'
+  spec:
+    measure: err09
+    testbench: tb_tt_pll_kvco_unlocked
+    min: -0.02
+    max: 0.02
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s40
+  kind: spec
+  text: 'Open loop after opening an unlocked loop: UP stays low after the flush'
+  spec:
+    measure: upmax
+    testbench: tb_tt_pll_kvco_unlocked
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s41
+  kind: spec
+  text: 'Open loop after opening an unlocked loop: DN stays low after the flush'
+  spec:
+    measure: dnmax
+    testbench: tb_tt_pll_kvco_unlocked
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s42
+  kind: spec
+  text: 'Open loop after rst_n mid-operation: Kvco 200..450 MHz/V'
+  spec:
+    measure: kvco
+    testbench: tb_tt_pll_kvco_rst
+    min: 200000000.0
+    max: 450000000.0
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s43
+  kind: spec
+  text: 'Open loop after rst_n mid-operation: VCTRL follows ua[0] within 20 mV at 0.9 V'
+  spec:
+    measure: err09
+    testbench: tb_tt_pll_kvco_rst
+    min: -0.02
+    max: 0.02
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s44
+  kind: spec
+  text: 'Open loop after rst_n mid-operation: UP stays low after the flush'
+  spec:
+    measure: upmax
+    testbench: tb_tt_pll_kvco_rst
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s45
+  kind: spec
+  text: 'Open loop after rst_n mid-operation: DN stays low after the flush'
+  spec:
+    measure: dnmax
+    testbench: tb_tt_pll_kvco_rst
+    max: 0.9
+    corners:
+    - tt
+    temps:
+    - 27
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s46
+  kind: spec
+  text: Frequency within 0.1 % 10 us after power-up (frequency error over 9.5..10 us, N = 16, 8.75 MHz)
+  spec:
+    measure: ferr_tl
+    testbench: tb_tt_pll_lock
+    min: -0.001
+    max: 0.001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s47
+  kind: spec
+  text: Frequency within 0.1 % 10 us after power-up at fref = 6.9 MHz
+  spec:
+    measure: ferr_tl
+    testbench: tb_tt_pll_lock_f69
+    min: -0.001
+    max: 0.001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s48
+  kind: spec
+  text: Frequency within 0.1 % 10 us after power-up at fref = 10.6 MHz
+  spec:
+    measure: ferr_tl
+    testbench: tb_tt_pll_lock_f106
+    min: -0.001
+    max: 0.001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s49
+  kind: spec
+  text: 'N = 24: lock time (VCTRL within 5 mV) at most 15 us (the loop bandwidth falls with K / N)'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock_n24
+    max: 1.5e-05
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s50
+  kind: spec
+  text: 'N = 24: frequency within 0.1 % 15 us after power-up (frequency error over 14.5..15 us)'
+  spec:
+    measure: ferr_tl
+    testbench: tb_tt_pll_lock_n24
+    min: -0.001
+    max: 0.001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s51
+  kind: spec
+  text: 'N = 32: lock time (VCTRL within 5 mV) at most 15 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock_n32
+    max: 1.5e-05
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s52
+  kind: spec
+  text: 'N = 32: frequency within 0.1 % 15 us after power-up'
+  spec:
+    measure: ferr_tl
+    testbench: tb_tt_pll_lock_n32
+    min: -0.001
+    max: 0.001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s53
+  kind: spec
+  text: 'N = 32: ripple at most 5 mV peak-peak'
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock_n32
+    max: 0.005
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s54
+  kind: spec
+  text: 'N = 32: static phase offset at most 500 ps'
+  spec:
+    measure: tpe_ps
+    testbench: tb_tt_pll_lock_n32
+    max: 500.0
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s55
+  kind: spec
+  text: 'Worst stack, N = 32 at ss -40 C with the bias 20 % low and R x 0.8 / C x 0.9 (the lowest phase margin): locks (|ferr|
+    <= 1e-4 over 25..26 us)'
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock_n32
+    min: -0.0001
+    max: 0.0001
+    corners:
+    - ss
+    temps:
+    - -40
+    substitute: &id011
+      sky130_ana_ip/ana_ibias_bmr: soc_tt_pll/pll_bmr_m20
+      soc_tt_pll/pll_lf: soc_tt_pll/pll_lf_r08c09
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s56
+  kind: spec
+  text: 'Worst stack: lock time (VCTRL within 5 mV) at most 20 us'
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock_n32
+    max: 2.0e-05
+    corners:
+    - ss
+    temps:
+    - -40
+    substitute: *id011
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s57
+  kind: spec
+  text: 'Worst stack: ripple at most 5 mV and settles without a sustained oscillation'
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock_n32
+    max: 0.005
+    corners:
+    - ss
+    temps:
+    - -40
+    substitute: *id011
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s58
+  kind: spec
+  text: 'N = 24: static phase offset at most 500 ps'
+  spec:
+    measure: tpe_ps
+    testbench: tb_tt_pll_lock_n24
+    max: 500.0
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s59
+  kind: spec
+  text: 'N = 24: ripple at most 5 mV peak-peak'
+  spec:
+    measure: vcpp
+    testbench: tb_tt_pll_lock_n24
+    max: 0.005
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s60
+  kind: spec
+  text: Locks at fref = 9.5 MHz (N = 16 -> 152 MHz)
+  spec:
+    measure: ferr
+    testbench: tb_tt_pll_lock_f95
+    min: -0.0001
+    max: 0.0001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s61
+  kind: spec
+  text: Lock time (VCTRL within 5 mV) at most 10 us at fref = 9.5 MHz
+  spec:
+    measure: settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg)
+    testbench: tb_tt_pll_lock_f95
+    max: 1.0e-05
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2
+- id: s62
+  kind: spec
+  text: Frequency within 0.1 % 10 us after power-up at fref = 9.5 MHz
+  spec:
+    measure: ferr_tl
+    testbench: tb_tt_pll_lock_f95
+    min: -0.001
+    max: 0.001
+    corners: *id001
+    temps: *id002
+    missing: fail
+  source:
+    by: agent:tt_pll-phase2

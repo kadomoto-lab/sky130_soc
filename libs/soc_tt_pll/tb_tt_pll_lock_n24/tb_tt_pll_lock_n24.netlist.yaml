@@ -1,0 +1,164 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 110n 1.8)}
+    pins: {p: VDPWR, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 205n 200p 200p 85.5143n 171.4286n)}
+    pins: {p: clk, m: '0'}
+  Vrst:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 300n 0 301n 1.8)}
+    pins: {p: rst_n, m: '0'}
+  Vena:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ena, m: '0'}
+  Vlen:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ui0, m: '0'}
+  Vtap:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ui1, m: '0'}
+  Vdiv0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ui2, m: '0'}
+  Vdiv1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: ui3, m: '0'}
+  Vdiv2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: ui4, m: '0'}
+  Rpin:
+    symbol: devices/res.sym
+    props: {m: '1', value: '500'}
+    pins: {P: ua0, M: uapad}
+  Cpin:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: uapad, m: '0'}
+  Vua:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: uapad_src, m: '0'}
+  Rsrc:
+    symbol: devices/res.sym
+    props: {m: '1', value: '50'}
+    pins: {P: uapad_src, M: uapad}
+  x1:
+    symbol: soc_tt_pll/tt_pll/tt_pll.sym
+    props: {}
+    pins: {clk: clk, rst_n: rst_n, ena: ena, 'ui_in[0]': ui0, 'ui_in[1]': ui1, 'ui_in[2]': ui2, 'ui_in[3]': ui3, 'ui_in[4]': ui4,
+      'uo_out[0]': uo0, 'uo_out[1]': uo1, 'uo_out[2]': uo2, 'uo_out[3]': uo3, 'uo_out[4]': uo4, 'uo_out[5]': uo5, 'uo_out[6]': uo6,
+      'uo_out[7]': uo7, 'uio_out[0]': nc_x1_uio_out_0_, 'uio_out[1]': nc_x1_uio_out_1_, 'uio_out[2]': nc_x1_uio_out_2_, 'uio_out[3]': nc_x1_uio_out_3_,
+      'uio_out[4]': nc_x1_uio_out_4_, 'uio_out[5]': nc_x1_uio_out_5_, 'uio_out[6]': nc_x1_uio_out_6_, 'uio_out[7]': nc_x1_uio_out_7_,
+      'uio_oe[0]': nc_x1_uio_oe_0_, 'uio_oe[1]': nc_x1_uio_oe_1_, 'uio_oe[2]': nc_x1_uio_oe_2_, 'uio_oe[3]': nc_x1_uio_oe_3_,
+      'uio_oe[4]': nc_x1_uio_oe_4_, 'uio_oe[5]': nc_x1_uio_oe_5_, 'uio_oe[6]': nc_x1_uio_oe_6_, 'uio_oe[7]': nc_x1_uio_oe_7_,
+      'ua[0]': ua0, VDPWR: VDPWR, VGND: '0'}
+  Cuo0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo0, m: '0'}
+  Cuo1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo1, m: '0'}
+  Cuo2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo2, m: '0'}
+  Cuo3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo3, m: '0'}
+  Cuo4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo4, m: '0'}
+  Cuo5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo5, m: '0'}
+  Cuo6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo6, m: '0'}
+  Cuo7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5f}
+    pins: {p: uo7, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* reference 5.83333e+06 Hz -> 1.4e+08 Hz at N = 24; locked window 23.0..24.0 us
+
+      .tran 50p 24.0u
+
+      .meas tran ta WHEN v(x1.vco)=0.9 TD=23.0u RISE=1
+
+      .meas tran tb WHEN v(x1.vco)=0.9 TD=23.0u RISE=127
+
+      .meas tran fout param=''126/(tb-ta)''
+
+      .meas tran ferr param=''fout/1.4e+08-1''
+
+      * frequency-based lock (phase-2 review): the frequency error over 14.5..15.0 us, i.e. how close to the target the VCO
+      is
+
+      * at 15.0 us after power-up (the VCTRL settle() of the lock-time specs allows ~1 % of frequency: 5 mV x Kvco)
+
+      .meas tran tla WHEN v(x1.vco)=0.9 TD=14.5u RISE=1
+
+      .meas tran tlb WHEN v(x1.vco)=0.9 TD=14.5u RISE=64
+
+      .meas tran ferr_tl param=''63/(tlb-tla)/1.4e+08-1''
+
+      .meas tran aferr_tl param=''abs(ferr_tl)''
+
+      .meas tran vcmax MAX v(x1.xana.vctrl) FROM=23.0u TO=24.0u
+
+      .meas tran vcmin MIN v(x1.xana.vctrl) FROM=23.0u TO=24.0u
+
+      .meas tran vcavg AVG v(x1.xana.vctrl) FROM=23.0u TO=24.0u
+
+      .meas tran vcpp param=''vcmax-vcmin''
+
+      .meas tran vpmax MAX v(x1.xana.vcp) FROM=23.0u TO=24.0u
+
+      .meas tran vpmin MIN v(x1.xana.vcp) FROM=23.0u TO=24.0u
+
+      .meas tran vppp param=''vpmax-vpmin''
+
+      * static phase offset from the PFD outputs: the average of UP - DN over the locked window is (t_up - t_dn) / T * VDD,
+
+      * so tpe = avg(UP - DN) / 1.8 * T (positive: REF leads, FB lags). Independent of edge counting; the reset pulses cancel.
+
+      .meas tran upavg AVG v(x1.xana.up) FROM=23.0u TO=24.0u
+
+      .meas tran dnavg AVG v(x1.xana.dn) FROM=23.0u TO=24.0u
+
+      .meas tran tpe param=''(upavg-dnavg)/1.8*1.71429e-07''
+
+      .meas tran tpe_ps param=''abs(tpe)*1e12''
+
+      * convergence: rshunt = 1e12 (1.8 pA per node, far below the tgate leakage under test) was added for the cap_var_hvt
+
+      * varactors of the first phase-2 filter (they stalled the step); the nMOS C1 does not need it, it stays as a harmless
+
+      * guard; trapezoidal keeps the ripple undamped
+
+      .option rshunt=1e12
+
+      * lock time: the spec''s settle(v(x1.xana.vctrl), tol=5m, from=0.3u, target=vcavg) (Undine reads the raw file)
+
+      .meas tran vc_start FIND v(x1.xana.vctrl) AT=0.3u
+
+      .meas tran idd AVG i(Vdd) FROM=23.0u TO=24.0u'}

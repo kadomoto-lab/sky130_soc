@@ -1,0 +1,33 @@
+* real diode with rs=0 local model copy: both spellings, reverse/forward, and a fast switching node
+.subckt sky130_fd_pr__diode_pw2nd_05v5 N P area=1e12 perim=1e6
+D0 N P dpw2nd_hdr area={area > 1000 ? area * 1e-12 : area} pj={perim > 1000 ? perim * 1e-6 : perim}
+.ends
+* the path below was the reviewer's sky130A (ciel); point it to your sky130A/libs.tech/ngspice/sky130.lib.spice
+.lib sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.model dpw2nd_hdr d level=3 tlevc=1 area=1e12
++ cj='0.0013459*1e-12*sky130_fd_pr__nfet_01v8__ajunction_mult' mj=0.44 pb=0.729
++ cjsw='3.6001e-011*1e-6*sky130_fd_pr__nfet_01v8__pjunction_mult' mjsw=0.0009 php=0.2
++ cta=0.000792 ctp=1e-005 tpb=0.0012287 tphp=0 js=2.75e-015 jsw=6e-016 n=1.2928 rs=0
++ ik='1.3e-009/1e-12' ikr='0/1e-12' bv=11.7 ibv=0.00106 trs=0 eg=1.05 xti=2.0 tref=30 tcv=0 gap1=0.000473 gap2=1110.0
+V1 n 0 0.9
+XD1 0 n sky130_fd_pr__diode_pw2nd_05v5 perim=2.64 area=0.4347
+Vb nb 0 0.9
+XD2 0 nb sky130_fd_pr__diode_pw2nd_05v5 perim=2.64e+06 area=4.347e+11
+Vf f 0 -0.5
+XD3 0 f sky130_fd_pr__diode_pw2nd_05v5 perim=2.64 area=0.4347
+Vg g 0 -0.7
+XD4 0 g sky130_fd_pr__diode_pw2nd_05v5 perim=2.64e+06 area=4.347e+11
+Vs s 0 pulse(0 1.8 1n 20p 20p 2n 4n)
+Rs s s2 100
+XD5 0 s2 sky130_fd_pr__diode_pw2nd_05v5 perim=2.64e+06 area=4.347e+11
+Cs s2 0 1f
+.control
+op
+print i(V1) i(Vb) i(Vf) i(Vg)
+ac lin 1 1meg 1meg
+let c1 = -imag(i(V1))/(2*pi*1e6)
+print c1
+tran 5p 100n
+print max(v(s2)) min(v(s2))
+.endc
+.end

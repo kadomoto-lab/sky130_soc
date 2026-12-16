@@ -1,0 +1,121 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: ena, type: ipin}
+- {name: 'ui_in[0]', type: ipin}
+- {name: 'uo_out[0]', type: opin}
+- {name: 'uo_out[1]', type: opin}
+- {name: 'uo_out[2]', type: opin}
+- {name: 'uo_out[3]', type: opin}
+- {name: 'uo_out[4]', type: opin}
+- {name: 'uo_out[5]', type: opin}
+- {name: 'uo_out[6]', type: opin}
+- {name: 'uo_out[7]', type: opin}
+- {name: 'uio_out[0]', type: opin}
+- {name: 'uio_out[1]', type: opin}
+- {name: 'uio_out[2]', type: opin}
+- {name: 'uio_out[3]', type: opin}
+- {name: 'uio_out[4]', type: opin}
+- {name: 'uio_out[5]', type: opin}
+- {name: 'uio_out[6]', type: opin}
+- {name: 'uio_out[7]', type: opin}
+- {name: 'uio_oe[0]', type: opin}
+- {name: 'uio_oe[1]', type: opin}
+- {name: 'uio_oe[2]', type: opin}
+- {name: 'uio_oe[3]', type: opin}
+- {name: 'uio_oe[4]', type: opin}
+- {name: 'uio_oe[5]', type: opin}
+- {name: 'uio_oe[6]', type: opin}
+- {name: 'uio_oe[7]', type: opin}
+- {name: 'ua[0]', type: iopin}
+- {name: VDPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  x_bgr:
+    symbol: soc_tt_bgr/bgr_core/bgr_core.sym
+    props: {}
+    pins: {VDD: VDPWR, VSS: VGND, VREF: vref}
+  x_aux:
+    symbol: soc_tt_bgr/bgr_aux/bgr_aux.sym
+    props: {}
+    pins: {VREF: vref, VF: vf, IIN: ib_src, IOUT: ib_buf, EN: bias_en, VSS: VGND}
+  x_buf:
+    symbol: soc_tt_bgr/bgr_vbuf/bgr_vbuf.sym
+    props: {}
+    pins: {VDD: VDPWR, VIN: vf, IBIAS: ib_buf, OUT: 'ua[0]', VSS: VGND}
+  x_bias:
+    symbol: sky130_ana_ip/ana_ibias_bmr/ana_ibias_bmr.sym
+    props: {}
+    pins: {VDD: VDPWR, VSS: VGND, VBN: nc_x_bias_VBN, VBP: nc_x_bias_VBP, IOUT_N0: nc_x_bias_IOUT_N0, IOUT_N1: nc_x_bias_IOUT_N1,
+      IOUT_P0: ib_src, IOUT_P1: nc_x_bias_IOUT_P1}
+  x_glue:
+    symbol: soc_tt_bgr/tt_bgr_glue/tt_bgr_glue.sym
+    props: {}
+    pins: {'uo_out[7]': 'uo_out[7]', 'uo_out[6]': 'uo_out[6]', 'uo_out[5]': 'uo_out[5]', 'uo_out[4]': 'uo_out[4]', 'uo_out[3]': 'uo_out[3]',
+      'uo_out[2]': 'uo_out[2]', 'uo_out[1]': 'uo_out[1]', 'uo_out[0]': 'uo_out[0]', ena: ena, buf_off: 'ui_in[0]', bias_en: bias_en,
+      VPWR: VDPWR, VGND: VGND}
+  x_tie_uio_oe7:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net1, LO: 'uio_oe[7]'}
+  x_tie_uio_oe6:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net3, LO: 'uio_oe[6]'}
+  x_tie_uio_oe5:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net5, LO: 'uio_oe[5]'}
+  x_tie_uio_oe4:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net7, LO: 'uio_oe[4]'}
+  x_tie_uio_oe3:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net9, LO: 'uio_oe[3]'}
+  x_tie_uio_oe2:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net11, LO: 'uio_oe[2]'}
+  x_tie_uio_oe1:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net13, LO: 'uio_oe[1]'}
+  x_tie_uio_oe0:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net15, LO: 'uio_oe[0]'}
+  x_tie_uio_out7:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net17, LO: 'uio_out[7]'}
+  x_tie_uio_out6:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net19, LO: 'uio_out[6]'}
+  x_tie_uio_out5:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net21, LO: 'uio_out[5]'}
+  x_tie_uio_out4:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net23, LO: 'uio_out[4]'}
+  x_tie_uio_out3:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net25, LO: 'uio_out[3]'}
+  x_tie_uio_out2:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net27, LO: 'uio_out[2]'}
+  x_tie_uio_out1:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net29, LO: 'uio_out[1]'}
+  x_tie_uio_out0:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VDPWR, VPWR: VDPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net31, LO: 'uio_out[0]'}

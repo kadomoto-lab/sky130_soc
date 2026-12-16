@@ -1,0 +1,19 @@
+/* link.ld: written by kit/fw/build.py from kit/fw/link.ld.in. The @RAM_BYTES@-byte RAM at 0x0 holds code,
+ * read-only data, .bss and the stack (top of RAM). The management core loads the image through the Wishbone RAM
+ * window, so initialized .data is loaded with it, but a watchdog reset does not reload it: keep mutable globals
+ * zero-initialized (.bss, cleared by crt0 on every reset). */
+OUTPUT_ARCH(riscv)
+ENTRY(_start)
+MEMORY { RAM (rwx) : ORIGIN = 0x00000000, LENGTH = @RAM_BYTES@ }
+SECTIONS {
+  .text : { *(.text.init) *(.text*) } > RAM
+  .rodata : { *(.rodata*) *(.srodata*) } > RAM
+  .data : { *(.data*) *(.sdata*) } > RAM
+  . = ALIGN(4);
+  _bss_start = .;
+  .bss : { *(.bss*) *(.sbss*) *(COMMON) } > RAM
+  . = ALIGN(4);
+  _bss_end = .;
+  _stack_top = ORIGIN(RAM) + LENGTH(RAM);
+  ASSERT(_bss_end <= _stack_top - @STACK_MIN@, "program + bss leave less than @STACK_MIN@ B of stack")
+}

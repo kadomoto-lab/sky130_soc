@@ -1,0 +1,109 @@
+# Excerpt of sky130_ana_ip 0.3.0 ana_ldo.intent.yaml (kadomoto-lab/sky130_ip, Apache-2.0): a test fixture of
+# kit/tt/feasibility (a 3.3 V block that needs an external 1 nF capacitor).
+version: 1
+notes: "Linear regulator 3.3 V (VIN 3.0..3.6 V) -> 1.8 V, 0..10 mA, for VREF = ana_bgr (~1.15 V): VOUT = 11/7 x\
+  \ VREF\n(1.807 V at VREF 1.150 V; the divider was 3/2 for a 1.2 V reference before 2026-11-23, which gave 1.73..1.76\
+  \ V with the\nreal bandgap). Any VREF of 1.10..1.20 V works (VOUT = 1.571 VREF); VREF's untrimmed spread (ana_bgr:\
+  \ +-23 mV, 3 sigma)\ngives VOUT +-36 mV: trim the bandgap if VOUT must be within 1 %. All devices are 5 V (g5v0d10v5)\
+  \ because they see\nVIN. Needs IBIAS = 5 uA sourced INTO the IBIAS pin (an NMOS diode inside, ~1 V; ana_ibias_bmr\
+  \ IOUT_P0 from a 1.8 V\ndomain is fine; 3..9 uA works). VSENSE is the top of the internal feedback divider (11\
+  \ equal high_po units, ~40 kOhm\neach, tap at 7/11): connect it to VOUT (at the load for Kelvin sensing); it is\
+  \ a pin so the loop can be broken for a\nloop-gain test.\nTopology: PMOS-input error amplifier (5 uA tail, NMOS\
+  \ mirror load cascoded with gates on VREF) -> PMOS source follower\n(60 uA, 12 x 20/0.5) -> PMOS pass device (300\
+  \ x 20/0.5 um). Internal compensation: Miller MIM\n(62x62 um, ~7.7 pF) with a ~17 kOhm nulling resistor from VOUT\
+  \ to the\namplifier output, plus a 160 uA internal minimum load (bleed) that keeps the output pole high enough\
+  \ at\nno load; the bleed gate is AC-coupled to VOUT (CBL ~3 pF, RBL ~0.5 MOhm), so an overshoot raises the bleed\
+  \ for a few us.\nOUTPUT CAPACITOR: 1 nF nominal, ALLOWED 0.47..2.2 nF (MOS / MIM decoupling at VOUT, ESR < 1 Ohm;\
+  \ not in the cell).\nBelow ~0.4 nF the gain margin at 10 mA vanishes (100 pF oscillates), above ~3 nF the no-load\
+  \ phase margin drops\nunder 45 deg (10 nF: ~25 deg). Specs s4c / s4d check both ends.\nPROTECTION / SEQUENCING\
+  \ (added 2026-11-23):\n- Bias-OK detector in the VIN domain: MNOK (a copy of the IBIAS diode) pulls nok low against\
+  \ RPU (~2 MOhm, ~1.6 uA).\n  Without IBIAS (1.8 V domain off, late or lost while VIN is up) en = 0: MPU holds\
+  \ the pass gate at VIN, MPE holds the\n  amplifier output high, MNSR empties the soft-start capacitor. The unbiased\
+  \ LDO then sources < 0.1 uA into VOUT up to\n  125 C (it used to source 15..91 mA at 125 C and pushed VOUT to\
+  \ 2.2..3.1 V).\n- Soft start: MPSS (~1.2 uA) charges CSS (~10 pF MIM); M2S is a second reference input of the\n\
+  \  amplifier, so the loop follows min(VREF, ss): VOUT ramps in ~10 us after VIN and IBIAS are present. VIN steps\
+  \ / ramps\n  of 100 ns..10 us with the bias already up no longer overshoot (VOUT <= 1.88 V; it was 2.3..3.3 V),\
+  \ and the VREF\n  start-up overshoot of ana_bgr does not reach VOUT. Any order of VIN and the 1.8 V domain is\
+  \ safe.\n- Current limit: replica MPS (1/6000 of the pass device) against 2 x IBIAS (MNR); above it\n  MNL / MPL1\
+  \ / MPL2 pull the amplifier output up. VOUT is 1 % low at 29..48 mA, the short-circuit current is\n  42..62 mA\
+  \ (VIN 3.6 V; it was 0.23..0.50 A). The limit scales with IBIAS.\nQuiescent current ~242 uA at IBIAS 5 uA (bleed,\
+  \ follower, EA, bias, divider\n~4 uA, detector / soft start); everything but the divider scales with IBIAS (~48\
+  \ x IBIAS: ~0.5 mA with the 11 uA that\nana_ibias_bmr IOUT_P0 gives at 125 C).\nKNOWN LIMITS: load edges: the\
+  \ specs use 1 us edges (0 <-> 10 mA from no load: VOUT <= 1.97 V); with 100 ns edges at\n1 nF the undershoot is\
+  \ up to ~0.32 V and VOUT peaks up to ~2.02 V for < 0.2 us (ss 125 C): keep load edges >= ~1 us.\nPSRR: ~45 dB\
+  \ up to 1 kHz, ~32 dB at 10 kHz, ~12..16 dB at 100 kHz, ~3 dB at 1 MHz; at 10 mA the supply gain peaks at\n~+1.4\
+  \ dB near 10 MHz (filter VIN for sensitive loads). Dropout ~0.2 V at tt 10 mA, up to ~1.1 V at ss -40 C, so\n\
+  VIN >= 3.0 V is needed for 10 mA at ss / cold. No enable pin (the LDO is off while IBIAS is absent). IBIAS (and\n\
+  VREF) must come from a domain that does not depend on VOUT: bootstrapping ana_bgr / ana_ibias_bmr from VOUT does\n\
+  not start any more (it only ever started through the unbiased pass device).\nSimulation: the testbenches carry\
+  \ a .nodeset on VOUT / fb; a bare .op of an LDO with xhigh_po dividers could converge to a\nnonphysical point\
+  \ (the divider is high_po now, which has no voltage coefficient in the model).\n"
+ports:
+  VIN:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  VREF:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  VSENSE:
+    kind: signal_in
+    side: E
+  VOUT:
+    kind: signal_out
+    side: E
+supplies:
+  VIN: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: VOUT 1.78..1.82 V at 1 mA, VIN 3.3 V, VREF 1.15 V (tt/ss/ff, -40..125 C)
+  spec:
+    measure: v1m
+    testbench: tb_ana_ldo
+    min: 1.78
+    max: 1.82
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: ci1
+  kind: constraint
+  strength: must
+  text: Load capacitance 0.47..2.2 nF on VOUT (stability only verified in that range); connect VSENSE to VOUT at
+    the load.
+  rule:
+    type: integration
+    ports:
+    - VOUT
+    - VSENSE
+  reason: ana_ldo s4-s4d (phase margin over 45 deg, gain margin over 8 dB at the range ends).
+  source:
+    by: agent:integration
+  uid: a91501068d14
+- id: ci2
+  kind: constraint
+  strength: must
+  text: IBIAS 3..9 uA (5 uA nominal, e.g. one ana_ibias_bmr output); VREF from ana_bgr (1.15 V). Without bias the
+    output stays off (< 0.1 V).
+  rule:
+    type: integration
+    ports:
+    - IBIAS
+    - VREF
+  reason: ana_ldo s8/s12/s13 and the stand-in fit.
+  source:
+    by: agent:integration
+  uid: 56972af4ad74

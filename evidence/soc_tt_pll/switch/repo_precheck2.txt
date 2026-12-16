@@ -1,0 +1,7 @@
+tapeout/tt_um_kadomoto_pll: from tapeout/tt-sky130-analog/tt_um_kadomoto_pll-20261214-190338 + ttsky-analog-template d774a89a9a5f + libs/soc_tt_pll/info.md + layout png + libs/soc_tt_pll/repo.md
+repo rc=0
+Time spent: 99% 2x read_verilog (0 sec), 0% 0x id_gc (0 sec)
+INFO: Precheck passed for ~/tapeout-deps/precheck-ws/tt_um_kadomoto_pll.373424/tt_submission/tt_um_kadomoto_pll.gds! 🎉
+Documentation check passed successfully.
+precheck exit 0
+precheck rc=0

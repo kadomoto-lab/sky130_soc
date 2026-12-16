@@ -1,0 +1,8 @@
+version: 1
+notes: 'Stand-in of tt_pll_glue for transistor-level tile testbenches (XSPICE digital models: same pins in the same order).
+  Models the /8 and /64 dividers (ripple: same frequencies), the run synchroniser, the REF gate and the FB gate with fb_en
+  on the falling clk edge (the paired-edge stop), the divider enable and reset release in the dclk domain, the flush (six
+  REF cycles after the loop opens or the reset releases, one REF and one FB edge together through the OR2s, with the RTL''s
+  counter), the div clamp to 2..4, tap_en_n, a 10 fF load on the vco input (the hardened glue''s pin capacitance), ties
+  and pass-throughs. Not modelled: the lock detector (uo_out[3] = 0), checked in tb_tt_pll_glue. The bridges switch at 0.7
+  / 1.1 V and drive 0 / 1.8 V with 100 ps edges.'

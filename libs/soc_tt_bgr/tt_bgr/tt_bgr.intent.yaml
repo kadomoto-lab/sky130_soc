@@ -1,0 +1,307 @@
+version: 1
+notes: 'tt_um_kadomoto_bgr: bgr_core (sky130_ana_ip ana_bgr with its schematic''s Miller cap turned to match its
+  layout; 1.15 V bandgap, ~100 kOhm output resistance) -> bgr_aux''s RC filter (200 kOhm / 2.1 pF) -> ana_vbuf (unity
+  follower, 10 uA bias from ana_ibias_bmr IOUT_P0 through bgr_aux''s switch) -> ua[0]. The glue gates ui_in[0] (buf_off)
+  with ena; bias_en = ena & !buf_off turns the buffer bias on; ana_bgr and ana_ibias_bmr have no enable and stay
+  on. Limits follow the package: VOUT 1.12 .. 1.18 V (ana_bgr s1 / s7; the buffer''s systematic offset is 1-2 mV),
+  tempco < 60 ppm/C (ana_bgr s2), line regulation < 5 mV/V (12 mV/V at 125 C; ana_bgr s3), supply current < 300
+  uA (the sum of the three cells'' maxima: ana_bgr s8 25 uA, ana_vbuf s8 200 uA incl. its bias, ana_ibias_bmr 70
+  uA), with ena low < 95 uA (ana_bgr + ana_ibias_bmr maxima: the buffer is off). Benches: ua[0] is an output, so
+  the TT pin model''s ''source'' is a 1 MOhm meter to ground (tile.yaml sim.pin_model r_src), behind the 4.5 pF
+  pad and the 500 Ohm mux; VOUT is read at the pad. Corners: tt / ss / ff x -40 / 27 / 125 C (ana_bgr''s specs have
+  no sf / fs). Resistor and BJT spread are not in these corners (ana_bgr README); mismatch spread of VREF is +-23
+  mV (3 sigma, untrimmed) and not part of these limits.'
+ports:
+  clk:
+    kind: clock
+    side: N
+  rst_n:
+    kind: signal_in
+    side: N
+  ena:
+    kind: signal_in
+    side: N
+  ui_in[0]:
+    kind: signal_in
+    side: N
+  uo_out[0]:
+    kind: signal_out
+    side: N
+  uo_out[1]:
+    kind: signal_out
+    side: N
+  uo_out[2]:
+    kind: signal_out
+    side: N
+  uo_out[3]:
+    kind: signal_out
+    side: N
+  uo_out[4]:
+    kind: signal_out
+    side: N
+  uo_out[5]:
+    kind: signal_out
+    side: N
+  uo_out[6]:
+    kind: signal_out
+    side: N
+  uo_out[7]:
+    kind: signal_out
+    side: N
+  uio_out[0]:
+    kind: signal_out
+    side: N
+  uio_out[1]:
+    kind: signal_out
+    side: N
+  uio_out[2]:
+    kind: signal_out
+    side: N
+  uio_out[3]:
+    kind: signal_out
+    side: N
+  uio_out[4]:
+    kind: signal_out
+    side: N
+  uio_out[5]:
+    kind: signal_out
+    side: N
+  uio_out[6]:
+    kind: signal_out
+    side: N
+  uio_out[7]:
+    kind: signal_out
+    side: N
+  uio_oe[0]:
+    kind: signal_out
+    side: N
+  uio_oe[1]:
+    kind: signal_out
+    side: N
+  uio_oe[2]:
+    kind: signal_out
+    side: N
+  uio_oe[3]:
+    kind: signal_out
+    side: N
+  uio_oe[4]:
+    kind: signal_out
+    side: N
+  uio_oe[5]:
+    kind: signal_out
+    side: N
+  uio_oe[6]:
+    kind: signal_out
+    side: N
+  uio_oe[7]:
+    kind: signal_out
+    side: N
+  ua[0]:
+    kind: analog
+    side: S
+  VDPWR:
+    kind: supply
+    side: E
+  VGND:
+    kind: ground
+    side: E
+supplies:
+  VDPWR: supply
+  VGND: ground
+items:
+- id: s_kit_idd
+  kind: spec
+  text: 'VDPWR current while running, at most 300 uA (sum of the package maxima: ana_bgr 25, ana_vbuf 200 incl.
+    bias, ana_ibias_bmr 70 uA)'
+  spec:
+    measure: idd
+    testbench: tb_tt_bgr_kit_supply
+    max: 0.0003
+    corners: &id001
+    - tt
+    - ss
+    - ff
+    temps: &id002
+    - -40
+    - 27
+    - 125
+- id: s_kit_idd_off
+  kind: spec
+  text: 'VDPWR current with ena low, at most 95 uA (ana_bgr 25 + ana_ibias_bmr 70 uA maxima: the buffer''s bias
+    is switched off)'
+  spec:
+    measure: idd_off
+    testbench: tb_tt_bgr_kit_ena
+    max: 9.5e-05
+    corners: *id001
+    temps: *id002
+- id: s_kit_ua0
+  kind: spec
+  text: 'ua[0] (vout) is an output: the kit bench''s ''source'' is the 0 V end of the 1 MOhm meter, so ua0_drop
+    (source - tile pin) is minus the voltage at the tile pin; |ua0_drop| 1.12 .. 1.18 V checks the level at the
+    tile pin in the kit''s bench. The drop across TT''s 500 Ohm mux itself is s11.'
+  spec:
+    measure: abs(ua0_drop)
+    testbench: tb_tt_bgr_kit_pins
+    max: 1.18
+    corners: *id001
+    temps: *id002
+    min: 1.12
+- id: s1
+  kind: spec
+  text: VOUT at the ua[0] pad (1 MOhm meter), settled, 1.12 .. 1.18 V (ana_bgr s1 / s7 window)
+  spec:
+    measure: vout
+    testbench: tb_tt_bgr_vout
+    min: 1.12
+    max: 1.18
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s2
+  kind: spec
+  text: Temperature coefficient of VOUT at the pad (box, -40 .. 125 C) under 60 ppm/C (ana_bgr s2)
+  spec:
+    measure: (vmax-vmin)/v27/165*1e6
+    testbench: tb_tt_bgr_tc
+    max: 60
+    corners:
+    - tt
+    - ss
+    - ff
+- id: s3
+  kind: spec
+  text: Line regulation of VOUT, VDPWR 1.6 .. 2.0 V, under 5 mV/V (-40 / 27 C) and 12 mV/V at 125 C (ana_bgr s3)
+  spec:
+    measure: abs(v20-v16)/0.4*1000
+    testbench: tb_tt_bgr_line
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 12
+- id: s4
+  kind: spec
+  text: 'Start-up from a 10 us VDPWR ramp: VOUT 1.12 .. 1.18 V at 60 us (ana_bgr s6 / s7)'
+  spec:
+    measure: v60
+    testbench: tb_tt_bgr_start
+    min: 1.12
+    max: 1.18
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s5
+  kind: spec
+  text: 'Enable: buf_on (uo_out[0]) high while ena = 1 and buf_off = 0'
+  spec:
+    measure: on1
+    testbench: tb_tt_bgr_en
+    min: 1.6
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s6
+  kind: spec
+  text: 'Disable: buf_off = 1 turns buf_on low'
+  spec:
+    measure: on_off
+    testbench: tb_tt_bgr_en
+    max: 0.2
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s7
+  kind: spec
+  text: 'Disable: ena low turns buf_on low'
+  spec:
+    measure: on_ena
+    testbench: tb_tt_bgr_en
+    max: 0.2
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s8
+  kind: spec
+  text: 'Disable: VDPWR current with buf_off = 1 under 95 uA (buffer bias off)'
+  spec:
+    measure: idd_off
+    testbench: tb_tt_bgr_en
+    max: 9.5e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: c9
+  kind: context
+  text: 'Disabled, ua[0] is not released: ana_vbuf with its bias cut (or IBIAS shorted to VSS) still holds the pin
+    near the reference (tb_tt_bgr_en v_off 1.28 .. 1.34 V 20 us after buf_off, a 1 GOhm-leak op bench 1.14 V; scratch
+    v3s_bgr runs 2026-12-15), and a pull-down on ua[0] fights its pMOS (about 1100 uA at ff -40 C). Releasing the
+    pin needs a supply switch for ana_vbuf; this tile only cuts the buffer''s current (s8) and reports the state
+    on uo_out (s5 .. s7).'
+- id: s10
+  kind: spec
+  text: 'Re-enable: VOUT back in 1.12 .. 1.18 V within 15 us of buf_off falling'
+  spec:
+    measure: v_re
+    testbench: tb_tt_bgr_en
+    min: 1.12
+    max: 1.18
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+- id: s11
+  kind: spec
+  text: 'Drop across TT''s analog mux (tile pin - pad) with a 1 MOhm meter under 2 mV (~0.6 mV expected: 1.15 uA
+    x 500 Ohm)'
+  spec:
+    measure: abs(vpin-vout)
+    testbench: tb_tt_bgr_vout
+    max: 0.002
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125

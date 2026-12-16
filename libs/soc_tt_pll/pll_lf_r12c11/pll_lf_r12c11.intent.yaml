@@ -1,0 +1,5 @@
+version: 1
+notes: 'Process-spread stand-in of pll_lf: R1 / R3 x 1.2 (resistor lengths scaled with the head resistance kept), every
+  C x 1.1 (nMOS W and MIM sides scaled), the same pins. The PDK''s MOSFET corners do not move the poly sheet resistance
+  or the MIM capacitance (the nMOS gate C only by ~6 %); R +-20 % / C +-10 % are the design''s assumed spread (review finding
+  4). Used by pll_lf s6..s13 and the tile''s spread specs.'

@@ -1,0 +1,24 @@
+# pads.yaml: the Caravel user-pad map of cf_rv32_mcu, the one table for every pad copy.
+# kit/caravel/pads.py generates from it user_defines.v, the loader's pad set-up (cf_mcu_pads.h), the testbench
+# board (tb pad model) and the datasheet pin table; kit/caravel/check_pads.py checks cf_mcu_iomux.sv, IO_IN_USED in
+# cf_mcu_core.sv and the io wiring of user_project_wrapper.v against it. Format: kit/caravel/pads.py.
+design: cf_rv32_mcu
+prefix: cf_mcu
+pads:
+  "0..4": caravel                                         # JTAG, housekeeping SPI: fixed by Caravel
+  5: {mode: MGMT_STD_INPUT_NOPULL, note: management UART rx}
+  6: {mode: MGMT_STD_OUTPUT, note: management UART tx}
+  7: {mode: MGMT_STD_INPUT_NOPULL, note: management IRQ}
+  8: {sig: uart_txd, mode: USER_STD_OUTPUT}
+  9: {sig: uart_rxd, mode: USER_STD_INPUT_NOPULL, board: pull-up}           # the UART idles high
+  10: {sig: spi_sclk, mode: USER_STD_OUTPUT}
+  11: {sig: spi_mosi, mode: USER_STD_OUTPUT}
+  12: {sig: spi_miso, mode: USER_STD_INPUT_NOPULL, board: either}           # when no SPI device drives it
+  "13..14": {sig: "spi_cs_n[{i-13}]", mode: USER_STD_OUTPUT}
+  15: {sig: i2c_scl, mode: USER_STD_BIDIRECTIONAL, open_drain: true, board: pull-up,
+       note: "open drain, board pull-up"}
+  16: {sig: i2c_sda, mode: USER_STD_BIDIRECTIONAL, open_drain: true, board: pull-up}
+  "17..20": {sig: "pwm[{i-17}]", mode: USER_STD_OUTPUT}
+  "21..28": {sig: "gpio[{i-21}]", mode: USER_STD_BIDIRECTIONAL}
+  "29..36": {sig: "gpio[{i-21}]", mode: USER_STD_BIDIRECTIONAL, tb: "loop {i-8}"}   # tb board: gpio[15:8] <- gpio[7:0]
+  37: {sig: ext_irq, mode: USER_STD_INPUT_NOPULL, board: pull-down}

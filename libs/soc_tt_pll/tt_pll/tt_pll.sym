@@ -1,0 +1,118 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -70 -260 70 -260 {}
+L 4 70 -260 70 260 {}
+L 4 70 260 -70 260 {}
+L 4 -70 260 -70 -260 {}
+L 4 -70 -70 -90 -70 {undine_pin=clk}
+L 4 -70 -50 -90 -50 {undine_pin=rst_n}
+L 4 -70 -30 -90 -30 {undine_pin=ena}
+L 4 -70 -10 -90 -10 {undine_pin=ui_in[0]}
+L 4 -70 10 -90 10 {undine_pin=ui_in[1]}
+L 4 -70 30 -90 30 {undine_pin=ui_in[2]}
+L 4 -70 50 -90 50 {undine_pin=ui_in[3]}
+L 4 -70 70 -90 70 {undine_pin=ui_in[4]}
+L 4 70 -240 90 -240 {undine_pin=uo_out[0]}
+L 4 70 -220 90 -220 {undine_pin=uo_out[1]}
+L 4 70 -200 90 -200 {undine_pin=uo_out[2]}
+L 4 70 -180 90 -180 {undine_pin=uo_out[3]}
+L 4 70 -160 90 -160 {undine_pin=uo_out[4]}
+L 4 70 -140 90 -140 {undine_pin=uo_out[5]}
+L 4 70 -120 90 -120 {undine_pin=uo_out[6]}
+L 4 70 -100 90 -100 {undine_pin=uo_out[7]}
+L 4 70 -80 90 -80 {undine_pin=uio_out[0]}
+L 4 70 -60 90 -60 {undine_pin=uio_out[1]}
+L 4 70 -40 90 -40 {undine_pin=uio_out[2]}
+L 4 70 -20 90 -20 {undine_pin=uio_out[3]}
+L 4 70 0 90 0 {undine_pin=uio_out[4]}
+L 4 70 20 90 20 {undine_pin=uio_out[5]}
+L 4 70 40 90 40 {undine_pin=uio_out[6]}
+L 4 70 60 90 60 {undine_pin=uio_out[7]}
+L 4 70 80 90 80 {undine_pin=uio_oe[0]}
+L 4 70 100 90 100 {undine_pin=uio_oe[1]}
+L 4 70 120 90 120 {undine_pin=uio_oe[2]}
+L 4 70 140 90 140 {undine_pin=uio_oe[3]}
+L 4 70 160 90 160 {undine_pin=uio_oe[4]}
+L 4 70 180 90 180 {undine_pin=uio_oe[5]}
+L 4 70 200 90 200 {undine_pin=uio_oe[6]}
+L 4 70 220 90 220 {undine_pin=uio_oe[7]}
+L 4 70 240 90 240 {undine_pin=ua[0]}
+L 4 0 -260 0 -280 {undine_pin=VDPWR}
+L 4 0 260 0 280 {undine_pin=VGND}
+B 5 -92.5 -72.5 -87.5 -67.5 {name=clk dir=in}
+B 5 -92.5 -52.5 -87.5 -47.5 {name=rst_n dir=in}
+B 5 -92.5 -32.5 -87.5 -27.5 {name=ena dir=in}
+B 5 -92.5 -12.5 -87.5 -7.5 {name=ui_in[0] dir=in}
+B 5 -92.5 7.5 -87.5 12.5 {name=ui_in[1] dir=in}
+B 5 -92.5 27.5 -87.5 32.5 {name=ui_in[2] dir=in}
+B 5 -92.5 47.5 -87.5 52.5 {name=ui_in[3] dir=in}
+B 5 -92.5 67.5 -87.5 72.5 {name=ui_in[4] dir=in}
+B 5 87.5 -242.5 92.5 -237.5 {name=uo_out[0] dir=out}
+B 5 87.5 -222.5 92.5 -217.5 {name=uo_out[1] dir=out}
+B 5 87.5 -202.5 92.5 -197.5 {name=uo_out[2] dir=out}
+B 5 87.5 -182.5 92.5 -177.5 {name=uo_out[3] dir=out}
+B 5 87.5 -162.5 92.5 -157.5 {name=uo_out[4] dir=out}
+B 5 87.5 -142.5 92.5 -137.5 {name=uo_out[5] dir=out}
+B 5 87.5 -122.5 92.5 -117.5 {name=uo_out[6] dir=out}
+B 5 87.5 -102.5 92.5 -97.5 {name=uo_out[7] dir=out}
+B 5 87.5 -82.5 92.5 -77.5 {name=uio_out[0] dir=out}
+B 5 87.5 -62.5 92.5 -57.5 {name=uio_out[1] dir=out}
+B 5 87.5 -42.5 92.5 -37.5 {name=uio_out[2] dir=out}
+B 5 87.5 -22.5 92.5 -17.5 {name=uio_out[3] dir=out}
+B 5 87.5 -2.5 92.5 2.5 {name=uio_out[4] dir=out}
+B 5 87.5 17.5 92.5 22.5 {name=uio_out[5] dir=out}
+B 5 87.5 37.5 92.5 42.5 {name=uio_out[6] dir=out}
+B 5 87.5 57.5 92.5 62.5 {name=uio_out[7] dir=out}
+B 5 87.5 77.5 92.5 82.5 {name=uio_oe[0] dir=out}
+B 5 87.5 97.5 92.5 102.5 {name=uio_oe[1] dir=out}
+B 5 87.5 117.5 92.5 122.5 {name=uio_oe[2] dir=out}
+B 5 87.5 137.5 92.5 142.5 {name=uio_oe[3] dir=out}
+B 5 87.5 157.5 92.5 162.5 {name=uio_oe[4] dir=out}
+B 5 87.5 177.5 92.5 182.5 {name=uio_oe[5] dir=out}
+B 5 87.5 197.5 92.5 202.5 {name=uio_oe[6] dir=out}
+B 5 87.5 217.5 92.5 222.5 {name=uio_oe[7] dir=out}
+B 5 87.5 237.5 92.5 242.5 {name=ua[0] dir=inout}
+B 5 -2.5 -282.5 2.5 -277.5 {name=VDPWR dir=inout}
+B 5 -2.5 277.5 2.5 282.5 {name=VGND dir=inout}
+T {@symname} -70 -306 0 0 0.3 0.3 {}
+T {@name} -70 286 0 0 0.2 0.2 {}
+T {clk} -65 -76 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -65 -56 0 0 0.2 0.2 {undine_pin=rst_n}
+T {ena} -65 -36 0 0 0.2 0.2 {undine_pin=ena}
+T {ui_in[0]} -65 -16 0 0 0.2 0.2 {undine_pin=ui_in[0]}
+T {ui_in[1]} -65 4 0 0 0.2 0.2 {undine_pin=ui_in[1]}
+T {ui_in[2]} -65 24 0 0 0.2 0.2 {undine_pin=ui_in[2]}
+T {ui_in[3]} -65 44 0 0 0.2 0.2 {undine_pin=ui_in[3]}
+T {ui_in[4]} -65 64 0 0 0.2 0.2 {undine_pin=ui_in[4]}
+T {uo_out[0]} 65 -246 0 1 0.2 0.2 {undine_pin=uo_out[0]}
+T {uo_out[1]} 65 -226 0 1 0.2 0.2 {undine_pin=uo_out[1]}
+T {uo_out[2]} 65 -206 0 1 0.2 0.2 {undine_pin=uo_out[2]}
+T {uo_out[3]} 65 -186 0 1 0.2 0.2 {undine_pin=uo_out[3]}
+T {uo_out[4]} 65 -166 0 1 0.2 0.2 {undine_pin=uo_out[4]}
+T {uo_out[5]} 65 -146 0 1 0.2 0.2 {undine_pin=uo_out[5]}
+T {uo_out[6]} 65 -126 0 1 0.2 0.2 {undine_pin=uo_out[6]}
+T {uo_out[7]} 65 -106 0 1 0.2 0.2 {undine_pin=uo_out[7]}
+T {uio_out[0]} 65 -86 0 1 0.2 0.2 {undine_pin=uio_out[0]}
+T {uio_out[1]} 65 -66 0 1 0.2 0.2 {undine_pin=uio_out[1]}
+T {uio_out[2]} 65 -46 0 1 0.2 0.2 {undine_pin=uio_out[2]}
+T {uio_out[3]} 65 -26 0 1 0.2 0.2 {undine_pin=uio_out[3]}
+T {uio_out[4]} 65 -6 0 1 0.2 0.2 {undine_pin=uio_out[4]}
+T {uio_out[5]} 65 14 0 1 0.2 0.2 {undine_pin=uio_out[5]}
+T {uio_out[6]} 65 34 0 1 0.2 0.2 {undine_pin=uio_out[6]}
+T {uio_out[7]} 65 54 0 1 0.2 0.2 {undine_pin=uio_out[7]}
+T {uio_oe[0]} 65 74 0 1 0.2 0.2 {undine_pin=uio_oe[0]}
+T {uio_oe[1]} 65 94 0 1 0.2 0.2 {undine_pin=uio_oe[1]}
+T {uio_oe[2]} 65 114 0 1 0.2 0.2 {undine_pin=uio_oe[2]}
+T {uio_oe[3]} 65 134 0 1 0.2 0.2 {undine_pin=uio_oe[3]}
+T {uio_oe[4]} 65 154 0 1 0.2 0.2 {undine_pin=uio_oe[4]}
+T {uio_oe[5]} 65 174 0 1 0.2 0.2 {undine_pin=uio_oe[5]}
+T {uio_oe[6]} 65 194 0 1 0.2 0.2 {undine_pin=uio_oe[6]}
+T {uio_oe[7]} 65 214 0 1 0.2 0.2 {undine_pin=uio_oe[7]}
+T {ua[0]} 65 234 0 1 0.2 0.2 {undine_pin=ua[0]}
+T {VDPWR} 6 -255 1 0 0.2 0.2 {undine_pin=VDPWR}
+T {VGND} -6 255 3 0 0.2 0.2 {undine_pin=VGND}

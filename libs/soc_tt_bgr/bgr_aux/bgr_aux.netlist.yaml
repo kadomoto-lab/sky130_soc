@@ -1,0 +1,25 @@
+version: 1
+ports:
+- {name: VREF, type: ipin}
+- {name: VF, type: opin}
+- {name: IIN, type: ipin}
+- {name: IOUT, type: opin}
+- {name: EN, type: ipin}
+- {name: VSS, type: iopin}
+instances:
+  XR1:
+    symbol: sky130_fd_pr/res_xhigh_po_0p35.sym
+    props: {L: '35', model: res_xhigh_po_0p35, mult: '1', spiceprefix: X}
+    pins: {M: VF, P: VREF, B: VSS}
+  XMC:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '4', W: '6.4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '10', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: VSS, G: VF, S: VSS, B: VSS}
+  XMS:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '2', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: IIN, G: EN, S: IOUT, B: VSS}

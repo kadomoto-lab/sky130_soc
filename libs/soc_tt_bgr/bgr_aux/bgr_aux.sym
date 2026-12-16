@@ -1,0 +1,31 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -40 -40 40 -40 {}
+L 4 40 -40 40 40 {}
+L 4 40 40 -40 40 {}
+L 4 -40 40 -40 -40 {}
+L 4 0 -40 0 -60 {undine_pin=VREF}
+L 4 40 -10 60 -10 {undine_pin=VF}
+L 4 -40 -10 -60 -10 {undine_pin=IIN}
+L 4 40 10 60 10 {undine_pin=IOUT}
+L 4 -40 10 -60 10 {undine_pin=EN}
+L 4 0 40 0 60 {undine_pin=VSS}
+B 5 -2.5 -62.5 2.5 -57.5 {name=VREF dir=in}
+B 5 57.5 -12.5 62.5 -7.5 {name=VF dir=out}
+B 5 -62.5 -12.5 -57.5 -7.5 {name=IIN dir=in}
+B 5 57.5 7.5 62.5 12.5 {name=IOUT dir=out}
+B 5 -62.5 7.5 -57.5 12.5 {name=EN dir=in}
+B 5 -2.5 57.5 2.5 62.5 {name=VSS dir=inout}
+T {@symname} -40 -86 0 0 0.3 0.3 {}
+T {@name} -40 66 0 0 0.2 0.2 {}
+T {VREF} 6 -35 1 0 0.2 0.2 {undine_pin=VREF}
+T {VF} 35 -16 0 1 0.2 0.2 {undine_pin=VF}
+T {IIN} -35 -16 0 0 0.2 0.2 {undine_pin=IIN}
+T {IOUT} 35 4 0 1 0.2 0.2 {undine_pin=IOUT}
+T {EN} -35 4 0 0 0.2 0.2 {undine_pin=EN}
+T {VSS} -6 35 3 0 0.2 0.2 {undine_pin=VSS}

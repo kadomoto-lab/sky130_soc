@@ -1,0 +1,48 @@
+version: 1
+ports:
+- {name: REF, type: ipin}
+- {name: FB, type: ipin}
+- {name: TAP_EN, type: ipin}
+- {name: TAP_EN_N, type: ipin}
+- {name: VCO, type: opin}
+- {name: UA, type: iopin}
+- {name: VDD, type: iopin}
+- {name: VSS, type: iopin}
+instances:
+  xbmr:
+    symbol: sky130_ana_ip/ana_ibias_bmr/ana_ibias_bmr.sym
+    props: {}
+    pins: {VDD: VDD, VSS: VSS, VBN: nc_xbmr_VBN, VBP: nc_xbmr_VBP, IOUT_N0: nc_xbmr_IOUT_N0, IOUT_N1: nc_xbmr_IOUT_N1, IOUT_P0: ibias,
+      IOUT_P1: nc_xbmr_IOUT_P1}
+  xpfd:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: REF, FB: FB, UP: up, DN: dn, VSS: VSS}
+  xcp:
+    symbol: soc_tt_pll/pll_cp/pll_cp.sym
+    props: {}
+    pins: {VDD: VDD, UP: up, DN: dn, IBIAS: ibias, OUT: vcp, VSS: VSS}
+  xlf:
+    symbol: soc_tt_pll/pll_lf/pll_lf.sym
+    props: {}
+    pins: {VCP: vcp, VCTRL: vctrl, VZ: vz, VSS: VSS}
+  xvco:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: vctrl, OUT: VCO, VSS: VSS}
+  xtap1:
+    symbol: sky130_ana_ip/ana_tgate/ana_tgate.sym
+    props: {}
+    pins: {VDD: VDD, A: mid, EN: TAP_EN, B: vz, VSS: VSS}
+  xtap2:
+    symbol: sky130_ana_ip/ana_tgate/ana_tgate.sym
+    props: {}
+    pins: {VDD: VDD, A: UA, EN: TAP_EN, B: mid, VSS: VSS}
+  xtap3:
+    symbol: sky130_ana_ip/ana_tgate/ana_tgate.sym
+    props: {}
+    pins: {VDD: VDD, A: VSS, EN: TAP_EN_N, B: mid, VSS: VSS}
+  xdcap:
+    symbol: soc_tt_pll/pll_decap/pll_decap.sym
+    props: {}
+    pins: {VDD: VDD, VSS: VSS}

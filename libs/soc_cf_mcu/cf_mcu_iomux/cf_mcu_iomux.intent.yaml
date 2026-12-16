@@ -1,0 +1,75 @@
+version: 1
+notes: 'cf_mcu_iomux: the fixed pin map of cf_rv32_mcu on the Caravel mprj_io pads (combinational; io_oeb active low).
+
+  io[0..7] management (out 0, oeb 1); io[8] uart_txd; io[9] uart_rxd; io[10] spi_sclk; io[11] spi_mosi;
+
+  io[12] spi_miso; io[13] spi_cs_n[0]; io[14] spi_cs_n[1]; io[15] i2c_scl, io[16] i2c_sda (open drain: out 0,
+
+  oeb = ~oe); io[17..20] pwm[0..3]; io[21..36] gpio[0..15] (oeb = ~gpio_oe); io[37] ext_irq. user_defines.v
+
+  must give io[8..37] the matching user modes (caravel_dv/user_defines.v, generated from pads.yaml by kit/caravel/pads.py).
+
+  '
+ports:
+  uart_txd:
+    kind: signal_in
+    side: W
+  uart_rxd:
+    kind: signal_out
+    side: W
+  spi_sclk:
+    kind: signal_in
+    side: W
+  spi_mosi:
+    kind: signal_in
+    side: W
+  spi_miso:
+    kind: signal_out
+    side: W
+  spi_cs_n:
+    kind: signal_in
+    side: W
+  i2c_scl_oe:
+    kind: signal_in
+    side: W
+  i2c_sda_oe:
+    kind: signal_in
+    side: W
+  i2c_scl_i:
+    kind: signal_out
+    side: W
+  i2c_sda_i:
+    kind: signal_out
+    side: W
+  pwm:
+    kind: signal_in
+    side: W
+  gpio_out:
+    kind: signal_in
+    side: W
+  gpio_oe:
+    kind: signal_in
+    side: W
+  gpio_in:
+    kind: signal_out
+    side: W
+  ext_irq:
+    kind: signal_out
+    side: W
+  io_in:
+    kind: signal_in
+    side: E
+  io_out:
+    kind: signal_out
+    side: E
+  io_oeb:
+    kind: signal_out
+    side: E
+items:
+- id: g1
+  kind: goal
+  text: The pin map of the notes; checked bit by bit in tb_cf_mcu_iomux (walking 1 / 0 over every input, open drain I2C),
+    and through the pads in tb_cf_mcu_soc (io_oeb of the used pads, UART on io[8], PWM0 on io[17], GPIO loopback io[21..28]
+    -> io[29..36], done marker) and tb_cf_mcu_periph (SPI io[10..14], I2C io[15..16])
+  source:
+    by: agent:soc_cf_mcu

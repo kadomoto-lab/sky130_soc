@@ -1,0 +1,52 @@
+version: 1
+notes: |
+  cf_mcu_wb: the management-core side of cf_mcu_core. Wishbone slave (classic, one wait state, two for a RAM
+  window access the RAM takes; every access acknowledged) at 0x3000_0000: RAM window +0x000-0x3FF (cf_mcu_ram
+  words, only while the CPU is held in reset; otherwise read 0, write dropped, STATUS.RAM_BUSY; the access is
+  registered before it drives wb_ram_*, so no wbs_*_i input reaches the RAM combinationally), +0x400-0xFFF
+  unmapped (no alias), CTRL +0x1000 [0] RUN, STATUS +0x1004 [0] CPU_RUNNING
+  [1] WDT_SEEN [2] OUT_VALID [3] IN_PENDING [4] RAM_BUSY (W1C 1, 2, 4), MBOX_OUT +0x1008, MBOX_IN +0x100C,
+  ID +0x1010. CPU side (SYS, valid/ready, one wait state): MBOX_OUT +0x0 (write raises OUT_VALID), MBOX_IN +0x4,
+  STATUS +0x8 (W1C bit 1), ID +0xC. user_irq = {0, WDT_SEEN, OUT_VALID}; mbox_irq = IN_PENDING.
+  An MBOX_IN write sets IN_PENDING only with at least one byte select. wbs_dat_o is 0 outside the ack cycle. A
+  set wins over a same-cycle W1C. Test: tb_cf_mcu_wb.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  wbs_stb_i: {kind: signal_in, side: S}
+  wbs_cyc_i: {kind: signal_in, side: S}
+  wbs_we_i: {kind: signal_in, side: S}
+  wbs_sel_i: {kind: signal_in, side: S}
+  wbs_adr_i: {kind: signal_in, side: S}
+  wbs_dat_i: {kind: signal_in, side: S}
+  wbs_ack_o: {kind: signal_out, side: S}
+  wbs_dat_o: {kind: signal_out, side: S}
+  cpu_run: {kind: signal_out, side: E}
+  cpu_rst_n: {kind: signal_in, side: E}
+  wdt_rst: {kind: signal_in, side: E}
+  wb_ram_cs: {kind: signal_out, side: N}
+  wb_ram_we: {kind: signal_out, side: N}
+  wb_ram_be: {kind: signal_out, side: N}
+  wb_ram_addr: {kind: signal_out, side: N}
+  wb_ram_wdata: {kind: signal_out, side: N}
+  ram_rdata: {kind: signal_in, side: N}
+  sys_req: {kind: signal_in, side: E}
+  sys_we: {kind: signal_in, side: E}
+  sys_addr: {kind: signal_in, side: E}
+  sys_wdata: {kind: signal_in, side: E}
+  sys_rdata: {kind: signal_out, side: E}
+  sys_ready: {kind: signal_out, side: E}
+  mbox_irq: {kind: signal_out, side: E}
+  user_irq: {kind: signal_out, side: S}
+items:
+- id: g1
+  kind: goal
+  text: Register map, ack timing (one wait state, two for the RAM window), RAM window gating and no alias,
+    registered wb_ram_* outputs, W1C and set-wins behaviour as in the notes; verified by tb_cf_mcu_wb
+  source: {by: agent:soc_cf_mcu}
+- id: c1
+  kind: constraint
+  strength: must
+  text: Every Wishbone access is acknowledged, whatever its address and whether the CPU runs
+  reason: a missing ack hangs the management core's bus (it has no bus timeout in the user area)
+  source: {by: agent:soc_cf_mcu}

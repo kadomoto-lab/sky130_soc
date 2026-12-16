@@ -1,0 +1,35 @@
+# Magic + Netgen LVS, job 20261216-193832-0073 (2026-12-16 19:38), soc_tt_bgr/tt_bgr, the applied design (cs-f8b892
+# applied, commit b3b724f: bgr_core psdm split, x_buf = bgr_vbuf), run by kit.tt finish (sign-off suite, fresh)
+# top-cell section of lvs.out:
+Subcircuit summary:
+Circuit 1: tt_bgr                          |Circuit 2: tt_bgr                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pnp_05v5_W3p40L3p40 (26->3)  |sky130_fd_pr__pnp_05v5_W3p40L3p40 (26->3)  
+sky130_fd_pr__pfet_01v8_lvt (54->8)        |sky130_fd_pr__pfet_01v8_lvt (40->8)        
+sky130_fd_pr__nfet_01v8 (87->54)           |sky130_fd_pr__nfet_01v8 (77->54)           
+sky130_fd_pr__pfet_01v8 (11->7)            |sky130_fd_pr__pfet_01v8 (11->7)            
+sky130_fd_pr__nfet_01v8_lvt (16->4)        |sky130_fd_pr__nfet_01v8_lvt (10->4)        
+sky130_fd_pr__res_xhigh_po_1p41 (4)        |sky130_fd_pr__res_xhigh_po_1p41 (4)        
+sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
+sky130_fd_pr__res_xhigh_po_0p35 (2)        |sky130_fd_pr__res_xhigh_po_0p35 (2)        
+sky130_fd_pr__res_generic_po (44->23)      |sky130_fd_pr__res_generic_po (44->23)      
+sky130_fd_pr__res_high_po_0p35 (2)         |sky130_fd_pr__res_high_po_0p35 (2)         
+sky130_fd_pr__pfet_01v8_hvt (42->33)       |sky130_fd_pr__pfet_01v8_hvt (42->33)       
+Number of devices: 142                     |Number of devices: 142                     
+Number of nets: 86                         |Number of nets: 86                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+...
+Cell pin lists are equivalent.
+Device classes tt_bgr and tt_bgr are equivalent.
+
+Final result: Circuits match uniquely.
+
+# KLayout LVS, job 20261216-193832-0061 (same finish run, flat, sky130.lvs, no waiver), end of log.txt:
+LVS Total Run time 0.946782 seconds
+==========================================
+INFO : Congratulations! Netlists match.
+==========================================
+# summary: Match, nets ok 84, MatchWithWarning 24 (ambiguous nets resolved by symmetry)
