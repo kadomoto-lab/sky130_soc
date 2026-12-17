@@ -52,6 +52,15 @@ def require_applied(tile: P.Tile, changeset: str | None) -> str:
     return cid
 
 
+def gate_line(tile: P.Tile, cid: str, changeset: str | None) -> str:
+    """The first line of finish. It names the changeset the gate checked (the last prepare's, or --changeset) and
+    says that what is signed off is the design in the project now, so a later applied fix is included: the line is
+    not a claim that this changeset was the last one applied."""
+    which = f"changeset {cid} (--changeset)" if changeset else f"prepare changeset {cid}"
+    return (f"{which} is applied; signing off {tile.lib}/{tile.cell} ({tile.top_module}) as it is in the project "
+            "now, changes applied later included")
+
+
 def connectivity(tile: P.Tile) -> dict:
     env = _env()
     tied = list((tile.connectivity or {}).get("tied") or [])
@@ -150,7 +159,7 @@ def run(tile_path, changeset: str | None = None, precheck: bool = True, poll_s: 
     cid = require_applied(tile, changeset)
     out = []
     log = lambda s: (out.append(s), print(s, flush=True) if echo else None)    # noqa: E731
-    log(f"changeset {cid} is applied: signing off {tile.lib}/{tile.cell} ({tile.top_module})")
+    log(gate_line(tile, cid, changeset))
     if where.scratch:
         log(f"scratch tile ({where.why}): export, repo and precheck go to {where.rel(where.root)}/")
     ph = placeholder_specs(tile)

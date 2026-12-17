@@ -65,6 +65,16 @@ def test_applied_passes_the_gate(tile, monkeypatch):
     assert finish.require_applied(tile, None) == "cs-y"
 
 
+def test_gate_line_names_which_changeset_it_checked(tile):
+    """The first line must not read as "the changeset just applied": it names the prepare changeset (or the one
+    given with --changeset) and says the current design is signed off."""
+    from kit.tt import finish
+    line = finish.gate_line(tile, "cs-y", None)
+    assert line.startswith("prepare changeset cs-y is applied; signing off soc_tt_b/tt_b (tt_um_test_b)")
+    assert "as it is in the project now" in line
+    assert finish.gate_line(tile, "cs-z", "cs-z").startswith("changeset cs-z (--changeset) is applied")
+
+
 @pytest.mark.server
 def test_finish_refuses_on_a_real_open_changeset():
     """Against the server: KIT_TT_TILE (a tile.yaml in the project the server serves) whose last prepare's changeset
